@@ -14,6 +14,53 @@
             border-color: var(--pbmit-global-color);
             color: var(--pbmit-white-color);
         }
+        .pbmit-gallery-img-box {
+            position: relative;
+            background-color: #f4f6f9 !important;
+            border-radius: 10px;
+            height: 300px;
+            overflow: hidden;
+        }
+        .gallery-lazy-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, #f0f2f5 25%, #e4e7ec 50%, #f0f2f5 75%);
+            background-size: 200% 100%;
+            animation: galleryShimmer 1.4s infinite linear;
+            z-index: 1;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .gallery-lazy-loader .spinner-border {
+            width: 1.75rem;
+            height: 1.75rem;
+            color: var(--pbmit-global-color, #febd17);
+            border-width: 0.2em;
+        }
+        .pbmit-gallery-img-box.is-loaded {
+            background-color: #ffffff !important;
+        }
+        .pbmit-gallery-img-box.is-loaded .gallery-lazy-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .gallery-lazy-img {
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .pbmit-gallery-img-box.is-loaded .gallery-lazy-img {
+            opacity: 1;
+        }
+        @keyframes galleryShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
     </style>
 @endpush
 	<div>
@@ -83,19 +130,35 @@
 						<div class="row pbmit-element-posts-wrapper">
 							@if($galleries && $galleries->count() > 0)
 								@foreach($galleries as $gallery)
-									@php $tabSlug = \Illuminate\Support\Str::slug($gallery->tab_name); @endphp
+									@php
+										$tabSlug = \Illuminate\Support\Str::slug($gallery->tab_name);
+										$isInitialVisible = ($defaultSortby === '*' || $defaultSortby === $tabSlug);
+									@endphp
 									@if(is_array($gallery->images) || is_object($gallery->images))
 										@foreach($gallery->images as $image)
 											<article
 												class="pbmit-ele pbmit-portfolio-style-1 col-md-6 col-lg-4 {{ $tabSlug }}"
-												@if($defaultSortby !== '*' && $defaultSortby !== $tabSlug) style="display: none;" @endif>
+												@if(!$isInitialVisible) style="display: none;" @endif>
 												<div class="pbminfotech-post-content">
 													<div class="pbminfotech-post-warpper">
 														<div class="pbmit-featured-img-wrapper">
-															<div class="pbmit-featured-wrapper" style="background-color: #fff; border-radius: 10px;">
-																<img src="{{ asset('storage/' . $image) }}" class="img-fluid"
+															<div class="pbmit-featured-wrapper pbmit-gallery-img-box">
+																<div class="gallery-lazy-loader">
+																	<div class="spinner-border" role="status">
+																		<span class="visually-hidden">Loading...</span>
+																	</div>
+																</div>
+																<img
+																	@if($isInitialVisible)
+																		src="{{ asset('storage/' . $image) }}"
+																	@else
+																		src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+																		data-src="{{ asset('storage/' . $image) }}"
+																	@endif
+																	class="img-fluid gallery-lazy-img"
 																	alt="{{ $gallery->tab_name }}"
-																	style="height: 300px; width: 100%; object-fit: contain;" loading="lazy" decoding="async">
+																	style="height: 300px; width: 100%; object-fit: contain;"
+																	loading="lazy" decoding="async">
 															</div>
 														</div>
 														<a class="pbmit-link" style="border:1px solid #b7b3b37a; border-radius: 10px;"
@@ -151,10 +214,61 @@
                 }
             }
 
+            function markBoxLoaded(img) {
+                var box = img.closest('.pbmit-gallery-img-box');
+                if (box) {
+                    box.classList.add('is-loaded');
+                }
+            }
+
+            function bindLazyImage(img) {
+                if (img.dataset.lazyBound) return;
+                img.dataset.lazyBound = '1';
+
+                if (img.complete && img.naturalWidth > 0 && !img.getAttribute('data-src')) {
+                    markBoxLoaded(img);
+                    return;
+                }
+
+                img.addEventListener('load', function() {
+                    if (!img.getAttribute('data-src')) {
+                        markBoxLoaded(img);
+                        if (window.jQuery) {
+                            var $boxes = jQuery('.pbmit-element-posts-wrapper');
+                            if ($boxes.data('isotope')) {
+                                $boxes.isotope('layout');
+                            }
+                        }
+                    }
+                });
+                img.addEventListener('error', function() {
+                    markBoxLoaded(img);
+                });
+            }
+
+            function loadTabImages(sortby) {
+                var selector = (!sortby || sortby === '*') ? '.pbmit-ele img.gallery-lazy-img' : '.' + sortby + ' img.gallery-lazy-img';
+                var imgs = document.querySelectorAll(selector);
+                imgs.forEach(function(img) {
+                    bindLazyImage(img);
+                    var dataSrc = img.getAttribute('data-src');
+                    if (dataSrc) {
+                        img.removeAttribute('data-src');
+                        img.setAttribute('src', dataSrc);
+                    } else if (img.complete && img.naturalWidth > 0) {
+                        markBoxLoaded(img);
+                    }
+                });
+            }
+
             function applyDefaultTabFilter() {
+                if (!window.jQuery) return;
                 var $activeLink = jQuery('.pbmit-sortable-list a.pbmit-selected');
-                if ($activeLink.length && $activeLink.data('sortby') !== '*') {
-                    var selector = '.' + $activeLink.data('sortby');
+                var sortby = $activeLink.length ? $activeLink.data('sortby') : '*';
+                loadTabImages(sortby);
+
+                if ($activeLink.length && sortby !== '*') {
+                    var selector = '.' + sortby;
                     var $boxes = jQuery('.pbmit-element-posts-wrapper');
                     if ($boxes.data('isotope')) {
                         $boxes.isotope({
@@ -168,16 +282,27 @@
                 }
             }
 
-            initGalleryFancybox();
+            function initGalleryPage() {
+                initGalleryFancybox();
+                document.querySelectorAll('img.gallery-lazy-img').forEach(bindLazyImage);
+
+                if (window.jQuery) {
+                    jQuery('.pbmit-sortable-list').on('click', 'a.pbmit-sortable-link', function() {
+                        var sortby = jQuery(this).data('sortby');
+                        loadTabImages(sortby);
+                    });
+                    setTimeout(applyDefaultTabFilter, 120);
+                }
+            }
+
             if (document.readyState === 'loading') {
-                document.addEventListener("DOMContentLoaded", initGalleryFancybox);
+                document.addEventListener('DOMContentLoaded', initGalleryPage);
+            } else {
+                initGalleryPage();
             }
             window.addEventListener('load', function() {
                 initGalleryFancybox();
                 setTimeout(applyDefaultTabFilter, 120);
-            });
-            jQuery(document).ready(function() {
-                setTimeout(applyDefaultTabFilter, 150);
             });
         })();
     </script>

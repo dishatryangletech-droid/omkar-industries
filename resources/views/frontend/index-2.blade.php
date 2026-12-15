@@ -30,6 +30,14 @@
 									</div>
 									<div class="container">
 										<div class="pbmit-slider-content">
+											@if($slider?->photo)
+												<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
+													<img src="{{ route('uploads.public', ['path' => $slider->photo]) }}"
+														alt="{{ $slider->title ?: 'Slider image' }}"
+														decoding="async"
+														class="img-fluid">
+												</div>
+											@endif
 											<h5 class="pbmit-slider-subtitle transform-right transform-delay-1"
 												style="{{ $slider?->sub_title_color ? 'color: ' . $slider->sub_title_color . ';' : '' }}">
 												{{ $slider?->subtitle ?: 'Forging the Future' }}
@@ -80,6 +88,14 @@
 										<div class="row">
 											<div class="col-md-8 col-1">
 												<div class="pbmit-slider-content">
+													@if($sliderTwo?->photo)
+														<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
+															<img src="{{ route('uploads.public', ['path' => $sliderTwo->photo]) }}"
+																alt="{{ $sliderTwo->title ?: 'Slider image' }}"
+																loading="lazy" decoding="async"
+																class="img-fluid">
+														</div>
+													@endif
 													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1"
 														style="{{ $sliderTwo?->sub_title_color ? 'color: ' . $sliderTwo->sub_title_color . ';' : '' }}">
 														<span>{{ $sliderTwo?->subtitle ?: 'Forging the Future' }}</span>
@@ -143,6 +159,14 @@
 										<div class="row">
 											<div class="col-md-9 col-lg-8 col-1">
 												<div class="pbmit-slider-content">
+													@if($sliderThree?->photo)
+														<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
+															<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
+																alt="{{ $sliderThree->title ?: 'Slider image' }}"
+																loading="lazy" decoding="async"
+																class="img-fluid">
+														</div>
+													@endif
 													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1"
 														style="{{ $sliderThree?->sub_title_color ? 'color: ' . $sliderThree->sub_title_color . ';' : '' }}">
 														<span>{{ $sliderThree?->subtitle ?: 'Built for the Future' }}</span>
@@ -176,17 +200,6 @@
 															</a>
 														</div>
 													</div>
-
-													@if($sliderThree?->photo)
-														<div class="d-block d-lg-none text-center"
-															style="margin-top: 30px; margin-bottom: 20px;">
-															<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
-																alt="{{ $sliderThree->title ?: 'Slider image' }}"
-																loading="lazy" decoding="async"
-																class="img-fluid"
-																style="max-height: 140px; object-fit: contain;">
-														</div>
-													@endif
 												</div>
 											</div>
 										</div>
@@ -225,6 +238,13 @@
 												<div
 													class="{{ $isLayoutThree ? 'col-md-9 col-lg-8 col-1' : 'col-md-8 col-1' }}">
 													<div class="pbmit-slider-content">
+														@if($item?->photo)
+															<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
+																<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
+																	alt="{{ $item->title ?: 'Slider image' }}" class="img-fluid"
+																	loading="lazy" decoding="async">
+															</div>
+														@endif
 
 														{{-- Subtitle --}}
 														@if(!empty($item?->subtitle))
@@ -273,17 +293,6 @@
 																		</span>
 																	</a>
 																</div>
-															</div>
-														@endif
-
-														{{-- Mobile Image --}}
-														@if($isLayoutThree && !empty($item?->photo))
-															<div class="d-block d-lg-none text-center"
-																style="margin-top:30px; margin-bottom:20px;">
-																<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
-																	alt="{{ $item->title ?: 'Slider image' }}" class="img-fluid"
-																	loading="lazy" decoding="async"
-																	style="max-height:140px; object-fit:contain;">
 															</div>
 														@endif
 
