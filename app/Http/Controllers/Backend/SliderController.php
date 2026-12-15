@@ -33,6 +33,9 @@ class SliderController extends Controller
             'description_color' => 'nullable|string|max:7',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'background_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_background_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_content' => 'nullable|string',
             'btn_title' => 'nullable|string|max:255',
             'btn_link' => 'nullable|string|max:255',
             'btn_color' => 'nullable|string|max:7',
@@ -61,6 +64,14 @@ class SliderController extends Controller
             $data['background_photo'] = $request->file('background_photo')->store('sliders/bg', 'public');
         }
 
+        if ($request->hasFile('mobile_photo')) {
+            $data['mobile_photo'] = $request->file('mobile_photo')->store('sliders/mobile', 'public');
+        }
+
+        if ($request->hasFile('mobile_background_photo')) {
+            $data['mobile_background_photo'] = $request->file('mobile_background_photo')->store('sliders/mobile_bg', 'public');
+        }
+
         Slider::create($data);
 
         return redirect()->route('admin.website-pages.sliders.index')->with('success', 'Slider created successfully.');
@@ -83,6 +94,9 @@ class SliderController extends Controller
             'description_color' => 'nullable|string|max:7',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'background_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_background_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'mobile_content' => 'nullable|string',
             'btn_title' => 'nullable|string|max:255',
             'btn_link' => 'nullable|string|max:255',
             'btn_color' => 'nullable|string|max:7',
@@ -127,6 +141,30 @@ class SliderController extends Controller
             $data['background_photo'] = null;
         }
 
+        if ($request->hasFile('mobile_photo')) {
+            if ($slider->mobile_photo) {
+                Storage::disk('public')->delete($slider->mobile_photo);
+            }
+            $data['mobile_photo'] = $request->file('mobile_photo')->store('sliders/mobile', 'public');
+        } elseif ($request->boolean('delete_mobile_photo')) {
+            if ($slider->mobile_photo) {
+                Storage::disk('public')->delete($slider->mobile_photo);
+            }
+            $data['mobile_photo'] = null;
+        }
+
+        if ($request->hasFile('mobile_background_photo')) {
+            if ($slider->mobile_background_photo) {
+                Storage::disk('public')->delete($slider->mobile_background_photo);
+            }
+            $data['mobile_background_photo'] = $request->file('mobile_background_photo')->store('sliders/mobile_bg', 'public');
+        } elseif ($request->boolean('delete_mobile_background_photo')) {
+            if ($slider->mobile_background_photo) {
+                Storage::disk('public')->delete($slider->mobile_background_photo);
+            }
+            $data['mobile_background_photo'] = null;
+        }
+
         $slider->update($data);
 
         return redirect()->route('admin.website-pages.sliders.index')->with('success', 'Slider updated successfully.');
@@ -139,6 +177,12 @@ class SliderController extends Controller
         }
         if ($slider->background_photo) {
             Storage::disk('public')->delete($slider->background_photo);
+        }
+        if ($slider->mobile_photo) {
+            Storage::disk('public')->delete($slider->mobile_photo);
+        }
+        if ($slider->mobile_background_photo) {
+            Storage::disk('public')->delete($slider->mobile_background_photo);
         }
         $slider->delete();
 

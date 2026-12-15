@@ -155,8 +155,16 @@
 	.pbmit-slider-area .pbmit-slider-desc:after {
 		display: none !important;
 	}
+	.pbmit-slider-area .pbmit-slider-button,
 	.pbmit-slider-area .pbmit-button {
 		margin-left: 0 !important;
+	}
+	.pbmit-slider-area .pbmit-slider-mobile-content {
+		color: #ffffff;
+		font-size: 16px;
+		line-height: 1.55;
+		font-weight: 500;
+		margin-bottom: 18px;
 	}
 	.pbmit-slider-area .pbmit-button .pbmit-btn {
 		margin-bottom: 0 !important;

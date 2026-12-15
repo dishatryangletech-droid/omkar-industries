@@ -23,31 +23,44 @@
 						data-dots="false" data-arrows="true" data-columns="1" data-margin="0" data-effect="fade">
 						<div class="swiper-wrapper">
 							<!-- Slide1 -->
+							@php
+								$s1MobileBg = $slider?->mobile_background_photo ?: $slider?->background_photo;
+								$s1MobilePhoto = $slider?->mobile_photo ?: $slider?->photo;
+							@endphp
 							<div class="swiper-slide" id="slide-1" data-swiper-autoplay="3000">
 								<div class="pbmit-slider-item">
-									<div class="pbmit-slider-bg"
+									<div class="pbmit-slider-bg d-none d-lg-block"
 										style="background-image: url({{ $slider?->background_photo ? route('uploads.public', ['path' => $slider->background_photo]) : asset('frontend/images/banner-slider-img/slider1-01.jpg') }});">
+									</div>
+									<div class="pbmit-slider-bg pbmit-slider-bg-mobile d-block d-lg-none"
+										style="background-image: url({{ $s1MobileBg ? route('uploads.public', ['path' => $s1MobileBg]) : asset('frontend/images/banner-slider-img/slider1-01.jpg') }});">
 									</div>
 									<div class="container">
 										<div class="pbmit-slider-content">
-											@if($slider?->photo)
+											@if($s1MobilePhoto)
 												<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
-													<img src="{{ route('uploads.public', ['path' => $slider->photo]) }}"
-														alt="{{ $slider->title ?: 'Slider image' }}"
+													<img src="{{ route('uploads.public', ['path' => $s1MobilePhoto]) }}"
+														alt="{{ $slider?->title ?: 'Slider image' }}"
 														decoding="async"
 														class="img-fluid">
 												</div>
 											@endif
-											<h5 class="pbmit-slider-subtitle transform-right transform-delay-1"
+											@if(!empty($slider?->mobile_content))
+												<div class="pbmit-slider-mobile-content d-block d-lg-none"
+													style="{{ $slider?->description_color ? 'color: ' . $slider->description_color . ';' : '' }}">
+													{!! nl2br(e($slider->mobile_content)) !!}
+												</div>
+											@endif
+											<h5 class="pbmit-slider-subtitle transform-right transform-delay-1 {{ !empty($slider?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 												style="{{ $slider?->sub_title_color ? 'color: ' . $slider->sub_title_color . ';' : '' }}">
 												{{ $slider?->subtitle ?: 'Forging the Future' }}
 											</h5>
-											<h2 class="pbmit-slider-title transform-right transform-delay-2"
+											<h2 class="pbmit-slider-title transform-right transform-delay-2 {{ !empty($slider?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 												style="{{ $slider?->main_title_color ? 'color: ' . $slider->main_title_color . ';' : '' }}">
 												{!! $slider?->title ? nl2br(e($slider->title)) : 'Manufacturing <br>Your Vision' !!}
 											</h2>
 											<div class="d-lg-flex align-items-center justify-content-end">
-												<div class="pbmit-slider-desc transform-center transform-delay-3"
+												<div class="pbmit-slider-desc transform-center transform-delay-3 {{ !empty($slider?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 													style="{{ $slider?->description_color ? 'color: ' . $slider->description_color . ';' : '' }}">
 													{!! $slider?->description ? nl2br(e($slider->description)) : 'Whether it is small-scale custom work or large-scale<br> production we build with purpose, power & precision.' !!}
 												</div>
@@ -78,29 +91,40 @@
 								$slideTwoFirstWord = array_shift($slideTwoWords) ?: 'Engineering';
 								$slideTwoLastWord = count($slideTwoWords) ? array_pop($slideTwoWords) : '';
 								$slideTwoMiddleWords = implode(' ', $slideTwoWords);
+								$s2MobileBg = $sliderTwo?->mobile_background_photo ?: $sliderTwo?->background_photo;
+								$s2MobilePhoto = $sliderTwo?->mobile_photo ?: $sliderTwo?->photo;
 							@endphp
 							<div class="swiper-slide" id="slide-2">
 								<div class="pbmit-slider-item">
-									<div class="pbmit-slider-bg"
+									<div class="pbmit-slider-bg d-none d-lg-block"
 										style="background-image: url({{ $sliderTwo?->background_photo ? route('uploads.public', ['path' => $sliderTwo->background_photo]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
+									</div>
+									<div class="pbmit-slider-bg pbmit-slider-bg-mobile d-block d-lg-none"
+										style="background-image: url({{ $s2MobileBg ? route('uploads.public', ['path' => $s2MobileBg]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
 									</div>
 									<div class="container">
 										<div class="row">
 											<div class="col-md-8 col-1">
 												<div class="pbmit-slider-content">
-													@if($sliderTwo?->photo)
+													@if($s2MobilePhoto)
 														<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
-															<img src="{{ route('uploads.public', ['path' => $sliderTwo->photo]) }}"
-																alt="{{ $sliderTwo->title ?: 'Slider image' }}"
+															<img src="{{ route('uploads.public', ['path' => $s2MobilePhoto]) }}"
+																alt="{{ $sliderTwo?->title ?: 'Slider image' }}"
 																loading="lazy" decoding="async"
 																class="img-fluid">
 														</div>
 													@endif
-													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1"
+													@if(!empty($sliderTwo?->mobile_content))
+														<div class="pbmit-slider-mobile-content d-block d-lg-none"
+															style="{{ $sliderTwo?->description_color ? 'color: ' . $sliderTwo->description_color . ';' : '' }}">
+															{!! nl2br(e($sliderTwo->mobile_content)) !!}
+														</div>
+													@endif
+													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1 {{ !empty($sliderTwo?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderTwo?->sub_title_color ? 'color: ' . $sliderTwo->sub_title_color . ';' : '' }}">
 														<span>{{ $sliderTwo?->subtitle ?: 'Forging the Future' }}</span>
 													</h5>
-													<h2 class="pbmit-slider-title transform-left transform-delay-2"
+													<h2 class="pbmit-slider-title transform-left transform-delay-2 {{ !empty($sliderTwo?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderTwo?->main_title_color ? 'color: ' . $sliderTwo->main_title_color . ';' : '' }}">
 														<span class="first">{{ $slideTwoFirstWord }}</span>
 														<span class="second">{{ $slideTwoMiddleWords }}
@@ -108,7 +132,7 @@
 																class="pbmit-global-color">{{ $slideTwoLastWord }}</span>
 														</span>
 													</h2>
-													<p class="pbmit-slider-desc"
+													<p class="pbmit-slider-desc {{ !empty($sliderTwo?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderTwo?->description_color ? 'color: ' . $sliderTwo->description_color . ';' : '' }}">
 														<span>{!! $sliderTwo?->description ? nl2br(e($sliderTwo->description)) : 'Whether it is small-scale custom work or large scale production <br> we build with purpose, power and precision.' !!}</span>
 													</p>
@@ -142,11 +166,16 @@
 								$slideThreeFirstWord = array_shift($slideThreeWords) ?: 'Constructing';
 								$slideThreeLastWord = count($slideThreeWords) ? array_pop($slideThreeWords) : '';
 								$slideThreeMiddleWords = implode(' ', $slideThreeWords);
+								$s3MobileBg = $sliderThree?->mobile_background_photo ?: $sliderThree?->background_photo;
+								$s3MobilePhoto = $sliderThree?->mobile_photo ?: $sliderThree?->photo;
 							@endphp
 							<div class="swiper-slide" id="slide-3">
 								<div class="pbmit-slider-item">
-									<div class="pbmit-slider-bg"
+									<div class="pbmit-slider-bg d-none d-lg-block"
 										style="background-image: url({{ $sliderThree?->background_photo ? route('uploads.public', ['path' => $sliderThree->background_photo]) : asset('frontend/images/banner-slider-img/slider2-03.jpg') }});">
+									</div>
+									<div class="pbmit-slider-bg pbmit-slider-bg-mobile d-block d-lg-none"
+										style="background-image: url({{ $s3MobileBg ? route('uploads.public', ['path' => $s3MobileBg]) : asset('frontend/images/banner-slider-img/slider2-03.jpg') }});">
 									</div>
 									@if($sliderThree?->photo)
 										<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
@@ -159,19 +188,25 @@
 										<div class="row">
 											<div class="col-md-9 col-lg-8 col-1">
 												<div class="pbmit-slider-content">
-													@if($sliderThree?->photo)
+													@if($s3MobilePhoto)
 														<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
-															<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
-																alt="{{ $sliderThree->title ?: 'Slider image' }}"
+															<img src="{{ route('uploads.public', ['path' => $s3MobilePhoto]) }}"
+																alt="{{ $sliderThree?->title ?: 'Slider image' }}"
 																loading="lazy" decoding="async"
 																class="img-fluid">
 														</div>
 													@endif
-													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1"
+													@if(!empty($sliderThree?->mobile_content))
+														<div class="pbmit-slider-mobile-content d-block d-lg-none"
+															style="{{ $sliderThree?->description_color ? 'color: ' . $sliderThree->description_color . ';' : '' }}">
+															{!! nl2br(e($sliderThree->mobile_content)) !!}
+														</div>
+													@endif
+													<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1 {{ !empty($sliderThree?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderThree?->sub_title_color ? 'color: ' . $sliderThree->sub_title_color . ';' : '' }}">
 														<span>{{ $sliderThree?->subtitle ?: 'Built for the Future' }}</span>
 													</h5>
-													<h2 class="pbmit-slider-title transform-left transform-delay-2"
+													<h2 class="pbmit-slider-title transform-left transform-delay-2 {{ !empty($sliderThree?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderThree?->main_title_color ? 'color: ' . $sliderThree->main_title_color . ';' : '' }}">
 														<span class="first">{{ $slideThreeFirstWord }}</span>
 														<span class="second">{{ $slideThreeMiddleWords }}
@@ -179,7 +214,7 @@
 																class="pbmit-global-color">{{ $slideThreeLastWord }}</span>
 														</span>
 													</h2>
-													<p class="pbmit-slider-desc"
+													<p class="pbmit-slider-desc {{ !empty($sliderThree?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 														style="{{ $sliderThree?->description_color ? 'color: ' . $sliderThree->description_color . ';' : '' }}">
 														<span>{!! $sliderThree?->description ? nl2br(e($sliderThree->description)) : 'Whether it is tailored fabrication or high-volume production <br> we build with purpose, power and precision.' !!}</span>
 													</p>
@@ -217,12 +252,17 @@
 									$firstWord = array_shift($words) ?: 'Engineering';
 									$lastWord = count($words) ? array_pop($words) : '';
 									$middleWords = implode(' ', $words);
+									$extraMobileBg = $item?->mobile_background_photo ?: $item?->background_photo;
+									$extraMobilePhoto = $item?->mobile_photo ?: $item?->photo;
 								@endphp
 
 								<div class="swiper-slide" id="slide-{{ $slideNo }}">
 									<div class="pbmit-slider-item">
-										<div class="pbmit-slider-bg"
+										<div class="pbmit-slider-bg d-none d-lg-block"
 											style="background-image: url({{ $item?->background_photo ? route('uploads.public', ['path' => $item->background_photo]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
+										</div>
+										<div class="pbmit-slider-bg pbmit-slider-bg-mobile d-block d-lg-none"
+											style="background-image: url({{ $extraMobileBg ? route('uploads.public', ['path' => $extraMobileBg]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
 										</div>
 
 										@if($isLayoutThree && $item?->photo)
@@ -238,17 +278,23 @@
 												<div
 													class="{{ $isLayoutThree ? 'col-md-9 col-lg-8 col-1' : 'col-md-8 col-1' }}">
 													<div class="pbmit-slider-content">
-														@if($item?->photo)
+														@if($extraMobilePhoto)
 															<div class="d-block d-lg-none text-center pbmit-slider-mobile-photo">
-																<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
-																	alt="{{ $item->title ?: 'Slider image' }}" class="img-fluid"
+																<img src="{{ route('uploads.public', ['path' => $extraMobilePhoto]) }}"
+																	alt="{{ $item?->title ?: 'Slider image' }}" class="img-fluid"
 																	loading="lazy" decoding="async">
+															</div>
+														@endif
+														@if(!empty($item?->mobile_content))
+															<div class="pbmit-slider-mobile-content d-block d-lg-none"
+																style="{{ $item?->description_color ? 'color: ' . $item->description_color . ';' : '' }}">
+																{!! nl2br(e($item->mobile_content)) !!}
 															</div>
 														@endif
 
 														{{-- Subtitle --}}
 														@if(!empty($item?->subtitle))
-															<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1"
+															<h5 class="pbmit-slider-subtitle transform-right-1 transform-delay-1 {{ !empty($item?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 																style="{{ $item?->sub_title_color ? 'color: ' . $item->sub_title_color . ';' : '' }}">
 																<span>{{ $item->subtitle }}</span>
 															</h5>
@@ -256,7 +302,7 @@
 
 														{{-- Title --}}
 														@if(!empty($item?->title))
-															<h2 class="pbmit-slider-title transform-left transform-delay-2"
+															<h2 class="pbmit-slider-title transform-left transform-delay-2 {{ !empty($item?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 																style="{{ $item?->main_title_color ? 'color: ' . $item->main_title_color . ';' : '' }}">
 																<span class="first">{{ $firstWord }}</span>
 																<span class="second">
@@ -270,7 +316,7 @@
 
 														{{-- Description --}}
 														@if(!empty($item?->description))
-															<p class="pbmit-slider-desc"
+															<p class="pbmit-slider-desc {{ !empty($item?->mobile_content) ? 'd-none d-lg-block' : '' }}"
 																style="{{ $item?->description_color ? 'color: ' . $item->description_color . ';' : '' }}">
 																<span>{!! nl2br(e($item->description)) !!}</span>
 															</p>

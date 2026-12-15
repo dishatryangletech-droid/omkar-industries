@@ -122,6 +122,38 @@
                             </div>
                         </div>
 
+                        <!-- Responsive (Mobile / Tablet View) Settings -->
+                        <div class="row mt-4 pt-3 border-top">
+                            <div class="col-12 mb-2">
+                                <h6 class="text-primary fw-bold mb-1"><i class="ti ti-device-mobile me-1"></i> Responsive View Settings (Mobile &amp; Tablet Only)</h6>
+                                <small class="text-muted">These 3 fields are used only on mobile/tablet screens (&le; 991px). Desktop view remains unchanged.</small>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_photo">Responsive Slider Image (Top)</label>
+                                <input type="file" class="form-control @error('mobile_photo') is-invalid @enderror" id="mobile_photo" name="mobile_photo" accept="image/*">
+                                <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
+                                @error('mobile_photo')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_background_photo">Responsive Background Image</label>
+                                <input type="file" class="form-control @error('mobile_background_photo') is-invalid @enderror" id="mobile_background_photo" name="mobile_background_photo" accept="image/*">
+                                <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
+                                @error('mobile_background_photo')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_content">Responsive Content (Below Image)</label>
+                                <textarea class="form-control @error('mobile_content') is-invalid @enderror" id="mobile_content" name="mobile_content" rows="3" placeholder="Optional custom content for mobile view...">{{ old('mobile_content') }}</textarea>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Leave empty to show desktop Title &amp; Description on mobile.</small>
+                                @error('mobile_content')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
                         <!-- Customize Button Colors Toggle -->
                         <div class="row mt-3">
                             <div class="col-12">

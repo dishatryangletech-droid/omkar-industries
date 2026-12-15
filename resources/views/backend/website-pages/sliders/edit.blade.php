@@ -256,6 +256,94 @@
                             </div>
                         </div>
 
+                        <!-- Responsive (Mobile / Tablet View) Settings -->
+                        <div class="row mt-4 pt-3 border-top">
+                            <div class="col-12 mb-2">
+                                <h6 class="text-primary fw-bold mb-1"><i class="ti ti-device-mobile me-1"></i> Responsive View Settings (Mobile &amp; Tablet Only)</h6>
+                                <small class="text-muted">These 3 fields are used only on mobile/tablet screens (&le; 991px). Desktop view remains unchanged.</small>
+                            </div>
+
+                            <!-- Responsive Slider Image -->
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_photo">Responsive Slider Image (Top)</label>
+                                <input type="file" class="form-control @error('mobile_photo') is-invalid @enderror" id="mobile_photo" name="mobile_photo" accept="image/*">
+                                <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
+                                @if($slider->mobile_photo)
+                                    <div class="mt-2 position-relative d-inline-block" id="mobile-photo-container" style="width: 100px; height: 100px;">
+                                        <img src="{{ route('uploads.public', ['path' => $slider->mobile_photo]) }}" alt="Responsive Slider" id="mobile-photo-preview"
+                                            class="rounded border" style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
+                                        <button type="button" class="btn btn-danger btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1"
+                                            id="delete-mobile-photo-btn" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 4px;"
+                                            title="Delete Responsive Image" onclick="toggleSliderMobileImgDelete('mobile-photo')">
+                                            <i class="ti ti-trash" style="font-size: 14px;"></i>
+                                        </button>
+                                        <input type="hidden" name="delete_mobile_photo" id="delete-mobile-photo-input" value="0">
+                                    </div>
+                                @endif
+                                @error('mobile_photo')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Responsive Background Image -->
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_background_photo">Responsive Background Image</label>
+                                <input type="file" class="form-control @error('mobile_background_photo') is-invalid @enderror" id="mobile_background_photo" name="mobile_background_photo" accept="image/*">
+                                <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
+                                @if($slider->mobile_background_photo)
+                                    <div class="mt-2 position-relative d-inline-block" id="mobile-bg-photo-container" style="width: 100px; height: 100px;">
+                                        <img src="{{ route('uploads.public', ['path' => $slider->mobile_background_photo]) }}" alt="Responsive Background" id="mobile-bg-photo-preview"
+                                            class="rounded border" style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
+                                        <button type="button" class="btn btn-danger btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1"
+                                            id="delete-mobile-bg-photo-btn" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 4px;"
+                                            title="Delete Responsive Background" onclick="toggleSliderMobileImgDelete('mobile-bg-photo')">
+                                            <i class="ti ti-trash" style="font-size: 14px;"></i>
+                                        </button>
+                                        <input type="hidden" name="delete_mobile_background_photo" id="delete-mobile-bg-photo-input" value="0">
+                                    </div>
+                                @endif
+                                @error('mobile_background_photo')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Responsive Content -->
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label" for="mobile_content">Responsive Content (Below Image)</label>
+                                <textarea class="form-control @error('mobile_content') is-invalid @enderror" id="mobile_content" name="mobile_content" rows="4" placeholder="Optional custom content for mobile view...">{{ old('mobile_content', $slider->mobile_content) }}</textarea>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Leave empty to show desktop Title &amp; Description on mobile.</small>
+                                @error('mobile_content')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <script>
+                                function toggleSliderMobileImgDelete(prefix) {
+                                    const btn = document.getElementById('delete-' + prefix + '-btn');
+                                    const input = document.getElementById('delete-' + prefix + '-input');
+                                    const preview = document.getElementById(prefix + '-preview');
+                                    if (!btn || !input || !preview) return;
+                                    if (input.value === '0') {
+                                        input.value = '1';
+                                        preview.style.opacity = '0.3';
+                                        preview.style.filter = 'grayscale(100%)';
+                                        preview.style.borderColor = '#ea5455';
+                                        btn.className = 'btn btn-success btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1';
+                                        btn.innerHTML = '<i class="ti ti-refresh" style="font-size: 14px;"></i>';
+                                        btn.title = 'Undo Delete';
+                                    } else {
+                                        input.value = '0';
+                                        preview.style.opacity = '1';
+                                        preview.style.filter = 'none';
+                                        preview.style.borderColor = '#dbdade';
+                                        btn.className = 'btn btn-danger btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1';
+                                        btn.innerHTML = '<i class="ti ti-trash" style="font-size: 14px;"></i>';
+                                        btn.title = 'Delete Image';
+                                    }
+                                }
+                            </script>
+                        </div>
+
                         <!-- Customize Button Colors Toggle -->
                         <div class="row mt-3">
                             <div class="col-12">
