@@ -83,10 +83,12 @@
 						<div class="row pbmit-element-posts-wrapper">
 							@if($galleries && $galleries->count() > 0)
 								@foreach($galleries as $gallery)
+									@php $tabSlug = \Illuminate\Support\Str::slug($gallery->tab_name); @endphp
 									@if(is_array($gallery->images) || is_object($gallery->images))
 										@foreach($gallery->images as $image)
 											<article
-												class="pbmit-ele pbmit-portfolio-style-1 col-md-6 col-lg-4 {{ \Illuminate\Support\Str::slug($gallery->tab_name) }}">
+												class="pbmit-ele pbmit-portfolio-style-1 col-md-6 col-lg-4 {{ $tabSlug }}"
+												@if($defaultSortby !== '*' && $defaultSortby !== $tabSlug) style="display: none;" @endif>
 												<div class="pbminfotech-post-content">
 													<div class="pbminfotech-post-warpper">
 														<div class="pbmit-featured-img-wrapper">
@@ -97,7 +99,7 @@
 															</div>
 														</div>
 														<a class="pbmit-link" style="border:1px solid #b7b3b37a; border-radius: 10px;"
-															href="{{ asset('storage/' . $image) }}" data-fancybox="gallery" data-caption="{{ $gallery->tab_name }}"></a>
+															href="{{ asset('storage/' . $image) }}" data-fancybox="gallery" data-caption="{{ $gallery->tab_name }}" aria-label="View {{ $gallery->tab_name }} image"></a>
 													</div>
 												</div>
 											</article>
@@ -126,7 +128,7 @@
 		<!-- Page Wrapper End -->
 	</div>
 @push('page-js')
-    <script src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
+    <script defer src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
     <script>
         (function() {
             function initGalleryFancybox() {

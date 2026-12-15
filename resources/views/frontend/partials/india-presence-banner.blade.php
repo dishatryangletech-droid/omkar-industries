@@ -73,8 +73,8 @@
 
 					<!-- Big and Bold Headline -->
 					<h3 class="text-uppercase m-0 mb-2"
-						style="font-size: 23px; font-weight: 900; color: #856404; line-height: 1.25; letter-spacing: -0.3px;">
-						WE WORK ALL OVER INDIA <span style="color: #d48806;">THAT IN OMKAR ONLY</span>
+						style="font-size: 23px; font-weight: 900; color: #7a5800; line-height: 1.25; letter-spacing: -0.3px;">
+						WE WORK ALL OVER INDIA <span style="color: #9c6200;">THAT IN OMKAR ONLY</span>
 					</h3>
 
 					<!-- Quick Highlights Row -->

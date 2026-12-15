@@ -136,6 +136,11 @@
 									.pbmit-header-phone-link:hover {
 										color: var(--pbmit-global-color) !important;
 									}
+
+									.pbmit-header-content .main-menu .navigation > li.active > a,
+									.pbmit-header-content .main-menu .navigation > li > a:hover {
+										color: #9e6300 !important;
+									}
 								</style>
 								<img class="pbmit-sticky-logo" src="{{ asset('frontend/images/full-logo.png') }}"
 									alt="Induyst"
@@ -163,8 +168,9 @@
 								@endphp
 								<span class="pbmit-header-box-icon">
 									<a href="tel:{{ $firstCleanPhone ?: '123456789' }}"
+										aria-label="Call {{ $firstCleanPhone ?: 'Omkar Industries' }}"
 										style="color: inherit; text-decoration: none;">
-										<i class="pbmit-induyst-icon pbmit-induyst-icon-telephone"></i>
+										<i class="pbmit-induyst-icon pbmit-induyst-icon-telephone" aria-hidden="true"></i>
 									</a>
 								</span>
 								<span class="pbmit-box-content">
@@ -287,7 +293,7 @@
 																	$headerProductIds = $headerSettings['all_machines'] ?? [];
 
 																	if (!empty($headerProductIds)) {
-																		$idString = implode(',', $headerProductIds);
+																		$idString = implode(',', array_map('intval', $headerProductIds));
 																		$navProducts = \App\Models\Product::whereIn('id', $headerProductIds)
 																			->where('status', 'Active')
 																			->orderByRaw("FIELD(id, {$idString})")
@@ -566,9 +572,10 @@
 							<div class="pbmit-header-action-buttons me-3">
 								@if($hasBrochure)
 									<a href="{{ $brochureUrl }}" target="_blank" download
-										class="pbmit-header-icon-btn btn-brochure">
+										class="pbmit-header-icon-btn btn-brochure"
+										aria-label="{{ $brochureTitle }}">
 										<span class="btn-icon-box">
-											<i class="fa fa-file-pdf-o"></i>
+											<i class="fa fa-file-pdf-o" aria-hidden="true"></i>
 										</span>
 										<span class="custom-tooltip">{{ $brochureTitle }}</span>
 									</a>
@@ -576,9 +583,10 @@
 
 								@if($hasVideo)
 									<a href="{{ $videoUrl }}" target="_blank"
-										class="pbmit-header-icon-btn btn-video {{ $hasVideoLink ? 'pbmin-lightbox-video' : '' }}">
+										class="pbmit-header-icon-btn btn-video {{ $hasVideoLink ? 'pbmin-lightbox-video' : '' }}"
+										aria-label="{{ $videoTitle }}">
 										<span class="btn-icon-box">
-											<i class="fa fa-play"></i>
+											<i class="fa fa-play" aria-hidden="true"></i>
 										</span>
 										<span class="custom-tooltip">{{ $videoTitle }}</span>
 									</a>

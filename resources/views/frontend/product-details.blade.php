@@ -671,7 +671,7 @@
 														alt="{{ $relProduct->title }}" loading="lazy" decoding="async">
 												</div>
 											</div>
-											<a class="pbmit-link" href="{{ $productUrl }}"></a>
+											<a class="pbmit-link" href="{{ $productUrl }}" aria-label="View {{ $relProduct->title }}"></a>
 										</div>
 										<div class="pbmit-service-content-wrap">
 											<h3 class="pbmit-service-title">
@@ -689,7 +689,7 @@
 													</a>
 												</div>
 											</div>
-											<a class="pbmit-link" href="{{ $productUrl }}"></a>
+											<a class="pbmit-link" href="{{ $productUrl }}" aria-label="View {{ $relProduct->title }}"></a>
 										</div>
 									</div>
 								</div>

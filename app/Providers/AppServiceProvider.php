@@ -19,9 +19,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (\Illuminate\Support\Facades\Schema::hasTable('general_settings')) {
-            $settings = \App\Models\GeneralSetting::first();
-            \Illuminate\Support\Facades\View::share('generalSettings', $settings);
+        try {
+            $settingsArr = \Illuminate\Support\Facades\Cache::remember('general_settings_arr_v1', 300, function () {
+                if (!\Illuminate\Support\Facades\Schema::hasTable('general_settings')) {
+                    return null;
+                }
+                $row = \App\Models\GeneralSetting::first();
+                return $row ? $row->toArray() : null;
+            });
+            \Illuminate\Support\Facades\View::share('generalSettings', $settingsArr ? (object) $settingsArr : null);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\View::share('generalSettings', null);
         }
     }
 }

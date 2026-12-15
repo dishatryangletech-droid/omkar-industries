@@ -411,7 +411,7 @@
 	</div>
 
 @push('page-js')
-    <script src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
+    <script defer src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
     <script>
         (function() {
             function initCertificatesGallery() {

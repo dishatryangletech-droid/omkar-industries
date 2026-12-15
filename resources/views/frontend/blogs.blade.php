@@ -62,7 +62,8 @@
 														</div>
 													</div>
 													<a class="pbmit-link"
-														href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}"></a>
+														href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}"
+														aria-label="Read {{ $blog->title }}"></a>
 												</div>
 												<div class="pbmit-meta-date-wrapper pbmit-meta-line">
 													<span class="pbmit-post-date">

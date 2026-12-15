@@ -99,7 +99,8 @@
 													<div class="pbmit-button d-flex align-items-center">
 														<div class="transform-bottom transform-delay-4">
 															<a href="{{ $sliderTwo?->btn_link ?: '/about-us' }}"
-																class="pbmit-btn white">
+																class="pbmit-btn white"
+																aria-label="{{ ($sliderTwo?->btn_title ?: 'Discover More') . ' - ' . ($sliderTwo?->title ?: 'Omkar Industries') }}">
 																<span class="pbmit-button-content-wrapper">
 																	<span class="pbmit-button-icon">
 																		<i
@@ -108,6 +109,7 @@
 																	<span
 																		class="pbmit-button-text">{{ $sliderTwo?->btn_title ?: 'Discover More' }}</span>
 																</span>
+																<span class="visually-hidden"> {{ $sliderTwo?->title ?: 'about Omkar Industries' }}</span>
 															</a>
 														</div>
 													</div>
@@ -160,7 +162,8 @@
 													<div class="pbmit-button d-flex align-items-center">
 														<div class="transform-bottom transform-delay-4">
 															<a href="{{ $sliderThree?->btn_link ?: '/about-us' }}"
-																class="pbmit-btn white">
+																class="pbmit-btn white"
+																aria-label="{{ ($sliderThree?->btn_title ?: 'Discover More') . ' - ' . ($sliderThree?->title ?: 'Omkar Industries') }}">
 																<span class="pbmit-button-content-wrapper">
 																	<span class="pbmit-button-icon">
 																		<i
@@ -169,6 +172,7 @@
 																	<span
 																		class="pbmit-button-text">{{ $sliderThree?->btn_title ?: 'Discover More' }}</span>
 																</span>
+																<span class="visually-hidden"> {{ $sliderThree?->title ?: 'about Omkar Industries' }}</span>
 															</a>
 														</div>
 													</div>
@@ -334,7 +338,7 @@
 																alt="{{ $product->title }}" loading="lazy" decoding="async">
 														</div>
 													</div>
-													<a class="pbmit-link" href="{{ $productUrl }}"></a>
+													<a class="pbmit-link" href="{{ $productUrl }}" aria-label="View {{ $product->title }}"></a>
 												</div>
 												<div class="pbmit-service-content-wrap">
 													<h3 class="pbmit-service-title">
@@ -352,7 +356,7 @@
 															</a>
 														</div>
 													</div>
-													<a class="pbmit-link" href="{{ $productUrl }}"></a>
+													<a class="pbmit-link" href="{{ $productUrl }}" aria-label="View {{ $product->title }}"></a>
 												</div>
 											</div>
 										</div>
@@ -1231,7 +1235,8 @@
 																@endif
 															</div>
 															<a class="pbmit-link"
-																href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}"></a>
+																href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}"
+																aria-label="Read {{ $blog->title }}"></a>
 														</div>
 														<div class="pbmit-meta-date-wrapper pbmit-meta-line">
 															<span class="pbmit-post-date">
@@ -1269,8 +1274,10 @@
 														</div>
 														<div class="pbmit-blog-btn">
 															<a class="pbmit-button-inner"
-																href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}">
+																href="{{ route('frontend.blog-single-details', ['slug' => $blog->slug]) }}"
+																aria-label="Read more about {{ $blog->title }}">
 																<span class="pbmit-button-text">Read More</span>
+																<span class="visually-hidden"> about {{ $blog->title }}</span>
 																<span class="pbmit-button-icon">
 																	<i class="pbmit-base-icon-right-arrow"></i>
 																</span>
