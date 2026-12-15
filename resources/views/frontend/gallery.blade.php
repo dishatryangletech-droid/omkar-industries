@@ -93,7 +93,7 @@
 															<div class="pbmit-featured-wrapper" style="background-color: #fff; border-radius: 10px;">
 																<img src="{{ asset('storage/' . $image) }}" class="img-fluid"
 																	alt="{{ $gallery->tab_name }}"
-																	style="height: 300px; width: 100%; object-fit: contain;">
+																	style="height: 300px; width: 100%; object-fit: contain;" loading="lazy" decoding="async">
 															</div>
 														</div>
 														<a class="pbmit-link" style="border:1px solid #b7b3b37a; border-radius: 10px;"

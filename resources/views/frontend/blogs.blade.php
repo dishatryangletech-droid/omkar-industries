@@ -53,11 +53,11 @@
 															@if($blog->image)
 																<img src="{{ asset('storage/' . $blog->image) }}"
 																	class="img-fluid w-100 h-100" style="object-fit: contain;"
-																	alt="{{ $blog->title }}">
+																	alt="{{ $blog->title }}" loading="lazy" decoding="async">
 															@else
 																<img src="{{ asset('frontend/images/blog/blog-01.jpg') }}"
 																	class="img-fluid w-100 h-100" style="object-fit: cover;"
-																	alt="{{ $blog->title }}">
+																	alt="{{ $blog->title }}" loading="lazy" decoding="async">
 															@endif
 														</div>
 													</div>

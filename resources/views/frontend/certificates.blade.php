@@ -223,7 +223,7 @@
 										data-caption="ISO Certification - Omkar Industries ISO"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/OMKAR_INDUSTRIES_ISO.png') }}"
-											class="img-fluid" alt="ISO Certification">
+											class="img-fluid" alt="ISO Certification" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -249,7 +249,7 @@
 										data-caption="ZED MSME Bronze - MSME Certification"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/ZED MSME Bronze.png') }}"
-											class="img-fluid" alt="ZED MSME Bronze">
+											class="img-fluid" alt="ZED MSME Bronze" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -275,7 +275,7 @@
 										data-caption="ZED MSME - MSME Certification"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/ZED MSME.png') }}"
-											class="img-fluid" alt="ZED MSME">
+											class="img-fluid" alt="ZED MSME" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -301,7 +301,7 @@
 										data-caption="Gold Medal - Industry Recognition"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/gold medal 2.png') }}"
-											class="img-fluid" alt="Gold Medal 2">
+											class="img-fluid" alt="Gold Medal 2" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -327,7 +327,7 @@
 										data-caption="Trade Certificate Mark - Trade Mark Medal"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/TM OMKAR.jpg') }}"
-											class="img-fluid" alt="Trade Mark Medals">
+											class="img-fluid" alt="Trade Mark Medals" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -353,7 +353,7 @@
 										data-caption="UDYAM Certificate 2025"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/UDYAM Certificate 2025.jpg') }}"
-											class="img-fluid" alt="UDYAM Certificate 2025">
+											class="img-fluid" alt="UDYAM Certificate 2025" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>
@@ -379,7 +379,7 @@
 										data-caption="Omkar Industry Certificate - Omkar Industries ISO"
 										class="certificate-img-wrap d-block text-decoration-none">
 										<img src="{{ asset('frontend/images/portfolio/OMKAR_INDU_CERTI.jpeg') }}"
-											class="img-fluid" alt="Omkar Industry Certificate">
+											class="img-fluid" alt="Omkar Industry Certificate" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="11" cy="11" r="8"></circle>

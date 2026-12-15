@@ -50,19 +50,80 @@
 										}
 
 										.pbmit-sticky-header .pbmit-sticky-logo {
-											max-height: 100px !important;
-											max-width: 100% !important;
+											max-height: 44px !important;
+											max-width: 145px !important;
+											width: auto !important;
 											margin-top: 0 !important;
-											margin-left: -10px !important;
+											margin-left: 0 !important;
+										}
+
+										.pbmit-sticky-header span.pbmit-sticky-logo {
+											height: 30px !important;
+											margin-left: 8px !important;
+											margin-right: 8px !important;
 										}
 
 										.pbmit-sticky-header .pbmit-sticky-logo.pbmit-sticky-round-logo {
 											width: auto !important;
-											max-width: 60px !important;
-											max-height: 52px !important;
+											max-width: 48px !important;
+											max-height: 44px !important;
 											margin-top: 0 !important;
-											margin-left: 5px !important;
-											padding: 2px !important;
+											margin-left: 0 !important;
+											padding: 0 !important;
+										}
+
+										.pbmit-sticky-header .pbmit-top-area .container-fluid {
+											padding: 6px 15px !important;
+										}
+
+										.pbmit-sticky-header .pbmit-logo-area-inner {
+											display: flex !important;
+											align-items: center !important;
+											justify-content: space-between !important;
+											flex-wrap: nowrap !important;
+											gap: 8px;
+										}
+
+										.pbmit-sticky-header .site-branding {
+											flex: 1 1 auto;
+											min-width: 0;
+											margin-right: 8px !important;
+										}
+
+										.pbmit-sticky-header .pbmit-right-box {
+											display: flex !important;
+											align-items: center !important;
+											flex-shrink: 0 !important;
+											margin-left: auto !important;
+										}
+
+										.pbmit-sticky-header .pbmit-header-search-btn {
+											padding-right: 10px !important;
+										}
+
+										.pbmit-sticky-header .pbmit-burger-menu-wrapper {
+											display: flex !important;
+											align-items: center !important;
+											justify-content: center !important;
+											width: 38px !important;
+											height: 38px !important;
+											position: relative !important;
+											flex-shrink: 0 !important;
+										}
+
+										.pbmit-sticky-header .nav-menu-toggle {
+											display: inline-flex !important;
+											align-items: center !important;
+											justify-content: center !important;
+											position: static !important;
+											transform: none !important;
+											color: #16222d !important;
+											font-size: 28px !important;
+											line-height: 1 !important;
+											width: 38px !important;
+											height: 38px !important;
+											padding: 0 !important;
+											background: transparent !important;
 										}
 									}
 
@@ -251,6 +312,7 @@
 																			style="padding: 0; text-decoration: none;">
 																			<img src="{{ ($navProduct->image && file_exists(public_path('storage/' . $navProduct->image))) ? asset('storage/' . $navProduct->image) : asset('frontend/images/portfolio/portfolio-img-01.jpg') }}"
 																				class="img-fluid rounded w-100"
+																				loading="lazy" decoding="async"
 																				style="height: 100px; object-fit: contain;"
 																				alt="{{ $navProduct->title }}">
 																			<span class="d-block fw-bold mt-2"
@@ -264,6 +326,7 @@
 																		style="padding: 0; text-decoration: none;">
 																		<img src="{{ ($otherProduct && $otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
 																			class="img-fluid rounded w-100"
+																			loading="lazy" decoding="async"
 																			style="height: 100px; object-fit: contain;"
 																			alt="{{ $otherProduct ? $otherProduct->title : 'Other Products' }}">
 																		<span class="d-block fw-bold mt-2"
@@ -279,6 +342,7 @@
 																@if($otherProduct)
 																	<img src="{{ ($otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
 																		class="img-fluid w-100 h-100"
+																		loading="lazy" decoding="async"
 																		style="object-fit: cover; min-height: 250px;"
 																		alt="{{ $otherProduct->title }}">
 																	<div class="position-absolute bottom-0 start-0 w-100 p-3"
@@ -301,6 +365,7 @@
 																@else
 																	<img src="{{ asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
 																		class="img-fluid w-100 h-100"
+																		loading="lazy" decoding="async"
 																		style="object-fit: cover; min-height: 250px;"
 																		alt="Featured Product">
 																	<div class="position-absolute bottom-0 start-0 w-100 p-3"

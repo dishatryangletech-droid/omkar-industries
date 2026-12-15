@@ -13,7 +13,9 @@ Route::get('uploaded-media/{path}', function (string $path) {
         404
     );
 
-    return response()->file($file);
+    return response()->file($file, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
 })->where('path', '.*')->name('uploads.public');
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;

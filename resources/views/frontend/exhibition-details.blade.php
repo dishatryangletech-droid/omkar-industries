@@ -60,7 +60,7 @@
 										? asset('storage/' . $exhibition->image) 
 										: asset('frontend/images/blog/blog-01.jpg');
 								@endphp
-								<img src="{{ $imagePath }}" class="detail-main-image" alt="{{ $exhibition->title }}" style="width: 100%; height: 600px; object-fit: cover; border-radius: 10px;">
+								<img src="{{ $imagePath }}" class="detail-main-image" alt="{{ $exhibition->title }}" style="width: 100%; height: 600px; object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 							</div>
 						</div>
 						<div class="row">

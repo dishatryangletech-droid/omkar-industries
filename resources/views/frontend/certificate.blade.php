@@ -52,7 +52,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-01.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 1"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">
@@ -69,7 +69,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-02.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 2"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">
@@ -86,7 +86,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-03.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 3"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">
@@ -103,7 +103,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-04.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 4"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">
@@ -119,7 +119,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-05.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 5"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">
@@ -136,7 +136,7 @@
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
 										<img src="{{ asset('frontend/images/portfolio/portfolio-06.jpg') }}"
 											class="img-fluid w-100" alt="Certificate 6"
-											style="object-fit: cover; border-radius: 10px;">
+											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
 									<div class="pbmit-ihbox-contents">
 										<h2 class="pbmit-element-title" style="font-size: 22px; margin-bottom: 5px;">

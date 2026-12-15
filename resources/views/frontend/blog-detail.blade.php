@@ -86,9 +86,9 @@
 									<div class="pbmit-featured-img-wrapper">
 										<div class="pbmit-featured-wrapper">
 											@if($blog->image)
-											<img src="{{ asset('storage/' . $blog->image) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}">
+											<img src="{{ asset('storage/' . $blog->image) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 											@else
-											<img src="{{ asset('frontend/images/blog/blog-04b.jpg') }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}">
+											<img src="{{ asset('frontend/images/blog/blog-04b.jpg') }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 											@endif
 										</div>
 									</div>  

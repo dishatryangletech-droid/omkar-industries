@@ -1,5 +1,6 @@
 @font-face {
 	font-family: "pbmit_induyst";
+	font-display: swap;
 	src: url("pbmit_induyst276a.woff2?024c340dade4b77d852613c2495e25fb") format("woff2"),
 url("pbmit_induyst276a.woff?024c340dade4b77d852613c2495e25fb") format("woff"),
 url("pbmit_induyst276a.eot?024c340dade4b77d852613c2495e25fb#iefix") format("embedded-opentype"),

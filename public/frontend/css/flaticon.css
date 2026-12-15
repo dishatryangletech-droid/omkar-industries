@@ -1,5 +1,6 @@
 @font-face {
     font-family: "flaticon";
+    font-display: swap;
     src: url("../fonts/flaticon9785.html?46cbd5aaf58197642bdde868cb49ca8d") format("woff2"),
 url("../fonts/flaticon9785-2.html?46cbd5aaf58197642bdde868cb49ca8d") format("woff"),
 url("../fonts/flaticon9785-3.html?46cbd5aaf58197642bdde868cb49ca8d#iefix") format("embedded-opentype"),

@@ -133,6 +133,7 @@
 									@if($sliderThree?->photo)
 										<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
 											alt="{{ $sliderThree->title ?: 'Slider image' }}"
+											loading="lazy" decoding="async"
 											class="d-none d-lg-block position-absolute"
 											style="right: 3%; top: 50%; transform: translateY(-50%); width: 32%; height: 68%; object-fit: contain; object-position: center; background: transparent; z-index: 1; pointer-events: none;">
 									@endif
@@ -177,6 +178,7 @@
 															style="margin-top: 30px; margin-bottom: 20px;">
 															<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
 																alt="{{ $sliderThree->title ?: 'Slider image' }}"
+																loading="lazy" decoding="async"
 																class="img-fluid"
 																style="max-height: 140px; object-fit: contain;">
 														</div>
@@ -209,6 +211,7 @@
 										@if($isLayoutThree && $item?->photo)
 											<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
 												alt="{{ $item->title ?: 'Slider image' }}"
+												loading="lazy" decoding="async"
 												class="d-none d-lg-block position-absolute"
 												style="right: 3%; top: 50%; transform: translateY(-50%); width: 32%; height: 68%; object-fit: contain; object-position: center; background: transparent; z-index: 1; pointer-events: none;">
 										@endif
@@ -275,6 +278,7 @@
 																style="margin-top:30px; margin-bottom:20px;">
 																<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
 																	alt="{{ $item->title ?: 'Slider image' }}" class="img-fluid"
+																	loading="lazy" decoding="async"
 																	style="max-height:140px; object-fit:contain;">
 															</div>
 														@endif
@@ -327,7 +331,7 @@
 															<img src="{{ ($product->image && file_exists(public_path('storage/' . $product->image))) ? asset('storage/' . $product->image) : ($defaultSettings && $defaultSettings->default_product_image ? asset('storage/' . $defaultSettings->default_product_image) : asset('frontend/images/service/service-01.jpg')) }}"
 																class="img-fluid w-100"
 																style="aspect-ratio: 770/520; object-fit: contain; background-color: #ffffff;"
-																alt="{{ $product->title }}">
+																alt="{{ $product->title }}" loading="lazy" decoding="async">
 														</div>
 													</div>
 													<a class="pbmit-link" href="{{ $productUrl }}"></a>
@@ -898,7 +902,7 @@
 															<div
 																class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
 																<img src="{{ asset('frontend/images/ratting.png') }}"
-																	alt="">
+																	alt="" loading="lazy" decoding="async">
 															</div>
 														</div>
 														<div class="pbmit-ihbox-contents">
@@ -926,11 +930,11 @@
 																				@if($testimonial->image && file_exists(public_path('storage/' . $testimonial->image)))
 																					<img src="{{ asset('storage/' . $testimonial->image) }}"
 																						class="img-fluid"
-																						alt="{{ $testimonial->name }}">
+																						alt="{{ $testimonial->name }}" loading="lazy" decoding="async">
 																				@else
 																					<img src="{{ asset('frontend/images/homepage-1/testimonial/testimonial-img-0' . (($index % 3) + 1) . '.jpg') }}"
 																						class="img-fluid"
-																						alt="{{ $testimonial->name }}">
+																						alt="{{ $testimonial->name }}" loading="lazy" decoding="async">
 																				@endif
 																			</div>
 																		</div>
@@ -1038,7 +1042,7 @@
 														<div class="pbmit-partner-logo-item">
 															<img src="{{ asset('frontend/images/partner_logos/' . $partner->getFilename()) }}"
 																alt="Partner Logo"
-																class="pbmit-partner-logo-img">
+																class="pbmit-partner-logo-img" loading="lazy" decoding="async">
 														</div>
 													@endforeach
 												@endfor
@@ -1051,7 +1055,7 @@
 														<div class="pbmit-partner-logo-item">
 															<img src="{{ asset('frontend/images/partner_logos/' . $partner->getFilename()) }}"
 																alt="Partner Logo"
-																class="pbmit-partner-logo-img">
+																class="pbmit-partner-logo-img" loading="lazy" decoding="async">
 														</div>
 													@endforeach
 												@endfor
@@ -1220,10 +1224,10 @@
 															<div class="pbmit-featured-wrapper">
 																@if($blog->image && file_exists(public_path('storage/' . $blog->image)))
 																	<img src="{{ asset('storage/' . $blog->image) }}"
-																		class="img-fluid" alt="{{ $blog->title }}">
+																		class="img-fluid" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 																@else
 																	<img src="{{ asset('frontend/images/homepage-2/blog/blog-img-01.jpg') }}"
-																		class="img-fluid" alt="{{ $blog->title }}">
+																		class="img-fluid" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 																@endif
 															</div>
 															<a class="pbmit-link"

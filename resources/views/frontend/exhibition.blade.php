@@ -60,7 +60,7 @@
 															? asset('storage/' . $exhibition->image) 
 															: asset($defaultImage);
 													@endphp
-													<img src="{{ $imagePath }}" class="img-fluid" alt="{{ $exhibition->title }}" style="width: 100%; height: 260px; object-fit: cover;">
+													<img src="{{ $imagePath }}" class="img-fluid" alt="{{ $exhibition->title }}" style="width: 100%; height: 260px; object-fit: cover;" loading="lazy" decoding="async">
 													<span style="position: absolute; top: 15px; left: 15px; background: #ffbc13; color: #fff; padding: 4px 12px; font-size: 11px; font-weight: bold; text-transform: uppercase; border-radius: 4px; letter-spacing: 1px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">{{ $heading }}</span>
 												</div>
 											</div>
