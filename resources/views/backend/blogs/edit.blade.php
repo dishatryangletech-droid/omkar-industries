@@ -59,7 +59,7 @@
                                     1024x1024px.</small>
                                 @if($blog->image)
                                     <div class="mt-2">
-                                        <img src="{{ asset('storage/' . $blog->image) }}" alt="Blog Image"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($blog->image) }}" alt="Blog Image"
                                             class="rounded border" style="max-height: 100px;max-width: 100px;">
                                     </div>
                                 @endif

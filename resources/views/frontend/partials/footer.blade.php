@@ -33,7 +33,7 @@
 					</div>
 					<div class="col-md-12 col-lg-6 text-lg-end">
 						<div class="pbmit-footer-logo">
-							<img class="pbmit-main-logo" src="{{ asset('frontend/images/omkar-logo2.png') }}" alt="Omkar Industries" loading="lazy" decoding="async">
+							<img class="pbmit-main-logo" src="/images/omkar-logo2.png" alt="Omkar Industries" loading="lazy" decoding="async">
 						</div>
 					</div>
 				</div>

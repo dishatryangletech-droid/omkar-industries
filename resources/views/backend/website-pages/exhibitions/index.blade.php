@@ -36,7 +36,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     @if($exhibition->image)
-                                        <img src="{{ asset('storage/' . $exhibition->image) }}" alt="Exhibition" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($exhibition->image) }}" alt="Exhibition" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;">
                                     @else
                                         <div class="bg-label-primary rounded me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
                                             <i class="ti ti-camera ti-sm"></i>

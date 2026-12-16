@@ -67,7 +67,7 @@
             <div class="app-brand justify-content-center mb-4 mt-2" style="height: auto !important;">
               <a href="{{ route('frontend.index') }}" class="app-brand-link"
                 style="width: auto !important; height: auto !important;">
-                <img src="{{ asset('frontend/images/omkar-logo.png') }}" alt="Omkar Industries"
+                <img src="/images/omkar-logo.png" alt="Omkar Industries"
                   style="width: 150px !important; height: auto !important; max-width: 100% !important;" />
               </a>
             </div>

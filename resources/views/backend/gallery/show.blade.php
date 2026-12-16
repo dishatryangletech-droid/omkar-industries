@@ -110,8 +110,8 @@
                                 @foreach($gallery->images as $image)
                                     <div class="col-sm-6 col-lg-4">
                                         <div class="card shadow-none border image-card">
-                                            <a href="{{ asset('storage/' . $image) }}" data-fancybox="gallery">
-                                                <img src="{{ asset('storage/' . $image) }}" alt="Gallery Image" class="card-img-top rounded" style="height: 180px; object-fit: cover;">
+                                            <a href="{{ \App\Support\MediaResolver::shortUrl($image) }}" data-fancybox="gallery">
+                                                <img src="{{ \App\Support\MediaResolver::shortUrl($image) }}" alt="Gallery Image" class="card-img-top rounded" style="height: 180px; object-fit: cover;">
                                             </a>
                                             <div class="delete-overlay">
                                                 <button type="button" class="btn btn-icon btn-sm btn-danger shadow-sm delete-img-btn" 

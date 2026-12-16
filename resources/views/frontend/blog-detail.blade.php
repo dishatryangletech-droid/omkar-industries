@@ -40,7 +40,7 @@
 		$bgImage = '';
 		$pageBanner = \App\Models\PageBanner::where('page_name', 'like', '%Blog%')->first();
 		if ($pageBanner && $pageBanner->image && file_exists(public_path('storage/' . $pageBanner->image))) {
-			$bgImage = route('uploads.public', ['path' => $pageBanner->image]);
+			$bgImage = \App\Support\MediaResolver::shortUrl($pageBanner->image);
 		}
 	@endphp
 	<!-- Title Bar -->
@@ -86,9 +86,9 @@
 									<div class="pbmit-featured-img-wrapper">
 										<div class="pbmit-featured-wrapper">
 											@if($blog->image)
-											<img src="{{ asset('storage/' . $blog->image) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
+											<img src="{{ \App\Support\MediaResolver::shortUrl($blog->image) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 											@else
-											<img src="{{ asset('frontend/images/blog/blog-04b.jpg') }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
+											<img src="/images/blog-04b.jpg" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $blog->title }}" loading="lazy" decoding="async">
 											@endif
 										</div>
 									</div>  

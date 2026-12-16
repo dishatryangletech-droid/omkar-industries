@@ -88,7 +88,7 @@
                                 @if($slider->photo)
                                     <div class="mt-2 position-relative d-inline-block" id="photo-container"
                                         style="width: 100px; height: 100px;">
-                                        <img src="{{ route('uploads.public', ['path' => $slider->photo]) }}" alt="Slider" id="photo-preview"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($slider->photo) }}" alt="Slider" id="photo-preview"
                                             class="rounded border"
                                             style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
                                         <button type="button"
@@ -154,7 +154,7 @@
                                 @if($slider->background_photo)
                                     <div class="mt-2 position-relative d-inline-block" id="bg-photo-container"
                                         style="width: 100px; height: 100px;">
-                                        <img src="{{ route('uploads.public', ['path' => $slider->background_photo]) }}" alt="Background"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($slider->background_photo) }}" alt="Background"
                                             id="bg-photo-preview" class="rounded border"
                                             style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
                                         <button type="button"
@@ -270,7 +270,7 @@
                                 <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
                                 @if($slider->mobile_photo)
                                     <div class="mt-2 position-relative d-inline-block" id="mobile-photo-container" style="width: 100px; height: 100px;">
-                                        <img src="{{ route('uploads.public', ['path' => $slider->mobile_photo]) }}" alt="Responsive Slider" id="mobile-photo-preview"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($slider->mobile_photo) }}" alt="Responsive Slider" id="mobile-photo-preview"
                                             class="rounded border" style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
                                         <button type="button" class="btn btn-danger btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1"
                                             id="delete-mobile-photo-btn" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 4px;"
@@ -292,7 +292,7 @@
                                 <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP.</small>
                                 @if($slider->mobile_background_photo)
                                     <div class="mt-2 position-relative d-inline-block" id="mobile-bg-photo-container" style="width: 100px; height: 100px;">
-                                        <img src="{{ route('uploads.public', ['path' => $slider->mobile_background_photo]) }}" alt="Responsive Background" id="mobile-bg-photo-preview"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($slider->mobile_background_photo) }}" alt="Responsive Background" id="mobile-bg-photo-preview"
                                             class="rounded border" style="height: 100px; width:100px; object-fit: cover; transition: all 0.3s ease;">
                                         <button type="button" class="btn btn-danger btn-sm btn-icon position-absolute top-0 end-0 p-0 m-1"
                                             id="delete-mobile-bg-photo-btn" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 4px;"

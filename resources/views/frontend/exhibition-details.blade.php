@@ -13,7 +13,7 @@
 		$bgImage = '';
 		$pageBanner = \App\Models\PageBanner::where('page_name', 'like', '%Exhibition%')->first();
 		if ($pageBanner && $pageBanner->image && file_exists(public_path('storage/' . $pageBanner->image))) {
-			$bgImage = route('uploads.public', ['path' => $pageBanner->image]);
+			$bgImage = \App\Support\MediaResolver::shortUrl($pageBanner->image);
 		}
 	@endphp
 	<!-- Title Bar -->
@@ -57,8 +57,8 @@
 							<div class="pbmit-featured-img-wrapper">
 								@php
 									$imagePath = $exhibition->image && file_exists(public_path('storage/' . $exhibition->image)) 
-										? asset('storage/' . $exhibition->image) 
-										: asset('frontend/images/blog/blog-01.jpg');
+										? \App\Support\MediaResolver::shortUrl($exhibition->image) 
+										: '/images/blog-01.jpg';
 								@endphp
 								<img src="{{ $imagePath }}" class="detail-main-image" alt="{{ $exhibition->title }}" style="width: 100%; height: 600px; object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 							</div>

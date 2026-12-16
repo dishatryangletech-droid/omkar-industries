@@ -218,11 +218,11 @@
 						<div class="row pbmit-element-posts-wrapper">
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/OMKAR_INDUSTRIES_ISO.png') }}"
+									<a href="/images/OMKAR_INDUSTRIES_ISO.png"
 										data-fancybox="certificates"
 										data-caption="ISO Certification - Omkar Industries ISO"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/OMKAR_INDUSTRIES_ISO.png') }}"
+										<img src="/images/OMKAR_INDUSTRIES_ISO.png"
 											class="img-fluid" alt="ISO Certification" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -244,11 +244,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/ZED MSME Bronze.png') }}"
+									<a href="/images/ZED MSME Bronze.png"
 										data-fancybox="certificates"
 										data-caption="ZED MSME Bronze - MSME Certification"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/ZED MSME Bronze.png') }}"
+										<img src="/images/ZED MSME Bronze.png"
 											class="img-fluid" alt="ZED MSME Bronze" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -270,11 +270,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/ZED MSME.png') }}"
+									<a href="/images/ZED MSME.png"
 										data-fancybox="certificates"
 										data-caption="ZED MSME - MSME Certification"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/ZED MSME.png') }}"
+										<img src="/images/ZED MSME.png"
 											class="img-fluid" alt="ZED MSME" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -296,11 +296,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/gold medal 2.png') }}"
+									<a href="/images/gold medal 2.png"
 										data-fancybox="certificates"
 										data-caption="Gold Medal - Industry Recognition"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/gold medal 2.png') }}"
+										<img src="/images/gold medal 2.png"
 											class="img-fluid" alt="Gold Medal 2" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -322,11 +322,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/TM OMKAR.jpg') }}"
+									<a href="/images/TM OMKAR.jpg"
 										data-fancybox="certificates"
 										data-caption="Trade Certificate Mark - Trade Mark Medal"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/TM OMKAR.jpg') }}"
+										<img src="/images/TM OMKAR.jpg"
 											class="img-fluid" alt="Trade Mark Medals" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -348,11 +348,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/UDYAM Certificate 2025.jpg') }}"
+									<a href="/images/UDYAM Certificate 2025.jpg"
 										data-fancybox="certificates"
 										data-caption="UDYAM Certificate 2025"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/UDYAM Certificate 2025.jpg') }}"
+										<img src="/images/UDYAM Certificate 2025.jpg"
 											class="img-fluid" alt="UDYAM Certificate 2025" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -374,11 +374,11 @@
 
 							<article class="col-md-6 col-lg-4 mb-4">
 								<div class="certificate-card">
-									<a href="{{ asset('frontend/images/portfolio/OMKAR_INDU_CERTI.jpeg') }}"
+									<a href="/images/OMKAR_INDU_CERTI.jpeg"
 										data-fancybox="certificates"
 										data-caption="Omkar Industry Certificate - Omkar Industries ISO"
 										class="certificate-img-wrap d-block text-decoration-none">
-										<img src="{{ asset('frontend/images/portfolio/OMKAR_INDU_CERTI.jpeg') }}"
+										<img src="/images/OMKAR_INDU_CERTI.jpeg"
 											class="img-fluid" alt="Omkar Industry Certificate" loading="lazy" decoding="async">
 										<div class="certificate-zoom-badge" title="Click to view">
 											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

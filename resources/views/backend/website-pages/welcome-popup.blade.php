@@ -62,7 +62,7 @@
                             <input type="file" class="form-control" name="image" accept="image/*">
                             @if($popup->image)
                                 <div class="mt-3">
-                                    <img src="{{ asset('storage/' . $popup->image) }}" alt="Popup Image" style="max-height: 150px; border-radius: 8px;">
+                                    <img src="{{ \App\Support\MediaResolver::shortUrl($popup->image) }}" alt="Popup Image" style="max-height: 150px; border-radius: 8px;">
                                 </div>
                             @endif
                         </div>

@@ -70,7 +70,7 @@
                                     1024x1024px.</small>
                                 @if($teamPartner->image)
                                     <div class="mt-2 d-flex align-items-center gap-2">
-                                        <img src="{{ asset('storage/' . $teamPartner->image) }}" alt="Current"
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($teamPartner->image) }}" alt="Current"
                                             class="rounded border" style="width: 50px; height: 50px; object-fit: cover;">
                                         <small class="text-muted">Current photo</small>
                                     </div>

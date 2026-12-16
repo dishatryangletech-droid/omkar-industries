@@ -37,7 +37,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     @if($contact->logo)
-                                        <img src="{{ asset('storage/' . $contact->logo) }}" alt="{{ $contact->country_name }}" class="rounded me-3 border" style="width: 48px; height: 36px; object-fit: contain; background: #f8f9fa; padding: 2px;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($contact->logo) }}" alt="{{ $contact->country_name }}" class="rounded me-3 border" style="width: 48px; height: 36px; object-fit: contain; background: #f8f9fa; padding: 2px;">
                                     @else
                                         <div class="bg-label-primary rounded me-3 d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 36px;">
                                             <i class="ti ti-flag"></i>

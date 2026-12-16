@@ -67,7 +67,7 @@
 			<!-- Header Main Area End Here -->
 
 			<!-- Title Bar -->
-			<div class="pbmit-title-bar-wrapper" @if(isset($product) && $product->banner_image && file_exists(public_path('storage/' . $product->banner_image))) style="background-image: url('{{ asset('storage/' . $product->banner_image) }}');" @endif>
+			<div class="pbmit-title-bar-wrapper" @if(isset($product) && $product->banner_image && file_exists(public_path('storage/' . $product->banner_image))) style="background-image: url('{{ \App\Support\MediaResolver::shortUrl($product->banner_image) }}');" @endif>
 				<div class="container">
 					<div class="pbmit-title-bar-content">
 						<div class="pbmit-title-bar-content-inner">
@@ -120,13 +120,13 @@
 											<div class="swiper-wrapper">
 												@foreach($product->slider_images as $img)
 													<div class="swiper-slide">
-														<img src="{{ asset('storage/' . $img) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $product->title ?? 'Product Slider Image' }}" loading="lazy" decoding="async">
+														<img src="{{ \App\Support\MediaResolver::shortUrl($img) }}" class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;" alt="{{ $product->title ?? 'Product Slider Image' }}" loading="lazy" decoding="async">
 													</div>
 												@endforeach
 											</div>
 										</div>
 									@else
-										<img src="{{ isset($product) && $product->image && file_exists(public_path('storage/' . $product->image)) ? asset('storage/' . $product->image) : ($defaultSettings && $defaultSettings->default_product_image ? asset('storage/' . $defaultSettings->default_product_image) : asset('frontend/images/portfolio/portfolio-single-01.webp')) }}"
+										<img src="{{ isset($product) && $product->image && file_exists(public_path('storage/' . $product->image)) ? \App\Support\MediaResolver::shortUrl($product->image) : ($defaultSettings && $defaultSettings->default_product_image ? \App\Support\MediaResolver::shortUrl($defaultSettings->default_product_image) : '/images/portfolio-single-01.webp') }}"
 											class="img-fluid w-100 detail-main-image" style="height: 600px; object-fit: contain;"
 											alt="{{ $product->title ?? 'Product Image' }}" loading="lazy" decoding="async">
 									@endif
@@ -154,14 +154,14 @@
 														$embedUrl = $vFile;
 													}
 												} else {
-													$videoUrl = asset('storage/' . $vFile);
+													$videoUrl = \App\Support\MediaResolver::shortUrl($vFile);
 													$embedUrl = $videoUrl;
 												}
 
 												$thumbPath = trim($pv['thumbnail'] ?? '');
 												$thumbUrl = null;
 												if (!empty($thumbPath)) {
-													$thumbUrl = str_starts_with($thumbPath, 'http') ? $thumbPath : asset('storage/' . $thumbPath);
+													$thumbUrl = str_starts_with($thumbPath, 'http') ? $thumbPath : \App\Support\MediaResolver::shortUrl($thumbPath);
 												} elseif ($isYoutube && isset($m[1])) {
 													$thumbUrl = 'https://img.youtube.com/vi/' . $m[1] . '/hqdefault.jpg';
 												}
@@ -203,7 +203,7 @@
 															</a>
 														@endif
 														@if(isset($product) && $product->brochure)
-															<a href="{{ asset('storage/' . $product->brochure) }}"
+															<a href="{{ \App\Support\MediaResolver::shortUrl($product->brochure) }}"
 																class="pbmit-btn pbmit-btn-sm" download>
 																<span class="pbmit-button-content-wrapper">
 																	<span class="pbmit-button-icon">
@@ -327,7 +327,7 @@
 												@endif
 												<!-- Download PDF Button -->
 												@if(isset($product) && $product->brochure)
-													<a href="{{ asset('storage/' . $product->brochure) }}"
+													<a href="{{ \App\Support\MediaResolver::shortUrl($product->brochure) }}"
 														class="pbmit-btn pbmit-btn-sm" download>
 														<span class="pbmit-button-content-wrapper">
 															<span class="pbmit-button-icon">
@@ -422,7 +422,7 @@
 												<div class="text-center">
 													<div style="border-radius: 8px; overflow: hidden; margin-bottom: 12px;">
 														@php $defaultSettings = \App\Models\GeneralSetting::first(); @endphp
-														<img src="{{ isset($part['image']) ? asset('storage/' . $part['image']) : asset('frontend/images/no-image.png') }}"
+														<img src="{{ isset($part['image']) ? \App\Support\MediaResolver::shortUrl($part['image']) : '/images/no-image.png' }}"
 															alt="{{ $part['name'] ?? 'Part' }}" class="img-fluid w-100"
 															style="height: 180px; object-fit: contain;" loading="lazy" decoding="async">
 													</div>
@@ -446,7 +446,7 @@
 												<div class="text-center">
 													<div style="border-radius: 8px; overflow: hidden; margin-bottom: 12px;">
 														@php $defaultSettings = \App\Models\GeneralSetting::first(); @endphp
-														<img src="{{ isset($part['image']) ? asset('storage/' . $part['image']) : asset('frontend/images/no-image.png') }}"
+														<img src="{{ isset($part['image']) ? \App\Support\MediaResolver::shortUrl($part['image']) : '/images/no-image.png' }}"
 															alt="{{ $part['name'] ?? 'Part' }}" class="img-fluid w-100"
 															style="height: 180px; object-fit: contain;" loading="lazy" decoding="async">
 													</div>
@@ -509,13 +509,13 @@
 															<div class="pbmit-ihbox-icon">
 																<div class="pbmit-ihbox-icon-wrapper pbmit-icon-type-icon">
 																	@if(isset($step['image']) && $step['image'])
-																		<img src="{{ asset('storage/' . $step['image']) }}"
+																		<img src="{{ \App\Support\MediaResolver::shortUrl($step['image']) }}"
 																			alt="{{ $step['title'] ?? '' }}"
 																			style="width: 80px; height: 80px; object-fit: contain;" loading="lazy" decoding="async">
 																	@else
 																		@php $defaultSettings = \App\Models\GeneralSetting::first(); @endphp
 																		@if($defaultSettings && $defaultSettings->default_icon_image)
-																			<img src="{{ asset('storage/' . $defaultSettings->default_icon_image) }}"
+																			<img src="{{ \App\Support\MediaResolver::shortUrl($defaultSettings->default_icon_image) }}"
 																				alt="{{ $step['title'] ?? '' }}"
 																				style="width: 80px; height: 80px; object-fit: contain;" loading="lazy" decoding="async">
 																		@endif
@@ -564,7 +564,7 @@
 													@if(isset($product) && $product->client_review_images && is_array($product->client_review_images) && count($product->client_review_images) > 0)
 														@foreach($product->client_review_images as $img)
 															<div class="swiper-slide">
-																<img src="{{ asset('storage/' . $img) }}" class="img-fluid"
+																<img src="{{ \App\Support\MediaResolver::shortUrl($img) }}" class="img-fluid"
 																	style="border-radius: 8px; height: 350px; object-fit: cover; width: 100%;"
 																	alt="Client Site Work" loading="lazy" decoding="async">
 															</div>
@@ -665,7 +665,7 @@
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
 													@php $defaultSettings = \App\Models\GeneralSetting::first(); @endphp
-													<img src="{{ ($relProduct->image && file_exists(public_path('storage/' . $relProduct->image))) ? asset('storage/' . $relProduct->image) : ($defaultSettings && $defaultSettings->default_product_image ? asset('storage/' . $defaultSettings->default_product_image) : asset('frontend/images/service/service-01.jpg')) }}"
+													<img src="{{ ($relProduct->image && file_exists(public_path('storage/' . $relProduct->image))) ? \App\Support\MediaResolver::shortUrl($relProduct->image) : ($defaultSettings && $defaultSettings->default_product_image ? \App\Support\MediaResolver::shortUrl($defaultSettings->default_product_image) : '/images/service-01.jpg') }}"
 														class="img-fluid w-100"
 														style="aspect-ratio: 770/520; object-fit: contain; background-color: #ffffff;"
 														alt="{{ $relProduct->title }}" loading="lazy" decoding="async">

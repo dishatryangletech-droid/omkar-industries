@@ -73,7 +73,7 @@
                             @if($content->video_file)
                                 <small class="text-success d-block mt-1">Video currently uploaded</small>
                                 <video width="100%" height="150" controls class="mt-2" style="border-radius: 8px;">
-                                    <source src="{{ asset('storage/' . $content->video_file) }}" type="video/mp4">
+                                    <source src="{{ \App\Support\MediaResolver::shortUrl($content->video_file) }}" type="video/mp4">
                                     Your browser does not support the video tag.
                                 </video>
                             @endif
@@ -84,7 +84,7 @@
                                 onchange="previewImage(this)">
                                         <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP. Recommended size: 1024x1024px.</small>
                             @if($content->background_photo)
-                                <img id="image_preview" src="{{ asset('storage/' . $content->background_photo) }}"
+                                <img id="image_preview" src="{{ \App\Support\MediaResolver::shortUrl($content->background_photo) }}"
                                     class="img-preview shadow-sm">
                             @else
                                 <img id="image_preview" src="" class="img-preview" style="display: none;">

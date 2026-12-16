@@ -37,7 +37,7 @@
                                 @if($settings->default_banner_image)
                                     <div class="mt-2">
                                         <p class="mb-1 text-muted small">Current default banner:</p>
-                                        <img src="{{ asset('storage/' . $settings->default_banner_image) }}" alt="Default Banner" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($settings->default_banner_image) }}" alt="Default Banner" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
                                     </div>
                                 @endif
                              </div>
@@ -55,7 +55,7 @@
                                 @if($settings->default_product_image)
                                     <div class="mt-2">
                                         <p class="mb-1 text-muted small">Current default product image:</p>
-                                        <img src="{{ asset('storage/' . $settings->default_product_image) }}" alt="Default Product" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($settings->default_product_image) }}" alt="Default Product" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
                                     </div>
                                 @endif
                              </div>
@@ -73,7 +73,7 @@
                                 @if($settings->default_icon_image)
                                     <div class="mt-2">
                                         <p class="mb-1 text-muted small">Current default icon image:</p>
-                                        <img src="{{ asset('storage/' . $settings->default_icon_image) }}" alt="Default Icon" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($settings->default_icon_image) }}" alt="Default Icon" class="img-fluid rounded border shadow-sm" style="max-height: 120px;">
                                     </div>
                                 @endif
                              </div>

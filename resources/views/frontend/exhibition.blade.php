@@ -57,7 +57,7 @@
 												<div class="pbmit-featured-wrapper" style="position: relative;">
 													@php
 														$imagePath = $exhibition->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($exhibition->image) 
-															? asset('storage/' . $exhibition->image) 
+															? \App\Support\MediaResolver::shortUrl($exhibition->image) 
 															: asset($defaultImage);
 													@endphp
 													<img src="{{ $imagePath }}" class="img-fluid" alt="{{ $exhibition->title }}" style="width: 100%; height: 260px; object-fit: cover;" loading="lazy" decoding="async">

@@ -9,7 +9,7 @@
     <title>@yield('title', 'Admin Panel') | Omkar Industries</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('frontend/images/omkar-logo.png') }}" />
+    <link rel="icon" type="image/png" href="/images/omkar-logo.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +57,7 @@
             <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
                 <div class="app-brand demo" style="height: 75px !important; padding: 1rem 1.5rem;">
                     <a href="#" class="app-brand-link" style="display: flex; align-items: center; gap: 10px;">
-                        <img src="{{ asset('frontend/images/omkar-logo.png') }}" alt="Omkar Industries" style="height: 50px;
+                        <img src="/images/omkar-logo.png" alt="Omkar Industries" style="height: 50px;
                             width: 50px;
                             object-fit: contain;
                             margin-left: -5px;" />
@@ -325,7 +325,7 @@
                                         @php
                                             $userProfileImg = (isset($user) && $user) ? $user->profile_image : null;
                                             $headerImgPath = $userProfileImg
-                                                ? (str_starts_with($userProfileImg, 'uploads/') ? asset($userProfileImg) : asset('storage/' . $userProfileImg))
+                                                ? (str_starts_with($userProfileImg, 'uploads/') ? asset($userProfileImg) : \App\Support\MediaResolver::shortUrl($userProfileImg))
                                                 : asset('assets/backend/img/avatars/1.png');
                                         @endphp
                                         <img src="{{ $headerImgPath }}" alt class="h-auto rounded-circle"

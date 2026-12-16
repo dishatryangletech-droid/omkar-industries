@@ -41,19 +41,19 @@
 				<div class="d-flex align-items-center justify-content-between gap-2">
 					<div class="omkar-img-card rounded-3 p-2 bg-white text-center border"
 						style="width: 32%; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-color: #ffe8a1 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-						<img src="{{ asset('frontend/images/india-presence/tct-bandsaw-blade-2.png') }}"
+						<img src="/images/tct-bandsaw-blade-2.png"
 							alt="TCT Bandsaw Blade" class="img-fluid" loading="lazy" decoding="async"
 							style="max-height: 90px; max-width: 100%; object-fit: contain;">
 					</div>
 					<div class="omkar-img-card rounded-3 p-2 bg-white text-center border"
 						style="width: 32%; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-color: #ffe8a1 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-						<img src="{{ asset('frontend/images/india-presence/bandsaw-blade-1.png') }}"
+						<img src="/images/bandsaw-blade-1.png"
 							alt="Coiled Bandsaw Blade" class="img-fluid" loading="lazy" decoding="async"
 							style="max-height: 90px; max-width: 100%; object-fit: contain;">
 					</div>
 					<div class="omkar-img-card rounded-3 p-2 bg-white text-center border"
 						style="width: 32%; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-color: #ffe8a1 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-						<img src="{{ asset('frontend/images/india-presence/dachuan-blade-3.png') }}"
+						<img src="/images/dachuan-blade-3.png"
 							alt="Distributor Quality Blade" class="img-fluid" loading="lazy" decoding="async"
 							style="max-height: 90px; max-width: 100%; object-fit: contain;">
 					</div>

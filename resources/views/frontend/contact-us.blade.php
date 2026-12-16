@@ -485,7 +485,7 @@
 											@if($contact->logo)
 												<div class="me-3 rounded-2 border overflow-hidden d-flex align-items-center justify-content-center bg-white shadow-sm"
 													 style="width: 56px; height: 40px; min-width: 56px; border-color: #e2e8f0 !important; padding: 2px;">
-													<img src="{{ asset('storage/' . $contact->logo) }}" alt="{{ $contact->country_name }}"
+													<img src="{{ \App\Support\MediaResolver::shortUrl($contact->logo) }}" alt="{{ $contact->country_name }}"
 														 style="max-height: 100%; max-width: 100%; object-fit: contain;" loading="lazy" decoding="async">
 												</div>
 											@else

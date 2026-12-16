@@ -39,18 +39,18 @@
                 <tbody>
                     @foreach($clients as $client)
                         @php
-                            $logoUrl = asset('storage/' . $client->icon);
+                            $logoUrl = \App\Support\MediaResolver::shortUrl($client->icon);
                             if (!empty($client->icon)) {
                                 if (filter_var($client->icon, FILTER_VALIDATE_URL)) {
                                     $logoUrl = $client->icon;
                                 } elseif (file_exists(public_path('storage/clients/' . $client->icon))) {
                                     $logoUrl = asset('storage/clients/' . $client->icon);
                                 } elseif (file_exists(public_path('storage/' . $client->icon))) {
-                                    $logoUrl = asset('storage/' . $client->icon);
+                                    $logoUrl = \App\Support\MediaResolver::shortUrl($client->icon);
                                 } elseif (file_exists(public_path('uploads/clients/' . $client->icon))) {
                                     $logoUrl = asset('uploads/clients/' . $client->icon);
                                 } elseif (file_exists(public_path('frontend/images/' . $client->icon))) {
-                                    $logoUrl = asset('frontend/images/' . $client->icon);
+                                    $logoUrl = \App\Support\MediaResolver::shortUrl($client->icon);
                                 }
                             }
                         @endphp

@@ -49,7 +49,7 @@
                                     <small class="text-muted">Download to review the candidate's profile</small>
                                 </div>
                             </div>
-                            <a href="{{ asset('storage/' . $jobApplication->resume) }}" class="btn btn-primary btn-sm px-3" download>
+                            <a href="{{ \App\Support\MediaResolver::shortUrl($jobApplication->resume) }}" class="btn btn-primary btn-sm px-3" download>
                                 <i class="ti ti-download me-1"></i> Download
                             </a>
                         </div>

@@ -7,13 +7,13 @@
 					<div class="site-branding">
 						<h1 class="site-title">
 							<a href="/index-2" style="display: flex; align-items: center;">
-								<img class="pbmit-main-logo" src="{{ asset('frontend/images/full-logo2.png') }}"
+								<img class="pbmit-main-logo" src="/images/full-logo2.png"
 									alt="Induyst" style="width: auto; height: auto; max-height: 100%; max-width: 400px;
     margin-top: 6px;
     margin-left: 22px;
     padding-right: 5px;">
 								<img class="pbmit-main-logo pbmit-round-logo"
-									src="{{ asset('frontend/images/omkar-logo2.png') }}" alt="Omkar"
+									src="/images/omkar-logo2.png" alt="Omkar"
 									style="width: auto; height: auto; max-height: 80px; max-width: 90px; margin-top: -6px; margin-left: 12px; padding: 2px 6px;">
 								<style>
 									.pbmit-sticky-header .pbmit-main-logo {
@@ -76,12 +76,12 @@
 										color: var(--pbmit-global-color) !important;
 									}
 								</style>
-								<img class="pbmit-sticky-logo" src="{{ asset('frontend/images/full-logo.png') }}"
+								<img class="pbmit-sticky-logo" src="/images/full-logo.png"
 									alt="Induyst" style="width: auto; height: auto; padding: 2px 0; vertical-align: middle;">
 								<span class="pbmit-sticky-logo"
 									style="margin-top: 0 !important; margin-left: 12px; margin-right: 12px; width: 1px !important; height: 45px !important; background-color: #bbb; vertical-align: middle;"></span>
 								<img class="pbmit-sticky-logo pbmit-sticky-round-logo"
-									src="{{ asset('frontend/images/omkar-logo-bc-2.png') }}" alt="Omkar"
+									src="/images/omkar-logo-bc-2.png" alt="Omkar"
 									style="width: auto !important; height: auto !important; max-width: 90px !important; max-height: 80px !important; margin-top: 0 !important; padding: 2px 6px !important; vertical-align: middle;">
 							</a>
 						</h1>
@@ -244,7 +244,7 @@
 																		class="col-md-4 text-center {{ $loop->iteration > 3 ? 'pt-2' : '' }}">
 																		<a href="{{ $navUrl }}" class="d-block"
 																			style="padding: 0; text-decoration: none;">
-																			<img src="{{ ($navProduct->image && file_exists(public_path('storage/' . $navProduct->image))) ? asset('storage/' . $navProduct->image) : asset('frontend/images/portfolio/portfolio-img-01.jpg') }}"
+																			<img src="{{ ($navProduct->image && file_exists(public_path('storage/' . $navProduct->image))) ? \App\Support\MediaResolver::shortUrl($navProduct->image) : '/images/portfolio-img-01.jpg' }}"
 																				class="img-fluid rounded w-100"
 																				style="height: 100px; object-fit: contain;"
 																				alt="{{ $navProduct->title }}">
@@ -257,7 +257,7 @@
 																	<a href="{{ $otherProduct ? route('product-details', ['slug' => $otherProduct->slug]) : '/products' }}"
 																		class="d-block"
 																		style="padding: 0; text-decoration: none;">
-																		<img src="{{ ($otherProduct && $otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																		<img src="{{ ($otherProduct && $otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? \App\Support\MediaResolver::shortUrl($otherProduct->image) : '/images/portfolio-single-01.webp' }}"
 																			class="img-fluid rounded w-100"
 																			style="height: 100px; object-fit: contain;"
 																			alt="{{ $otherProduct ? $otherProduct->title : 'Other Products' }}">
@@ -272,7 +272,7 @@
 															<div
 																class="position-relative h-100 rounded overflow-hidden shadow-sm">
 																@if($otherProduct)
-																	<img src="{{ ($otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																	<img src="{{ ($otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? \App\Support\MediaResolver::shortUrl($otherProduct->image) : '/images/portfolio-single-01.webp' }}"
 																		class="img-fluid w-100 h-100"
 																		style="object-fit: cover; min-height: 250px;"
 																		alt="{{ $otherProduct->title }}">
@@ -294,7 +294,7 @@
 																		</a>
 																	</div>
 																@else
-																	<img src="{{ asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																	<img src="/images/portfolio-single-01.webp"
 																		class="img-fluid w-100 h-100"
 																		style="object-fit: cover; min-height: 250px;"
 																		alt="Featured Product">

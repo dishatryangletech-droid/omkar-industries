@@ -65,7 +65,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-01.jpg') }}"
+												<img src="/images/history-01.jpg"
 													class="img-fluid" alt="1977 - Foundation">
 											</div>
 										</div>
@@ -92,7 +92,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-02.jpg') }}"
+												<img src="/images/history-02.jpg"
 													class="img-fluid" alt="2010 - Expansion">
 											</div>
 										</div>
@@ -119,7 +119,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-03.jpg') }}"
+												<img src="/images/history-03.jpg"
 													class="img-fluid" alt="2016 - Global Exports">
 											</div>
 										</div>
@@ -146,7 +146,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-04.jpg') }}"
+												<img src="/images/history-04.jpg"
 													class="img-fluid" alt="2018 - Export Growth">
 											</div>
 										</div>
@@ -173,7 +173,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-05.jpg') }}"
+												<img src="/images/history-05.jpg"
 													class="img-fluid" alt="2026 - 34+ Countries Global Offices">
 											</div>
 										</div>
@@ -200,7 +200,7 @@
 										</div>
 										<div class="col-lg-5 pbmit-ourhistory-left">
 											<div class="pbmit-timeline-image">
-												<img src="{{ asset('frontend/images/history/history-06.jpg') }}"
+												<img src="/images/history-06.jpg"
 													class="img-fluid" alt="Present - Smart Automation">
 											</div>
 										</div>

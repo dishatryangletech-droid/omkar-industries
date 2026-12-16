@@ -94,7 +94,7 @@
                                 @endphp
                                 @if($displayImage)
                                     <div class="avatar avatar-md">
-                                        <img src="{{ asset('storage/' . $displayImage) }}" alt="Product" class="rounded border">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($displayImage) }}" alt="Product" class="rounded border">
                                     </div>
                                 @else
                                     <span class="badge bg-label-secondary">N/A</span>

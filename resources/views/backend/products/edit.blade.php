@@ -281,7 +281,7 @@
                                         style="width: 80px; height: auto; flex-shrink:0; {{ $product->image ? 'display: block;' : 'display: none;' }}"
                                         id="main_image_preview_wrap">
                                         @if($product->image)
-                                            <img id="main_image_preview" src="{{ asset('storage/' . $product->image) }}"
+                                            <img id="main_image_preview" src="{{ \App\Support\MediaResolver::shortUrl($product->image) }}"
                                                 class="w-100 object-fit-cover rounded mb-2" alt="Preview">
                                             <div class="form-check form-check-danger text-start">
                                                 <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image" value="1">
@@ -305,7 +305,7 @@
                                     </div>
                                     <div class="img-preview-box border rounded p-1" style="width: 80px; height: auto; flex-shrink:0; {{ $product->banner_image ? 'display: block;' : 'display: none;' }}" id="banner_image_preview_wrap">
                                         @if($product->banner_image)
-                                            <img id="banner_image_preview" src="{{ asset('storage/' . $product->banner_image) }}" class="w-100 object-fit-cover rounded mb-2" alt="Preview">
+                                            <img id="banner_image_preview" src="{{ \App\Support\MediaResolver::shortUrl($product->banner_image) }}" class="w-100 object-fit-cover rounded mb-2" alt="Preview">
                                             <div class="form-check form-check-danger text-start">
                                                 <input class="form-check-input" type="checkbox" name="delete_banner_image" id="delete_banner_image" value="1">
                                                 <label class="form-check-label text-danger small" for="delete_banner_image" style="font-size: 0.7rem;">Remove</label>
@@ -327,7 +327,7 @@
                                     </div>
                                     @if($product->brochure)
                                         <div class="border rounded p-1 text-center" style="width: 80px; flex-shrink:0;">
-                                            <a href="{{ asset('storage/' . $product->brochure) }}" target="_blank" class="btn btn-sm btn-outline-primary mb-2 p-1" title="View Brochure">
+                                            <a href="{{ \App\Support\MediaResolver::shortUrl($product->brochure) }}" target="_blank" class="btn btn-sm btn-outline-primary mb-2 p-1" title="View Brochure">
                                                 <i class="ti ti-file-text"></i> View
                                             </a>
                                             <div class="form-check form-check-danger text-start ms-1">
@@ -402,7 +402,7 @@
                                                                     <i class="ti ti-video text-primary fs-5"></i>
                                                                     <span class="small text-truncate" style="max-width: 180px;">{{ basename($videoFile) }}</span>
                                                                 </div>
-                                                                <a href="{{ $isLocalFile ? asset('storage/' . $videoFile) : $videoFile }}" target="_blank" class="btn btn-xs btn-outline-primary py-0 px-2">
+                                                                <a href="{{ $isLocalFile ? \App\Support\MediaResolver::shortUrl($videoFile) : $videoFile }}" target="_blank" class="btn btn-xs btn-outline-primary py-0 px-2">
                                                                     <i class="ti ti-eye me-1"></i> View Video
                                                                 </a>
                                                             </div>
@@ -416,7 +416,7 @@
                                                             <input type="hidden" name="product_videos[{{ $idx }}][existing_thumbnail]" value="{{ $thumbFile }}">
                                                             @if($thumbFile)
                                                                 <div class="mt-1 d-flex align-items-center gap-2">
-                                                                    <img src="{{ $isLocalThumb ? asset('storage/' . $thumbFile) : $thumbFile }}" style="width: 50px; height: 35px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
+                                                                    <img src="{{ $isLocalThumb ? \App\Support\MediaResolver::shortUrl($thumbFile) : $thumbFile }}" style="width: 50px; height: 35px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
                                                                     <small class="text-muted" style="font-size: 0.72rem;">Current thumbnail kept if no new file chosen.</small>
                                                                 </div>
                                                             @else
@@ -472,7 +472,7 @@
                                 <div class="d-flex flex-wrap gap-2">
                                     @foreach($product->slider_images as $img)
                                         <div class="position-relative border rounded p-1" style="width: 80px; height: 80px;">
-                                            <img src="{{ asset('storage/' . $img) }}" class="w-100 h-100 object-fit-cover rounded"
+                                            <img src="{{ \App\Support\MediaResolver::shortUrl($img) }}" class="w-100 h-100 object-fit-cover rounded"
                                                 alt="Slider">
                                             <input type="hidden" name="existing_slider_images[]" value="{{ $img }}">
                                             <button type="button"
@@ -608,7 +608,7 @@
                                         @if(isset($part['image']))
                                             <input type="hidden" name="specially_designed_parts[{{ $idx }}][existing_image]" value="{{ $part['image'] }}">
                                             <div class="mt-2 text-center border rounded p-1 bg-white">
-                                                <img src="{{ asset('storage/' . $part['image']) }}" alt="Part Image" class="img-thumbnail" style="max-height: 80px;">
+                                                <img src="{{ \App\Support\MediaResolver::shortUrl($part['image']) }}" alt="Part Image" class="img-thumbnail" style="max-height: 80px;">
                                                 <div class="form-check form-check-danger text-start ms-1 mt-1">
                                                     <input class="form-check-input" type="checkbox" name="specially_designed_parts[{{ $idx }}][remove_image]" id="remove_special_part_image_{{ $idx }}" value="1">
                                                     <label class="form-check-label text-danger small" for="remove_special_part_image_{{ $idx }}" style="font-size: 0.75rem;">Remove Image</label>
@@ -644,7 +644,7 @@
                                         @if(isset($part['image']))
                                             <input type="hidden" name="image_parts[{{ $idx }}][existing_image]" value="{{ $part['image'] }}">
                                             <div class="mt-2 text-center border rounded p-1 bg-white">
-                                                <img src="{{ asset('storage/' . $part['image']) }}" alt="Part Image" class="img-thumbnail" style="max-height: 80px;">
+                                                <img src="{{ \App\Support\MediaResolver::shortUrl($part['image']) }}" alt="Part Image" class="img-thumbnail" style="max-height: 80px;">
                                                 <div class="form-check form-check-danger text-start ms-1 mt-1">
                                                     <input class="form-check-input" type="checkbox" name="image_parts[{{ $idx }}][remove_image]" id="remove_image_part_{{ $idx }}" value="1">
                                                     <label class="form-check-label text-danger small" for="remove_image_part_{{ $idx }}" style="font-size: 0.75rem;">Remove Image</label>
@@ -750,7 +750,7 @@
                                         <input type="file" name="process_steps[{{ $idx }}][image]" class="form-control" accept="image/*">
                                         @if(isset($step['image']))
                                             <div class="mt-2 text-center border rounded p-1 bg-white">
-                                                <img src="{{ asset('storage/' . $step['image']) }}" class="img-fluid" style="height: 60px; object-fit: contain;">
+                                                <img src="{{ \App\Support\MediaResolver::shortUrl($step['image']) }}" class="img-fluid" style="height: 60px; object-fit: contain;">
                                                 <input type="hidden" name="process_steps[{{ $idx }}][existing_image]" value="{{ $step['image'] }}">
                                                 <div class="form-check form-check-danger text-start ms-1 mt-1">
                                                     <input class="form-check-input" type="checkbox" name="process_steps[{{ $idx }}][remove_image]" id="remove_step_image_{{ $idx }}" value="1">
@@ -793,7 +793,7 @@
                             <div class="d-flex flex-wrap gap-2">
                                 @foreach($product->client_review_images as $img)
                                     <div class="position-relative border rounded p-1" style="width: 80px; height: 80px;">
-                                        <img src="{{ asset('storage/' . $img) }}" class="w-100 h-100 object-fit-cover rounded" alt="Slider">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($img) }}" class="w-100 h-100 object-fit-cover rounded" alt="Slider">
                                         <input type="hidden" name="existing_client_review_images[]" value="{{ $img }}">
                                         <button type="button" class="btn btn-danger btn-xs position-absolute top-0 end-0 m-1 p-0 shadow-sm" style="width: 20px; height: 20px; line-height: 1; border-radius: 50%;" onclick="this.parentElement.remove()">
                                             <i class="ti ti-x" style="font-size: 12px;"></i>

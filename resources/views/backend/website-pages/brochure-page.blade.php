@@ -36,7 +36,7 @@
                                         <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: PDF only. Max size: 5MB.</small>
                                 @if($homePage->brochure_pdf)
                                     <div class="mt-2">
-                                        <a href="{{ asset('storage/' . $homePage->brochure_pdf) }}" target="_blank"
+                                        <a href="{{ \App\Support\MediaResolver::shortUrl($homePage->brochure_pdf) }}" target="_blank"
                                             class="btn btn-sm btn-outline-primary">
                                             <i class="ti ti-file-pdf me-1"></i> View Current PDF
                                         </a>

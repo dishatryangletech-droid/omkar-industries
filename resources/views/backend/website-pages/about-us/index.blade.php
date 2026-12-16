@@ -135,7 +135,7 @@
                                     </div>
                                     <div>
                                         @if($mainSection->about_page_photo)
-                                            <img id="about_page_image_preview" src="{{ asset('storage/' . $mainSection->about_page_photo) }}" class="img-preview" style="height: 110px; width: 110px; object-fit: cover;">
+                                            <img id="about_page_image_preview" src="{{ \App\Support\MediaResolver::shortUrl($mainSection->about_page_photo) }}" class="img-preview" style="height: 110px; width: 110px; object-fit: cover;">
                                         @else
                                             <img id="about_page_image_preview" src="" class="img-preview" style="display: none; height: 110px; width: 110px; object-fit: cover;">
                                         @endif
@@ -194,7 +194,7 @@
                                 <input type="file" name="photo" class="form-control form-control-sm mb-2" accept="image/*" onchange="previewMainImage(this)">
                                         <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP. Recommended size: 1024x1024px.</small>
                                 @if($mainSection->photo)
-                                    <img id="image_preview" src="{{ asset('storage/' . $mainSection->photo) }}" class="img-preview">
+                                    <img id="image_preview" src="{{ \App\Support\MediaResolver::shortUrl($mainSection->photo) }}" class="img-preview">
                                 @else
                                     <img id="image_preview" src="" class="img-preview" style="display: none;">
                                 @endif

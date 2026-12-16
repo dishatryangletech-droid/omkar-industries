@@ -7,13 +7,13 @@
 					<div class="site-branding">
 						<h1 class="site-title">
 							<a href="/index-2" style="display: flex; align-items: center;">
-								<img class="pbmit-main-logo" src="{{ asset('frontend/images/full-logo2.png') }}"
+								<img class="pbmit-main-logo" src="/images/full-logo2.png"
 									alt="Induyst" style="width: auto; height: auto; max-height: 100%; max-width: 430px;
     margin-top: 29px;
     margin-left: -10px;
     padding-right: 5px;">
 								<img class="pbmit-main-logo pbmit-round-logo"
-									src="{{ asset('frontend/images/omkar-logo2.png') }}" alt="Omkar"
+									src="/images/omkar-logo2.png" alt="Omkar"
 									style="width: auto; height: auto; max-height: 80px; max-width: 90px; margin-top: -6px; margin-left: 12px; padding: 2px 6px;">
 								<style>
 									.pbmit-sticky-header .pbmit-main-logo {
@@ -32,48 +32,76 @@
 										margin-right: 20px;
 									}
 
+									@media (max-width: 991px) {
+										.site-branding .site-title {
+											margin: 0 !important;
+										}
+										.pbmit-logo-area-inner {
+											padding: 6px 0 !important;
+											min-height: 58px;
+										}
+									}
+
 									@media (max-width: 767px) {
+										.pbmit-logo-area-inner {
+											max-height: 64px;
+											overflow: hidden;
+										}
 										.pbmit-main-logo {
-											width: 220px !important;
-											max-width: 100% !important;
-											margin-top: 10px !important;
-											margin-left: -10px !important;
+											width: 170px !important;
+											max-width: 170px !important;
+											height: auto !important;
+											max-height: none !important;
+											margin-top: 0 !important;
+											margin-left: 0 !important;
+											padding-right: 0 !important;
+											object-fit: contain;
 										}
 
 										.pbmit-main-logo.pbmit-round-logo {
 											width: auto !important;
-											max-width: 65px !important;
-											max-height: 60px !important;
-											margin-top: 5px !important;
-											margin-left: 8px !important;
-											padding: 2px !important;
+											max-width: 48px !important;
+											max-height: 44px !important;
+											margin-top: 0 !important;
+											margin-left: 6px !important;
+											padding: 0 !important;
+											object-fit: contain;
+										}
+
+										.pbmit-sticky-header {
+											box-shadow: 0 4px 18px rgba(22, 34, 45, 0.08) !important;
+											border-bottom: 1px solid rgba(22, 34, 45, 0.06);
 										}
 
 										.pbmit-sticky-header .pbmit-sticky-logo {
-											max-height: 44px !important;
-											max-width: 145px !important;
-											width: auto !important;
+											width: 138px !important;
+											max-width: 138px !important;
+											height: auto !important;
+											max-height: none !important;
 											margin-top: 0 !important;
 											margin-left: 0 !important;
 										}
 
 										.pbmit-sticky-header span.pbmit-sticky-logo {
-											height: 30px !important;
-											margin-left: 8px !important;
-											margin-right: 8px !important;
+											width: 1px !important;
+											height: 28px !important;
+											margin-left: 10px !important;
+											margin-right: 10px !important;
+											background-color: rgba(22, 34, 45, 0.16) !important;
+											flex-shrink: 0;
 										}
 
 										.pbmit-sticky-header .pbmit-sticky-logo.pbmit-sticky-round-logo {
 											width: auto !important;
-											max-width: 48px !important;
-											max-height: 44px !important;
+											max-width: 44px !important;
+											max-height: 40px !important;
 											margin-top: 0 !important;
 											margin-left: 0 !important;
 											padding: 0 !important;
 										}
 
 										.pbmit-sticky-header .pbmit-top-area .container-fluid {
-											padding: 6px 15px !important;
+											padding: 8px 14px !important;
 										}
 
 										.pbmit-sticky-header .pbmit-logo-area-inner {
@@ -142,13 +170,13 @@
 										color: #9e6300 !important;
 									}
 								</style>
-								<img class="pbmit-sticky-logo" src="{{ asset('frontend/images/full-logo.png') }}"
+								<img class="pbmit-sticky-logo" src="/images/full-logo.png"
 									alt="Induyst"
 									style="width: auto; height: auto; padding: 2px 0; vertical-align: middle;">
 								<span class="pbmit-sticky-logo"
 									style="margin-top: 0 !important; margin-left: 12px; margin-right: 12px; width: 1px !important; height: 45px !important; background-color: #bbb; vertical-align: middle;"></span>
 								<img class="pbmit-sticky-logo pbmit-sticky-round-logo"
-									src="{{ asset('frontend/images/omkar-logo-bc-2.png') }}" alt="Omkar"
+									src="/images/omkar-logo-bc-2.png" alt="Omkar"
 									style="width: auto !important; height: auto !important; max-width: 90px !important; max-height: 80px !important; margin-top: 0 !important; padding: 2px 6px !important; vertical-align: middle;">
 							</a>
 						</h1>
@@ -316,7 +344,7 @@
 																		class="col-md-4 text-center {{ $loop->iteration > 3 ? 'pt-2' : '' }}">
 																		<a href="{{ $navUrl }}" class="d-block"
 																			style="padding: 0; text-decoration: none;">
-																			<img src="{{ ($navProduct->image && file_exists(public_path('storage/' . $navProduct->image))) ? asset('storage/' . $navProduct->image) : asset('frontend/images/portfolio/portfolio-img-01.jpg') }}"
+																			<img src="{{ ($navProduct->image && file_exists(public_path('storage/' . $navProduct->image))) ? \App\Support\MediaResolver::shortUrl($navProduct->image) : '/images/portfolio-img-01.jpg' }}"
 																				class="img-fluid rounded w-100"
 																				loading="lazy" decoding="async"
 																				style="height: 100px; object-fit: contain;"
@@ -330,7 +358,7 @@
 																	<a href="{{ $otherProduct ? route('product-details', ['slug' => $otherProduct->slug]) : '/products' }}"
 																		class="d-block"
 																		style="padding: 0; text-decoration: none;">
-																		<img src="{{ ($otherProduct && $otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																		<img src="{{ ($otherProduct && $otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? \App\Support\MediaResolver::shortUrl($otherProduct->image) : '/images/portfolio-single-01.webp' }}"
 																			class="img-fluid rounded w-100"
 																			loading="lazy" decoding="async"
 																			style="height: 100px; object-fit: contain;"
@@ -346,7 +374,7 @@
 															<div
 																class="position-relative h-100 rounded overflow-hidden shadow-sm">
 																@if($otherProduct)
-																	<img src="{{ ($otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? asset('storage/' . $otherProduct->image) : asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																	<img src="{{ ($otherProduct->image && file_exists(public_path('storage/' . $otherProduct->image))) ? \App\Support\MediaResolver::shortUrl($otherProduct->image) : '/images/portfolio-single-01.webp' }}"
 																		class="img-fluid w-100 h-100"
 																		loading="lazy" decoding="async"
 																		style="object-fit: cover; min-height: 250px;"
@@ -369,7 +397,7 @@
 																		</a>
 																	</div>
 																@else
-																	<img src="{{ asset('frontend/images/portfolio/portfolio-single-01.webp') }}"
+																	<img src="/images/portfolio-single-01.webp"
 																		class="img-fluid w-100 h-100"
 																		loading="lazy" decoding="async"
 																		style="object-fit: cover; min-height: 250px;"
@@ -413,13 +441,13 @@
 											$headerSettings = $headerSettings ?? (\Illuminate\Support\Facades\Storage::disk('local')->exists('header_settings.json') ? json_decode(\Illuminate\Support\Facades\Storage::disk('local')->get('header_settings.json'), true) : []);
 											$hasBrochure = !empty($headerSettings['brochure_file']) && \Illuminate\Support\Facades\Storage::disk('public')->exists($headerSettings['brochure_file']);
 											$brochureTitle = !empty($headerSettings['brochure_title']) ? $headerSettings['brochure_title'] : 'Brochure';
-											$brochureUrl = $hasBrochure ? route('uploads.public', ['path' => $headerSettings['brochure_file']]) : null;
+											$brochureUrl = $hasBrochure ? \App\Support\MediaResolver::shortUrl($headerSettings['brochure_file']) : null;
 
 											$hasVideoFile = !empty($headerSettings['video_file']) && \Illuminate\Support\Facades\Storage::disk('public')->exists($headerSettings['video_file']);
 											$hasVideoLink = !empty($headerSettings['video_link']);
 											$hasVideo = $hasVideoFile || $hasVideoLink;
 											$videoTitle = !empty($headerSettings['video_title']) ? $headerSettings['video_title'] : 'Watch Video';
-											$videoUrl = $hasVideoFile ? route('uploads.public', ['path' => $headerSettings['video_file']]) : ($hasVideoLink ? $headerSettings['video_link'] : null);
+											$videoUrl = $hasVideoFile ? \App\Support\MediaResolver::shortUrl($headerSettings['video_file']) : ($hasVideoLink ? $headerSettings['video_link'] : null);
 										@endphp
 
 										@if($hasBrochure)
@@ -449,7 +477,7 @@
 							.pbmit-header-action-buttons {
 								display: flex;
 								align-items: center;
-								gap: 8px;
+								gap: 10px;
 							}
 
 							.pbmit-header-icon-btn {
@@ -457,69 +485,82 @@
 								display: inline-flex;
 								align-items: center;
 								justify-content: center;
-								width: 54px;
-								height: 54px;
-								border-radius: 10px;
-								border: none !important;
+								width: 42px;
+								height: 42px;
+								border-radius: 50%;
+								background: #f6f7f9;
+								border: 1px solid rgba(22, 34, 45, 0.08) !important;
 								outline: none !important;
 								text-decoration: none !important;
-								transition: all 0.3s ease;
+								transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 								box-sizing: border-box;
-								box-shadow: none !important;
+								box-shadow: 0 2px 8px rgba(22, 34, 45, 0.06) !important;
 							}
 
-							/* White inner box icon holder matching "Get In Touch" */
 							.pbmit-header-icon-btn .btn-icon-box {
 								display: flex;
 								align-items: center;
 								justify-content: center;
-								width: 44px;
-								height: 44px;
-								background-color: #ffffff;
-								border-radius: 10px;
+								width: 100%;
+								height: 100%;
+								background-color: transparent;
+								border-radius: 50%;
 								border: none !important;
 								transition: all 0.3s ease;
 							}
 
-							.pbmit-header-icon-btn.btn-brochure {
-								background-color: #febd17;
-							}
-
-							.pbmit-header-icon-btn.btn-brochure .btn-icon-box i {
-								color: #000000ff;
-								font-size: 20px;
-								transition: transform 0.3s ease;
-							}
-
-							.pbmit-header-icon-btn.btn-brochure:hover {
-								background-color: #febd17;
-								transform: translateY(-2px);
-								box-shadow: #febd17 !important;
-							}
-
-							.pbmit-header-icon-btn.btn-brochure:hover .btn-icon-box i {
-								transform: translateY(2px);
-							}
-
-							.pbmit-header-icon-btn.btn-video {
-								background-color: var(--pbmit-global-color, #febd17);
+							.pbmit-header-icon-btn .btn-icon-box i {
+								color: #16222d;
+								font-size: 16px;
+								transition: transform 0.3s ease, color 0.3s ease;
 							}
 
 							.pbmit-header-icon-btn.btn-video .btn-icon-box i {
-								color: var(--pbmit-blackish-color, #16222d);
-								font-size: 18px;
-								transition: transform 0.3s ease;
+								font-size: 15px;
 								margin-left: 2px;
 							}
 
-							.pbmit-header-icon-btn.btn-video:hover {
-								background-color: #e5a70d;
+							.pbmit-header-icon-btn:hover {
+								background: linear-gradient(135deg, #ffd043 0%, #febd17 100%);
+								border-color: #febd17 !important;
 								transform: translateY(-2px);
-								box-shadow: 0 4px 12px rgba(254, 189, 23, 0.4) !important;
+								box-shadow: 0 6px 16px rgba(254, 189, 23, 0.35) !important;
 							}
 
-							.pbmit-header-icon-btn.btn-video:hover .btn-icon-box i {
-								transform: scale(1.15);
+							.pbmit-header-icon-btn:hover .btn-icon-box i {
+								color: #16222d;
+								transform: scale(1.1);
+							}
+
+							.pbmit-header-social .pbmit-social-links li a {
+								display: inline-flex !important;
+								align-items: center !important;
+								justify-content: center !important;
+								width: 42px !important;
+								height: 42px !important;
+								border-radius: 50% !important;
+								background: #f6f7f9 !important;
+								color: #16222d !important;
+								border: 1px solid rgba(22, 34, 45, 0.08) !important;
+								box-shadow: 0 2px 8px rgba(22, 34, 45, 0.06) !important;
+								transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+							}
+
+							.pbmit-header-social .pbmit-social-links li a i {
+								color: #16222d !important;
+								transition: transform 0.3s ease, color 0.3s ease !important;
+							}
+
+							.pbmit-header-social .pbmit-social-links li a:hover {
+								background: linear-gradient(135deg, #ffd043 0%, #febd17 100%) !important;
+								border-color: #febd17 !important;
+								transform: translateY(-2px) !important;
+								box-shadow: 0 6px 16px rgba(254, 189, 23, 0.35) !important;
+							}
+
+							.pbmit-header-social .pbmit-social-links li a:hover i {
+								color: #16222d !important;
+								transform: scale(1.1) !important;
 							}
 
 							/* Custom CSS Tooltip - Always 100% Reliable */

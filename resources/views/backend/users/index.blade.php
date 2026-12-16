@@ -53,7 +53,7 @@
                                         @php
                                             $imagePath = str_starts_with($user->profile_image, 'uploads/') 
                                                 ? asset($user->profile_image) 
-                                                : asset('storage/' . $user->profile_image);
+                                                : \App\Support\MediaResolver::shortUrl($user->profile_image);
                                         @endphp
                                         <img src="{{ $imagePath }}" alt="{{ $user->name }}"
                                             class="img-fluid rounded" style="max-height: 100%; object-fit: contain;">

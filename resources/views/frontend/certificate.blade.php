@@ -50,7 +50,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-01.jpg') }}"
+										<img src="/images/portfolio-01.jpg"
 											class="img-fluid w-100" alt="Certificate 1"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
@@ -67,7 +67,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-02.jpg') }}"
+										<img src="/images/portfolio-02.jpg"
 											class="img-fluid w-100" alt="Certificate 2"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
@@ -84,7 +84,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-03.jpg') }}"
+										<img src="/images/portfolio-03.jpg"
 											class="img-fluid w-100" alt="Certificate 3"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
@@ -101,7 +101,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-04.jpg') }}"
+										<img src="/images/portfolio-04.jpg"
 											class="img-fluid w-100" alt="Certificate 4"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
@@ -117,7 +117,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-05.jpg') }}"
+										<img src="/images/portfolio-05.jpg"
 											class="img-fluid w-100" alt="Certificate 5"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>
@@ -134,7 +134,7 @@
 								<div
 									style="background: #fff; border: 1px solid #eaeaea; border-radius: 15px; padding: 15px; height: 100%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
 									<div style="border-radius: 10px; overflow: hidden; margin-bottom: 20px;">
-										<img src="{{ asset('frontend/images/portfolio/portfolio-06.jpg') }}"
+										<img src="/images/portfolio-06.jpg"
 											class="img-fluid w-100" alt="Certificate 6"
 											style="object-fit: cover; border-radius: 10px;" loading="lazy" decoding="async">
 									</div>

@@ -40,7 +40,7 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     @if($item->image)
-                                        <img src="{{ asset('storage/' . $item->image) }}" alt="Image" class="rounded-circle me-3" style="width: 45px; height: 45px; object-fit: cover;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($item->image) }}" alt="Image" class="rounded-circle me-3" style="width: 45px; height: 45px; object-fit: cover;">
                                     @else
                                         <div class="bg-label-primary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
                                             {{ strtoupper(substr($item->name, 0, 1)) }}

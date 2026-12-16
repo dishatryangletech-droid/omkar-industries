@@ -61,7 +61,7 @@
                             @enderror
                             <div class="mt-2">
                                 @if($user->profile_image)
-                                    <img id="imagePreview" src="{{ asset('storage/' . $user->profile_image) }}" alt="Preview"
+                                    <img id="imagePreview" src="{{ \App\Support\MediaResolver::shortUrl($user->profile_image) }}" alt="Preview"
                                         style="max-width: 200px; max-height: 200px; border-radius: 8px;"
                                         class="img-thumbnail" />
                                 @else

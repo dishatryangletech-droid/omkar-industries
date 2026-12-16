@@ -51,11 +51,11 @@
 														<div class="pbmit-featured-wrapper"
 															style="height: 322px; background: #fff;">
 															@if($blog->image)
-																<img src="{{ asset('storage/' . $blog->image) }}"
+																<img src="{{ \App\Support\MediaResolver::shortUrl($blog->image) }}"
 																	class="img-fluid w-100 h-100" style="object-fit: contain;"
 																	alt="{{ $blog->title }}" loading="lazy" decoding="async">
 															@else
-																<img src="{{ asset('frontend/images/blog/blog-01.jpg') }}"
+																<img src="/images/blog-01.jpg"
 																	class="img-fluid w-100 h-100" style="object-fit: cover;"
 																	alt="{{ $blog->title }}" loading="lazy" decoding="async">
 															@endif

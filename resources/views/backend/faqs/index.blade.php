@@ -91,12 +91,12 @@
                             @if($content->photo)
                                 <div class="mt-3">
                                     <p class="mb-1 fw-medium text-muted small">Current Background Image:</p>
-                                    <img src="{{ asset('storage/' . $content->photo) }}" alt="FAQ Background" class="img-fluid rounded border shadow-sm" style="max-height: 150px; object-fit: cover;">
+                                    <img src="{{ \App\Support\MediaResolver::shortUrl($content->photo) }}" alt="FAQ Background" class="img-fluid rounded border shadow-sm" style="max-height: 150px; object-fit: cover;">
                                 </div>
                             @else
                                 <div class="mt-3">
                                     <p class="mb-1 fw-medium text-muted small">Default Image:</p>
-                                    <img src="{{ asset('frontend/images/homepage-1/bg/accordion-img.jpg') }}" alt="FAQ Default Background" class="img-fluid rounded border shadow-sm" style="max-height: 150px; object-fit: cover;">
+                                    <img src="/images/accordion-img.jpg" alt="FAQ Default Background" class="img-fluid rounded border shadow-sm" style="max-height: 150px; object-fit: cover;">
                                 </div>
                             @endif
                         </div>

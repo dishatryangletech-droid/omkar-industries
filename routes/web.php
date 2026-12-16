@@ -2,21 +2,42 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Serve public-disk uploads when public/storage is a real directory instead
-// of Laravel's symbolic link (common on local Windows/WAMP installations).
+// Serve public-disk uploads & clean short URLs (/images/{file}, /documents/{file}, /videos/{file})
 Route::get('uploaded-media/{path}', function (string $path) {
-    $storageRoot = realpath(storage_path('app/public'));
-    $file = realpath(storage_path('app/public/' . $path));
-
-    abort_unless(
-        $storageRoot && $file && str_starts_with($file, $storageRoot . DIRECTORY_SEPARATOR) && is_file($file),
-        404
-    );
+    $file = \App\Support\MediaResolver::findFile($path);
+    abort_unless($file !== null, 404);
 
     return response()->file($file, [
         'Cache-Control' => 'public, max-age=31536000',
     ]);
 })->where('path', '.*')->name('uploads.public');
+
+Route::get('images/{path}', function (string $path) {
+    $file = \App\Support\MediaResolver::findFile($path);
+    abort_unless($file !== null, 404);
+
+    return response()->file($file, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('media.images');
+
+Route::get('documents/{path}', function (string $path) {
+    $file = \App\Support\MediaResolver::findFile($path);
+    abort_unless($file !== null, 404);
+
+    return response()->file($file, [
+        'Cache-Control' => 'public, max-age=2592000',
+    ]);
+})->where('path', '.*')->name('media.documents');
+
+Route::get('videos/{path}', function (string $path) {
+    $file = \App\Support\MediaResolver::findFile($path);
+    abort_unless($file !== null, 404);
+
+    return response()->file($file, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('media.videos');
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;

@@ -57,6 +57,10 @@
         .pbmit-gallery-img-box.is-loaded .gallery-lazy-img {
             opacity: 1;
         }
+        .pbmit-portfolio-style-1 .pbmit-link {
+            z-index: 10 !important;
+            cursor: pointer;
+        }
         @keyframes galleryShimmer {
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
@@ -150,10 +154,10 @@
 																</div>
 																<img
 																	@if($isInitialVisible)
-																		src="{{ asset('storage/' . $image) }}"
+																		src="{{ \App\Support\MediaResolver::shortUrl($image) }}"
 																	@else
 																		src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-																		data-src="{{ asset('storage/' . $image) }}"
+																		data-src="{{ \App\Support\MediaResolver::shortUrl($image) }}"
 																	@endif
 																	class="img-fluid gallery-lazy-img"
 																	alt="{{ $gallery->tab_name }}"
@@ -162,7 +166,7 @@
 															</div>
 														</div>
 														<a class="pbmit-link" style="border:1px solid #b7b3b37a; border-radius: 10px;"
-															href="{{ asset('storage/' . $image) }}" data-fancybox="gallery" data-caption="{{ $gallery->tab_name }}" aria-label="View {{ $gallery->tab_name }} image"></a>
+															href="{{ \App\Support\MediaResolver::shortUrl($image) }}" data-fancybox="gallery" data-caption="{{ $gallery->tab_name }}" aria-label="View {{ $gallery->tab_name }} image"></a>
 													</div>
 												</div>
 											</article>
@@ -191,7 +195,7 @@
 		<!-- Page Wrapper End -->
 	</div>
 @push('page-js')
-    <script defer src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
+    <script src="{{ asset('frontend/js/fancybox.umd.js') }}"></script>
     <script>
         (function() {
             function initGalleryFancybox() {

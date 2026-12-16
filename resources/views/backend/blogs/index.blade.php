@@ -41,7 +41,7 @@
                             <td>
                                 @if($blog->image)
                                     <div class="avatar avatar-md">
-                                        <img src="{{ asset('storage/' . $blog->image) }}" alt="Blog" class="rounded border">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($blog->image) }}" alt="Blog" class="rounded border">
                                     </div>
                                 @else
                                     <span class="badge bg-label-secondary">No Image</span>

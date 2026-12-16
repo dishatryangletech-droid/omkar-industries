@@ -26,7 +26,7 @@
 							<div class="swiper-slide" id="slide-1" data-swiper-autoplay="3000">
 								<div class="pbmit-slider-item">
 									<div class="pbmit-slider-bg"
-										style="background-image: url({{ $slider?->background_photo ? route('uploads.public', ['path' => $slider->background_photo]) : asset('frontend/images/banner-slider-img/slider1-01.jpg') }});">
+										style="background-image: url({{ $slider?->background_photo ? \App\Support\MediaResolver::shortUrl($slider->background_photo) : '/images/slider1-01.jpg' }});">
 									</div>
 									<div class="container">
 										<div class="pbmit-slider-content">
@@ -74,7 +74,7 @@
 							<div class="swiper-slide" id="slide-2">
 								<div class="pbmit-slider-item">
 									<div class="pbmit-slider-bg"
-										style="background-image: url({{ $sliderTwo?->background_photo ? route('uploads.public', ['path' => $sliderTwo->background_photo]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
+										style="background-image: url({{ $sliderTwo?->background_photo ? \App\Support\MediaResolver::shortUrl($sliderTwo->background_photo) : '/images/slider2-01.jpg' }});">
 									</div>
 									<div class="container">
 										<div class="row">
@@ -128,10 +128,10 @@
 							<div class="swiper-slide" id="slide-3">
 								<div class="pbmit-slider-item">
 									<div class="pbmit-slider-bg"
-										style="background-image: url({{ $sliderThree?->background_photo ? route('uploads.public', ['path' => $sliderThree->background_photo]) : asset('frontend/images/banner-slider-img/slider2-03.jpg') }});">
+										style="background-image: url({{ $sliderThree?->background_photo ? \App\Support\MediaResolver::shortUrl($sliderThree->background_photo) : '/images/slider2-03.jpg' }});">
 									</div>
 									@if($sliderThree?->photo)
-										<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
+										<img src="{{ \App\Support\MediaResolver::shortUrl($sliderThree->photo) }}"
 											alt="{{ $sliderThree->title ?: 'Slider image' }}"
 											class="d-none d-lg-block position-absolute"
 											style="right: 3%; top: 50%; transform: translateY(-50%); width: 32%; height: 68%; object-fit: contain; object-position: center; background: transparent; z-index: 1; pointer-events: none;">
@@ -175,7 +175,7 @@
 													@if($sliderThree?->photo)
 														<div class="d-block d-lg-none text-center"
 															style="margin-top: 30px; margin-bottom: 20px;">
-															<img src="{{ route('uploads.public', ['path' => $sliderThree->photo]) }}"
+															<img src="{{ \App\Support\MediaResolver::shortUrl($sliderThree->photo) }}"
 																alt="{{ $sliderThree->title ?: 'Slider image' }}"
 																class="img-fluid"
 																style="max-height: 140px; object-fit: contain;">
@@ -203,11 +203,11 @@
 								<div class="swiper-slide" id="slide-{{ $slideNo }}">
 									<div class="pbmit-slider-item">
 										<div class="pbmit-slider-bg"
-											style="background-image: url({{ $item?->background_photo ? route('uploads.public', ['path' => $item->background_photo]) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }});">
+											style="background-image: url({{ $item?->background_photo ? \App\Support\MediaResolver::shortUrl($item->background_photo) : '/images/slider2-01.jpg' }});">
 										</div>
 
 										@if($isLayoutThree && $item?->photo)
-											<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
+											<img src="{{ \App\Support\MediaResolver::shortUrl($item->photo) }}"
 												alt="{{ $item->title ?: 'Slider image' }}"
 												class="d-none d-lg-block position-absolute"
 												style="right: 3%; top: 50%; transform: translateY(-50%); width: 32%; height: 68%; object-fit: contain; object-position: center; background: transparent; z-index: 1; pointer-events: none;">
@@ -273,7 +273,7 @@
 														@if($isLayoutThree && !empty($item?->photo))
 															<div class="d-block d-lg-none text-center"
 																style="margin-top:30px; margin-bottom:20px;">
-																<img src="{{ route('uploads.public', ['path' => $item->photo]) }}"
+																<img src="{{ \App\Support\MediaResolver::shortUrl($item->photo) }}"
 																	alt="{{ $item->title ?: 'Slider image' }}" class="img-fluid"
 																	style="max-height:140px; object-fit:contain;">
 															</div>
@@ -324,7 +324,7 @@
 													<div class="pbmit-featured-img-wrapper">
 														<div class="pbmit-featured-wrapper">
 															@php $defaultSettings = \App\Models\GeneralSetting::first(); @endphp
-															<img src="{{ ($product->image && file_exists(public_path('storage/' . $product->image))) ? asset('storage/' . $product->image) : ($defaultSettings && $defaultSettings->default_product_image ? asset('storage/' . $defaultSettings->default_product_image) : asset('frontend/images/service/service-01.jpg')) }}"
+															<img src="{{ ($product->image && file_exists(public_path('storage/' . $product->image))) ? \App\Support\MediaResolver::shortUrl($product->image) : ($defaultSettings && $defaultSettings->default_product_image ? \App\Support\MediaResolver::shortUrl($defaultSettings->default_product_image) : '/images/service-01.jpg') }}"
 																class="img-fluid w-100"
 																style="aspect-ratio: 770/520; object-fit: contain; background-color: #ffffff;"
 																alt="{{ $product->title }}">
@@ -391,7 +391,7 @@
 						<div class="row g-0">
 							<div class="col-md-4">
 								<div class="about-one-left-bg" @if(isset($aboutUs) && $aboutUs->photo)
-								style="background-image: url('{{ asset('storage/' . $aboutUs->photo) }}');" @endif>
+								style="background-image: url('{{ \App\Support\MediaResolver::shortUrl($aboutUs->photo) }}');" @endif>
 								</div>
 							</div>
 							<div class="col-md-8">
@@ -651,7 +651,7 @@
 								style="background-color: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.06); border: 1px solid rgba(220, 203, 237, 0.4); position: relative;">
 								<div class="col-md-5 p-0 exhibition-image-col">
 									<div
-										style="height: 100%; min-height: 450px; background-image: url('{{ $exhibition->image ? asset('storage/' . $exhibition->image) : asset('frontend/images/banner-slider-img/slider2-01.jpg') }}'); background-size: cover; background-position: center;">
+										style="height: 100%; min-height: 450px; background-image: url('{{ $exhibition->image ? \App\Support\MediaResolver::shortUrl($exhibition->image) : '/images/slider2-01.jpg' }}'); background-size: cover; background-position: center;">
 									</div>
 								</div>
 								<div class="col-md-7 d-flex flex-column justify-content-center" style="padding: 60px 50px;">
@@ -938,7 +938,7 @@
 														<div class="pbmit-ihbox-icon">
 															<div
 																class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-																<img src="{{ asset('frontend/images/ratting.png') }}"
+																<img src="/images/ratting.png"
 																	alt="">
 															</div>
 														</div>
@@ -965,7 +965,7 @@
 																		<div class="pbmit-featured-img-wrapper">
 																			<div class="pbmit-featured-wrapper">
 																				@if($testimonial->image && file_exists(public_path('storage/' . $testimonial->image)))
-																					<img src="{{ asset('storage/' . $testimonial->image) }}"
+																					<img src="{{ \App\Support\MediaResolver::shortUrl($testimonial->image) }}"
 																						class="img-fluid"
 																						alt="{{ $testimonial->name }}">
 																				@else
@@ -1005,7 +1005,7 @@
 						<div class="row g-0">
 							<div class="col-md-4 first-col">
 								<div class="accordion-img"
-									style="background-image: url('{{ (isset($faqSection) && $faqSection->photo) ? asset('storage/' . $faqSection->photo) : asset('frontend/images/homepage-1/bg/accordion-img.jpg') }}');">
+									style="background-image: url('{{ (isset($faqSection) && $faqSection->photo) ? \App\Support\MediaResolver::shortUrl($faqSection->photo) : '/images/accordion-img.jpg' }}');">
 								</div>
 							</div>
 							<div class="col-md-8 second-col">
@@ -1153,10 +1153,10 @@
 														<div class="pbmit-featured-img-wrapper">
 															<div class="pbmit-featured-wrapper">
 																@if($blog->image && file_exists(public_path('storage/' . $blog->image)))
-																	<img src="{{ asset('storage/' . $blog->image) }}"
+																	<img src="{{ \App\Support\MediaResolver::shortUrl($blog->image) }}"
 																		class="img-fluid" alt="{{ $blog->title }}">
 																@else
-																	<img src="{{ asset('frontend/images/homepage-2/blog/blog-img-01.jpg') }}"
+																	<img src="/images/homepage-2/blog/blog-img-01.jpg"
 																		class="img-fluid" alt="{{ $blog->title }}">
 																@endif
 															</div>
@@ -1265,7 +1265,7 @@
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="position: absolute; right: 20px; top: 20px; z-index: 10; background-color: rgba(255,255,255,0.9); border-radius: 50%; padding: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: all 0.3s ease;"></button>
 						<div class="row g-0">
 							<!-- Left Side Image -->
-							<div class="col-md-5 d-none d-md-block" style="background: url('{{ $welcomePopup->image ? asset('storage/' . $welcomePopup->image) : asset('frontend/images/homepage-1/slider/slider-01.jpg') }}') center/cover no-repeat; min-height: 450px;">
+							<div class="col-md-5 d-none d-md-block" style="background: url('{{ $welcomePopup->image ? \App\Support\MediaResolver::shortUrl($welcomePopup->image) : '/images/slider-01.jpg' }}') center/cover no-repeat; min-height: 450px;">
 							</div>
 							
 							<!-- Right Side Content -->

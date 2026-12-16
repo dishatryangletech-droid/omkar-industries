@@ -52,7 +52,7 @@
                                                 accept="image/*">
                                       
                                             @if($banner->image)
-                                                <img src="{{ route('uploads.public', ['path' => $banner->image]) }}" class="rounded border"
+                                                <img src="{{ \App\Support\MediaResolver::shortUrl($banner->image) }}" class="rounded border"
                                                     style="height: 38px; width: 50px; object-fit: cover; flex-shrink: 0;">
                                             @endif
                                         </div>

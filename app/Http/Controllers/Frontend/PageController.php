@@ -14,7 +14,7 @@ class PageController extends Controller
             ? \Illuminate\Support\Facades\File::files(public_path('frontend/images/partner_logos'))
             : [];
         $teamMembers = \App\Models\TeamPartner::where('type', 'Member')->where('status', 'Active')->get();
-        $pageBannerImage = asset('frontend/images/bg/titlebar-bg.jpg');
+        $pageBannerImage = '/images/titlebar-bg.jpg';
 
         $aboutUs = \App\Models\HomePage::where('section_type', 'about_us')->first();
         $mission  = \App\Models\AboutUs::find(1);

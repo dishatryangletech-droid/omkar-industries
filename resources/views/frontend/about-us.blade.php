@@ -85,7 +85,7 @@
 									}
 								@endphp
 								<div class="about-two-img" @if($aboutPagePhoto)
-								style="background-image: url('{{ asset('storage/' . $aboutPagePhoto) }}');" @endif>
+								style="background-image: url('{{ \App\Support\MediaResolver::shortUrl($aboutPagePhoto) }}');" @endif>
 								</div>
 							</div>
 							<div class="col-md-12 col-xl-7 about-two-right-col">
@@ -539,7 +539,7 @@
 													<div style="height: 35px; display: flex; align-items: center; justify-content: center;"
 														class="mb-2">
 														@php
-															$iconUrl = asset('storage/' . $client->icon);
+															$iconUrl = \App\Support\MediaResolver::shortUrl($client->icon);
 															if (!empty($client->icon) && filter_var($client->icon, FILTER_VALIDATE_URL)) {
 																$iconUrl = $client->icon;
 															}
@@ -561,7 +561,7 @@
 									<div class="pbmit-heading-subheading text-center text-xl-start">
 									</div>
 									<div class="map-img service-map-img text-center text-xl-start mt-4">
-										<img src="{{ asset('frontend/images/homepage-2/map.png') }}" class="img-fluid"
+										<img src="/images/map.png" class="img-fluid"
 											alt="" style="height: 300px; margin-top: -65px;" loading="lazy" decoding="async">
 									</div>
 								</div>
@@ -818,7 +818,7 @@
 													<div class="pbmit-featured-img-wrapper">
 														<div class="pbmit-featured-wrapper">
 															@if($member->image)
-																<img src="{{ asset('storage/' . $member->image) }}"
+																<img src="{{ \App\Support\MediaResolver::shortUrl($member->image) }}"
 																	class="img-fluid" alt="{{ $member->name }}" loading="lazy" decoding="async">
 															@else
 																<img src="{{ asset('frontend/images/homepage-2/team/team-img-0' . $loop->iteration . '.jpg') }}"
@@ -868,7 +868,7 @@
 														<div class="pbmit-featured-img-wrapper">
 															<div class="pbmit-featured-wrapper">
 																@if($member->image)
-																	<img src="{{ asset('storage/' . $member->image) }}"
+																	<img src="{{ \App\Support\MediaResolver::shortUrl($member->image) }}"
 																		class="img-fluid" alt="{{ $member->name }}" loading="lazy" decoding="async">
 																@else
 																	<img src="{{ asset('frontend/images/homepage-2/team/team-img-0' . ($loop->iteration + 2) . '.jpg') }}"

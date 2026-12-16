@@ -42,7 +42,7 @@
                                 @if($countryContact->logo)
                                     <div class="mt-2 d-flex align-items-center">
                                         <span class="text-muted small me-2">Current Logo:</span>
-                                        <img src="{{ asset('storage/' . $countryContact->logo) }}" alt="{{ $countryContact->country_name }}" class="rounded border p-1" style="max-height: 40px; background: #f8f9fa;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($countryContact->logo) }}" alt="{{ $countryContact->country_name }}" class="rounded border p-1" style="max-height: 40px; background: #f8f9fa;">
                                     </div>
                                 @endif
                             </div>

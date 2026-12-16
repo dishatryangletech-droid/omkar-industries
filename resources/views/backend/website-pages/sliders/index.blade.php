@@ -46,7 +46,7 @@
                             <td>
                                 @if($slider->photo)
                                     <div class="avatar avatar-md">
-                                        <img src="{{ route('uploads.public', ['path' => $slider->photo]) }}" alt="Slider" class="rounded border">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($slider->photo) }}" alt="Slider" class="rounded border">
                                     </div>
                                 @else
                                     <span class="badge bg-label-secondary">N/A</span>

@@ -18,7 +18,7 @@
     <meta name="description" content="{{ $description }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('frontend/images/omkar-logo.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="/images/omkar-logo.png">
 
     <!-- Preload Single CSS & JS Bundles -->
     <link rel="preload" as="style" href="{{ $frontendAsset('frontend/css/bundle.min.css') }}">
@@ -50,7 +50,7 @@
     @if($pageBanner && $pageBanner->image && \Illuminate\Support\Facades\Storage::disk('public')->exists($pageBanner->image))
         <style>
             .pbmit-title-bar-wrapper {
-                background-image: url('{{ route('uploads.public', ['path' => $pageBanner->image]) }}') !important;
+                background-image: url('{{ \App\Support\MediaResolver::shortUrl($pageBanner->image) }}') !important;
             }
         </style>
     @endif

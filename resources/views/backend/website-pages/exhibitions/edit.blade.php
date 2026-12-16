@@ -60,7 +60,7 @@
                                         <small class="text-primary d-block fw-medium mt-1" style="font-size: 0.75rem;"><i class="ti ti-info-circle me-1"></i>Allowed: JPG, JPEG, PNG, WEBP. Recommended size: 1024x1024px.</small>
                                 @if($exhibition->image)
                                     <div class="mt-2 d-flex align-items-center gap-2">
-                                        <img src="{{ asset('storage/' . $exhibition->image) }}" alt="Exhibition" class="rounded border" style="width: 50px; height: 50px; object-fit: cover;">
+                                        <img src="{{ \App\Support\MediaResolver::shortUrl($exhibition->image) }}" alt="Exhibition" class="rounded border" style="width: 50px; height: 50px; object-fit: cover;">
                                         <small class="text-muted">Current cover</small>
                                     </div>
                                 @endif

@@ -89,7 +89,7 @@
                                     <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
                                     @if($homePageAbout->photo)
                                         <div class="mt-2">
-                                            <img src="{{ asset('storage/' . $homePageAbout->photo) }}" alt="About Image" class="img-thumbnail" style="max-height: 100px;">
+                                            <img src="{{ \App\Support\MediaResolver::shortUrl($homePageAbout->photo) }}" alt="About Image" class="img-thumbnail" style="max-height: 100px;">
                                         </div>
                                     @endif
                                 </div>

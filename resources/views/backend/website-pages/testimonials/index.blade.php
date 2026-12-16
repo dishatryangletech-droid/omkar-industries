@@ -42,7 +42,7 @@
                                 <div class="d-flex align-items-center">
                                     @if($testimonial->image)
                                         <div class="avatar avatar-md me-2">
-                                            <img src="{{ asset('storage/' . $testimonial->image) }}" alt="Customer" class="rounded-circle border">
+                                            <img src="{{ \App\Support\MediaResolver::shortUrl($testimonial->image) }}" alt="Customer" class="rounded-circle border">
                                         </div>
                                     @else
                                         <div class="avatar avatar-md me-2">

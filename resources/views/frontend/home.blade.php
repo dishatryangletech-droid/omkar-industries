@@ -23,7 +23,7 @@
 						<!-- Slide1 -->
 						<div class="swiper-slide">
 							<div class="pbmit-slider-item">
-								<div class="pbmit-slider-bg" style="background-image: url({{ asset('frontend/images/banner-slider-img/slider1-01.jpg') }});"></div>
+								<div class="pbmit-slider-bg" style="background-image: url(/images/slider1-01.jpg);"></div>
 								<div class="container">
 									<div class="pbmit-slider-content">
 										<h5 class="pbmit-slider-subtitle transform-right transform-delay-1">
@@ -54,7 +54,7 @@
 						<!-- Slide2 -->
 						<div class="swiper-slide">
 							<div class="pbmit-slider-item">
-								<div class="pbmit-slider-bg" style="background-image: url({{ asset('frontend/images/banner-slider-img/slider1-02.jpg') }});"></div>
+								<div class="pbmit-slider-bg" style="background-image: url(/images/slider1-02.jpg);"></div>
 								<div class="container">
 									<div class="pbmit-slider-content">
 										<h5 class="pbmit-slider-subtitle transform-right transform-delay-1">
@@ -85,7 +85,7 @@
 						<!-- Slide3 -->
 						<div class="swiper-slide">
 							<div class="pbmit-slider-item">
-								<div class="pbmit-slider-bg" style="background-image: url({{ asset('frontend/images/banner-slider-img/slider1-03.jpg') }});"></div>
+								<div class="pbmit-slider-bg" style="background-image: url(/images/slider1-03.jpg);"></div>
 								<div class="container">
 									<div class="pbmit-slider-content">
 										<h5 class="pbmit-slider-subtitle transform-right transform-delay-1">
@@ -141,7 +141,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -180,7 +180,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-02.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-02.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -217,7 +217,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-03.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-03.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -254,7 +254,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-04.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-04.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -291,7 +291,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-05.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-05.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -328,7 +328,7 @@
 										<div class="pbmit-image-wrap">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/service/service-img-06.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/service/service-img-06.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<div class="pbmit-service-icon-wrapper">
@@ -372,7 +372,7 @@
 				<div class="container-fluid p-0">
 					<div class="row g-0">
 						<div class="col-md-4">
-							<div class="about-one-left-bg" @if(isset($aboutUs) && $aboutUs->photo) style="background-image: url('{{ asset('storage/' . $aboutUs->photo) }}');" @endif></div>
+							<div class="about-one-left-bg" @if(isset($aboutUs) && $aboutUs->photo) style="background-image: url('{{ \App\Support\MediaResolver::shortUrl($aboutUs->photo) }}');" @endif></div>
 						</div>
 						<div class="col-md-8">
 							<div class="about-one-right-box">
@@ -977,7 +977,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/team/team-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
@@ -1027,7 +1027,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-02.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
+													<img src="/images/homepage-1/team/team-img-02.jpg" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
 										</div>
@@ -1076,7 +1076,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-03.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
+													<img src="/images/homepage-1/team/team-img-03.jpg" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
 										</div>
@@ -1125,7 +1125,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-04.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
+													<img src="/images/homepage-1/team/team-img-04.jpg" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
 										</div>
@@ -1174,7 +1174,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-05.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
+													<img src="/images/homepage-1/team/team-img-05.jpg" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
 										</div>
@@ -1223,7 +1223,7 @@
 										<div class="pbmit-featured-inner">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/team/team-img-06.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
+													<img src="/images/homepage-1/team/team-img-06.jpg" class="img-fluid" alt="" loading="lazy" decoding="async"></div>
 											</div>
 											<a class="pbmit-link" href="/team-member-detail"></a>
 										</div>
@@ -1324,7 +1324,7 @@
 												<div class="pbmit-ihbox-box">
 													<div class="pbmit-ihbox-icon">
 														<div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-															<img src="{{ asset('frontend/images/ratting.png') }}" alt="" loading="lazy" decoding="async">
+															<img src="/images/ratting.png" alt="" loading="lazy" decoding="async">
 														</div>
 													</div>
 													<div class="pbmit-ihbox-contents">
@@ -1346,7 +1346,7 @@
 															<div class="pbminfotech-box-author">
 																<div class="pbmit-featured-img-wrapper">
 																	<div class="pbmit-featured-wrapper">
-																		<img src="{{ asset('frontend/images/homepage-1/testimonial/testimonial-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+																		<img src="/images/homepage-1/testimonial/testimonial-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 																	</div>
 																</div>
 																<div class="pbmit-auther-content">
@@ -1365,7 +1365,7 @@
 															<div class="pbminfotech-box-author">
 																<div class="pbmit-featured-img-wrapper">
 																	<div class="pbmit-featured-wrapper">
-																		<img src="{{ asset('frontend/images/homepage-1/testimonial/testimonial-img-02.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+																		<img src="/images/homepage-1/testimonial/testimonial-img-02.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 																	</div>
 																</div>
 																<div class="pbmit-auther-content">
@@ -1384,7 +1384,7 @@
 															<div class="pbminfotech-box-author">
 																<div class="pbmit-featured-img-wrapper">
 																	<div class="pbmit-featured-wrapper">
-																		<img src="{{ asset('frontend/images/homepage-1/testimonial/testimonial-img-03.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+																		<img src="/images/homepage-1/testimonial/testimonial-img-03.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 																	</div>
 																</div>
 																<div class="pbmit-auther-content">
@@ -1411,7 +1411,7 @@
 				<div class="container-fluid p-0">
 					<div class="row g-0">
 						<div class="col-md-4 first-col">
-							<div class="accordion-img" {!! isset($faqSection) && $faqSection->photo ? 'style="background-image: url('.asset('storage/'.$faqSection->photo).')"' : '' !!}></div>
+							<div class="accordion-img" {!! isset($faqSection) && $faqSection->photo ? 'style="background-image: url('.\App\Support\MediaResolver::shortUrl($faqSection->photo).')"' : '' !!}></div>
 						</div>
 						<div class="col-md-8 second-col">
 							<div class="accordion-one-right-box">
@@ -1509,7 +1509,7 @@
 										<div class="pbmit-featured-container">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/blog/blog-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/blog/blog-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<a class="pbmit-link" href="/blog-detail"></a>
@@ -1546,7 +1546,7 @@
 										<div class="pbmit-featured-container">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/blog/blog-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/blog/blog-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<a class="pbmit-link" href="/blog-detail"></a>
@@ -1581,7 +1581,7 @@
 										<div class="pbmit-featured-container">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/blog/blog-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/blog/blog-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<a class="pbmit-link" href="/blog-detail"></a>
@@ -1616,7 +1616,7 @@
 										<div class="pbmit-featured-container">
 											<div class="pbmit-featured-img-wrapper">
 												<div class="pbmit-featured-wrapper">
-													<img src="{{ asset('frontend/images/homepage-1/blog/blog-img-01.jpg') }}" class="img-fluid" alt="" loading="lazy" decoding="async">
+													<img src="/images/homepage-1/blog/blog-img-01.jpg" class="img-fluid" alt="" loading="lazy" decoding="async">
 												</div>
 											</div>
 											<a class="pbmit-link" href="/blog-detail"></a>
