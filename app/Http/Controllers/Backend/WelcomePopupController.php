@@ -25,7 +25,16 @@ class WelcomePopupController extends Controller
             $popup = new WelcomePopup();
         }
 
-        $data = $request->except(['_token', 'image']);
+        $validated = $request->validate([
+            'title' => 'nullable|string|max:255',
+            'subtitle' => 'nullable|string|max:255',
+            'content' => 'nullable|string',
+            'btn_title' => 'nullable|string|max:100',
+            'btn_link' => 'nullable|string|max:500',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:4096',
+        ]);
+
+        $data = $validated;
         $data['is_active'] = $request->has('is_active') ? 1 : 0;
 
         if ($request->hasFile('image')) {

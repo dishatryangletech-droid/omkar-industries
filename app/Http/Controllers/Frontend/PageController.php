@@ -72,20 +72,33 @@ class PageController extends Controller
 
     public function contactSubmit(\Illuminate\Http\Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string',
+        if ($request->filled('website_url')) {
+            return redirect()->back()->with('success', 'Thank you for filling the form. Our team will contact you soon !!!');
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|min:2|max:120',
+            'email' => 'required|email:rfc|max:255',
+            'phone' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s()]{7,20}$/'],
+            'subject' => 'required|string|min:2|max:200',
+            'message' => 'required|string|min:5|max:3000',
+            'captcha_answer' => 'required|numeric',
+        ], [
+            'phone.regex' => 'Please enter a valid phone number (7 to 20 digits).',
         ]);
 
+        if (!\App\Support\MathCaptcha::verify('contact', $request->input('captcha_answer'))) {
+            return redirect()->back()
+                ->withErrors(['captcha_answer' => 'Incorrect security answer. Please solve the math question again.'])
+                ->withInput();
+        }
+
         \App\Models\Contact::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'subject' => $request->subject,
-            'message' => $request->message,
+            'name' => trim($validated['name']),
+            'email' => trim($validated['email']),
+            'phone' => trim($validated['phone']),
+            'subject' => trim($validated['subject']),
+            'message' => trim($validated['message']),
             'status' => 'New',
         ]);
 
@@ -94,21 +107,38 @@ class PageController extends Controller
 
     public function jobApplicationSubmit(\Illuminate\Http\Request $request)
     {
-        $request->validate([
-            'career_id' => 'required|exists:careers,id',
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
+        if ($request->filled('website_url')) {
+            return redirect()->back()->with('success', 'Your application has been submitted successfully.');
+        }
+
+        $validated = $request->validate([
+            'career_id' => 'required|integer|exists:careers,id',
+            'name' => 'required|string|min:2|max:120',
+            'email' => 'required|email:rfc|max:255',
+            'phone' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s()]{7,20}$/'],
             'resume' => 'required|file|mimes:pdf,doc,docx|max:2048',
+            'captcha_answer' => 'required|numeric',
+        ], [
+            'phone.regex' => 'Please enter a valid phone number (7 to 20 digits).',
         ]);
 
-        $data = $request->except('resume');
+        if (!\App\Support\MathCaptcha::verify('career', $request->input('captcha_answer'))) {
+            return redirect()->back()
+                ->withErrors(['captcha_answer' => 'Incorrect security answer. Please solve the math question again.'])
+                ->withInput();
+        }
+
+        $data = [
+            'career_id' => $validated['career_id'],
+            'name' => trim($validated['name']),
+            'email' => trim($validated['email']),
+            'phone' => trim($validated['phone']),
+            'status' => 'New',
+        ];
         
         if ($request->hasFile('resume')) {
             $data['resume'] = $request->file('resume')->store('resumes', 'public');
         }
-        
-        $data['status'] = 'New';
         
         \App\Models\JobApplication::create($data);
 

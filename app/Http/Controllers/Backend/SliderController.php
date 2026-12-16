@@ -23,7 +23,7 @@ class SliderController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'nullable|string|max:255',
             'main_title_color' => 'nullable|string|max:7',
             'subtitle' => 'nullable|string|max:255',
@@ -46,7 +46,7 @@ class SliderController extends Controller
             'full_screen' => 'nullable|boolean',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
         $data['full_screen'] = $request->boolean('full_screen');
 
         if (!$request->boolean('customize_btn_colors')) {
@@ -84,7 +84,7 @@ class SliderController extends Controller
 
     public function update(Request $request, Slider $slider)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'nullable|string|max:255',
             'main_title_color' => 'nullable|string|max:7',
             'subtitle' => 'nullable|string|max:255',
@@ -107,7 +107,7 @@ class SliderController extends Controller
             'full_screen' => 'nullable|boolean',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
         $data['full_screen'] = $request->boolean('full_screen');
 
         if (!$request->boolean('customize_btn_colors')) {

@@ -32,7 +32,7 @@ class TestimonialController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'nullable|string|max:255',
             'content' => 'required|string',
@@ -41,7 +41,7 @@ class TestimonialController extends Controller
             'status' => 'required|in:Active,Inactive',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('testimonials', 'public');
@@ -65,7 +65,7 @@ class TestimonialController extends Controller
      */
     public function update(Request $request, Testimonial $testimonial)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'designation' => 'nullable|string|max:255',
             'content' => 'required|string',
@@ -74,7 +74,7 @@ class TestimonialController extends Controller
             'status' => 'required|in:Active,Inactive',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
 
         if ($request->hasFile('image')) {
             if ($testimonial->image) {

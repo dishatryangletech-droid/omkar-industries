@@ -600,28 +600,28 @@
 							<ul class="pbmit-social-links">
 								@if(!empty($footerSettings->facebook_link))
 									<li class="pbmit-social-li pbmit-social-facebook">
-										<a title="Facebook" href="{{ $footerSettings->facebook_link }}" target="_blank">
+										<a title="Facebook" href="{{ $footerSettings->facebook_link }}" target="_blank" rel="noopener noreferrer">
 											<span><i class="pbmit-base-icon-facebook-f"></i></span>
 										</a>
 									</li>
 								@endif
 								@if(!empty($footerSettings->twitter_link))
 									<li class="pbmit-social-li pbmit-social-twitter">
-										<a title="Twitter" href="{{ $footerSettings->twitter_link }}" target="_blank">
+										<a title="Twitter" href="{{ $footerSettings->twitter_link }}" target="_blank" rel="noopener noreferrer">
 											<span><i class="pbmit-base-icon-twitter-2"></i></span>
 										</a>
 									</li>
 								@endif
 								@if(!empty($footerSettings->linkedin_link))
 									<li class="pbmit-social-li pbmit-social-linkedin">
-										<a title="LinkedIn" href="{{ $footerSettings->linkedin_link }}" target="_blank">
+										<a title="LinkedIn" href="{{ $footerSettings->linkedin_link }}" target="_blank" rel="noopener noreferrer">
 											<span><i class="pbmit-base-icon-linkedin-in"></i></span>
 										</a>
 									</li>
 								@endif
 								@if(!empty($footerSettings->instagram_link))
 									<li class="pbmit-social-li pbmit-social-instagram">
-										<a title="Instagram" href="{{ $footerSettings->instagram_link }}" target="_blank">
+										<a title="Instagram" href="{{ $footerSettings->instagram_link }}" target="_blank" rel="noopener noreferrer">
 											<span><i class="pbmit-base-icon-instagram"></i></span>
 										</a>
 									</li>

@@ -48,6 +48,7 @@ use App\Http\Controllers\ProductController;
 |--------------------------------------------------------------------------
 */
 
+Route::middleware(['auth'])->group(function () {
 Route::get('/clear-cache', function () {
     Artisan::call('cache:clear');
     Artisan::call('route:clear');
@@ -146,6 +147,13 @@ Route::get('/fix-storage-link', function () {
 
     return implode("<br>", $output);
 })->name('fix-storage-link');
+});
+
+Route::get('/captcha/refresh/{key}', function (string $key) {
+    $allowed = ['contact', 'career', 'admin_login', 'default'];
+    $safeKey = in_array($key, $allowed, true) ? $key : 'default';
+    return response()->json(\App\Support\MathCaptcha::generate($safeKey));
+})->middleware('throttle:30,1')->name('captcha.refresh');
 
 
 /*
@@ -157,7 +165,7 @@ Route::get('/fix-storage-link', function () {
 
 Route::get('/about-us', [\App\Http\Controllers\Frontend\PageController::class, 'aboutUs'])->name('frontend.about-us');
 Route::get('/career', [\App\Http\Controllers\Frontend\PageController::class, 'career'])->name('frontend.career');
-Route::post('/career/apply', [\App\Http\Controllers\Frontend\PageController::class, 'jobApplicationSubmit'])->name('frontend.career.submit');
+Route::post('/career/apply', [\App\Http\Controllers\Frontend\PageController::class, 'jobApplicationSubmit'])->middleware('throttle:10,1')->name('frontend.career.submit');
 Route::get('/exhibition', [\App\Http\Controllers\Frontend\PageController::class, 'exhibition'])->name('frontend.exhibition');
 Route::get('/exhibition-details/{id}', [\App\Http\Controllers\Frontend\PageController::class, 'exhibitionDetails'])->name('frontend.exhibition-details');
 Route::get('/certificates', [\App\Http\Controllers\Frontend\PageController::class, 'certificates'])->name('frontend.certificates');
@@ -166,7 +174,7 @@ Route::get('/blogs', [\App\Http\Controllers\Frontend\PageController::class, 'blo
 Route::get('/blog/{slug}', [\App\Http\Controllers\Frontend\PageController::class, 'blogDetail'])->name('frontend.blog-single-details');
     // Contact Us Page
     Route::get('/contact-us', [\App\Http\Controllers\Frontend\PageController::class, 'contactUs'])->name('frontend.contact-us');
-    Route::post('/contact-us', [\App\Http\Controllers\Frontend\PageController::class, 'contactSubmit'])->name('frontend.contact-us.submit');
+    Route::post('/contact-us', [\App\Http\Controllers\Frontend\PageController::class, 'contactSubmit'])->middleware('throttle:10,1')->name('frontend.contact-us.submit');
 Route::get('/home', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('frontend.home');
 Route::get('/index-2', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('frontend.index-2');
 Route::get('/our-history', [\App\Http\Controllers\Frontend\PageController::class, 'ourHistory'])->name('frontend.our-history');
@@ -268,24 +276,19 @@ Route::get('/our-product/{slug}/category', function ($slug) {
 Route::prefix('admin')->name('admin.')->group(function () {
     
     // ==========================================
-    // Auth & Dashboard
+    // Auth Routes (Public)
     // ==========================================
+    Route::get('login', [\App\Http\Controllers\Backend\LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [\App\Http\Controllers\Backend\LoginController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
+    Route::match(['get', 'post'], 'logout', [\App\Http\Controllers\Backend\LoginController::class, 'logout'])->name('logout');
+
+    // ==========================================
+    // Protected Admin Routes
+    // ==========================================
+    Route::middleware(['auth'])->group(function () {
+
     Route::get('/', [\App\Http\Controllers\Backend\DashboardController::class, 'index'])->name('dashboard');
     Route::get('dashboard', [\App\Http\Controllers\Backend\DashboardController::class, 'index'])->name('dashboard.alt');
-    
-    Route::view('login', 'backend.auth-login-basic')->name('login');
-    Route::post('login', function () {
-        return redirect()->route('admin.dashboard');
-    })->name('login.post');
-    
-    Route::get('logout', function () {
-        if (auth()->check()) {
-            auth()->logout();
-        }
-        request()->session()->invalidate();
-        request()->session()->regenerateToken();
-        return redirect()->route('admin.login');
-    })->name('logout');
     
     Route::view('forgot-password', 'backend.auth-forgot-password-basic')->name('forgot-password');
     Route::view('reset-password', 'backend.auth-reset-password-basic')->name('reset-password');
@@ -346,12 +349,20 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->name('profile');
     
     Route::post('profile', function (Request $request) {
-        $user = User::first();
+        $user = auth()->user();
         if ($user) {
-            $data = $request->only(['name', 'email']);
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+                'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            ]);
+            $data = [
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+            ];
             if ($request->hasFile('profile_image')) {
                 $file = $request->file('profile_image');
-                $filename = time() . '_' . $file->getClientOriginalName();
+                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $file->move(public_path('uploads/profile_images'), $filename);
                 $data['profile_image'] = 'uploads/profile_images/' . $filename;
             }
@@ -361,9 +372,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->name('profile.update');
     
     Route::post('profile/password', function (Request $request) {
-        $user = User::first();
-        if ($user && $request->filled('password')) {
-            $user->update(['password' => bcrypt($request->password)]);
+        $user = auth()->user();
+        $request->validate([
+            'current_password' => 'required|current_password',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+        if ($user) {
+            $user->update([
+                'password' => bcrypt($request->password),
+                'remember_token' => \Illuminate\Support\Str::random(60),
+            ]);
+            $request->session()->regenerate();
         }
         return redirect()->route('admin.profile', ['tab' => 'password'])->with('success', 'Password changed successfully!');
     })->name('profile.password');
@@ -472,6 +491,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->name('gallery.show');
     
     Route::post('gallery/{id}/upload', function (Request $request, $id) {
+        $request->validate([
+            'images' => 'required|array',
+            'images.*' => 'image|mimes:jpeg,png,jpg,webp,gif|max:5120',
+        ]);
         $gallery = Gallery::findOrFail($id);
         $images = $gallery->images ?? [];
         if ($request->hasFile('images')) {
@@ -485,9 +508,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     })->name('gallery.upload');
     
     Route::post('gallery/{id}/delete-image', function (Request $request, $id) {
+        $request->validate([
+            'image_path' => 'required|string|max:500',
+        ]);
         $gallery = Gallery::findOrFail($id);
         $images = $gallery->images ?? [];
-        $pathToRemove = $request->image_path;
+        $pathToRemove = $request->input('image_path');
+        if (!in_array($pathToRemove, $images, true)) {
+            abort(403, 'Invalid image path.');
+        }
         $images = array_values(array_filter($images, function ($img) use ($pathToRemove) {
             return $img !== $pathToRemove;
         }));
@@ -622,6 +651,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('default-image-settings', function () use ($defaults) { return view('backend.website-pages.default-image-settings', $defaults); })->name('default-image-settings');
         Route::post('default-image-settings', function (\Illuminate\Http\Request $request) {
+            $request->validate([
+                'default_banner_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+                'default_product_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+                'default_application_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+                'default_industry_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+                'default_icon_image' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:2048',
+            ]);
             $settings = \App\Models\GeneralSetting::first() ?? new \App\Models\GeneralSetting();
             $fields = ['default_banner_image', 'default_product_image', 'default_application_image', 'default_industry_image', 'default_icon_image'];
             foreach ($fields as $field) {
@@ -708,6 +744,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('video-section.index');
 
         Route::post('video-section', function (Request $request) {
+            $request->validate([
+                'title' => 'nullable|string|max:255',
+                'video_link' => 'nullable|string|max:500',
+                'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mov|max:102400',
+                'background_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            ]);
             $content = HomePage::firstOrCreate(['section_type' => 'video_section']);
             $data = [
                 'title' => $request->input('title'),
@@ -740,6 +782,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         })->name('our-clients.index');
 
         Route::post('our-clients', function (Request $request) {
+            $request->validate([
+                'title' => 'nullable|string|max:255',
+                'video_link' => 'nullable|string|max:500',
+                'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mov|max:102400',
+                'background_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            ]);
             $content = HomePage::firstOrCreate(['section_type' => 'our_clients']);
             $data = [
                 'title' => $request->input('title'),
@@ -795,4 +843,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('brochure-page', function () use ($defaults) { return view('backend.website-pages.brochure-page', $defaults); })->name('brochure-page.index');
         Route::resource('country-contacts', \App\Http\Controllers\Backend\CountryContactController::class)->except('show');
     });
+    }); // end auth middleware
 });

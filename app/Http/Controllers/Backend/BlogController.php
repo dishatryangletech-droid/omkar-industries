@@ -33,10 +33,11 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:blogs,slug',
             'date' => 'nullable|date',
+            'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:2048',
             'status' => 'required|in:Active,Inactive',
             'meta_title' => 'nullable|string|max:255',
@@ -44,7 +45,7 @@ class BlogController extends Controller
             'meta_keywords' => 'nullable|string',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('blogs', 'public');
@@ -76,10 +77,11 @@ class BlogController extends Controller
      */
     public function update(Request $request, Blog $blog)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:blogs,slug,' . $blog->id,
             'date' => 'nullable|date',
+            'description' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:2048',
             'status' => 'required|in:Active,Inactive',
             'meta_title' => 'nullable|string|max:255',
@@ -87,7 +89,7 @@ class BlogController extends Controller
             'meta_keywords' => 'nullable|string',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
 
         if ($request->hasFile('image')) {
             if ($blog->image) {

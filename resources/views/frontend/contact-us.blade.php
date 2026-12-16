@@ -110,29 +110,43 @@
 									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 								</div>
 							@endif
+							@if($errors->any())
+								<div class="alert alert-danger alert-dismissible fade show" role="alert">
+									<ul class="mb-0 ps-3">
+										@foreach($errors->all() as $error)
+											<li>{{ $error }}</li>
+										@endforeach
+									</ul>
+									<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+								</div>
+							@endif
 							<form class="contact-form left-box" method="post" id="contact-form"
 								action="{{ route('frontend.contact-us.submit') }}">
 								@csrf
 								<div class="row">
 									<div class="col-md-6">
-										<input type="text" class="form-control" placeholder="Full Name *" name="name"
-											required>
+										<input type="text" class="form-control @error('name') is-invalid @enderror" placeholder="Full Name *" name="name"
+											value="{{ old('name') }}" minlength="2" maxlength="120" required>
 									</div>
 									<div class="col-md-6">
-										<input type="email" class="form-control" placeholder="Your Email *" name="email"
-											required>
+										<input type="email" class="form-control @error('email') is-invalid @enderror" placeholder="Your Email *" name="email"
+											value="{{ old('email') }}" maxlength="255" required>
 									</div>
 									<div class="col-md-6">
-										<input type="number" class="form-control" placeholder="Your Phone *"
-											name="phone" required>
+										<input type="tel" class="form-control @error('phone') is-invalid @enderror" placeholder="Your Phone *"
+											name="phone" value="{{ old('phone') }}" pattern="[0-9+\-\s()]{7,20}" maxlength="20"
+											title="Enter a valid phone number (7 to 20 digits)" required>
 									</div>
 									<div class="col-md-6">
-										<input type="text" class="form-control" placeholder="Subject *" name="subject"
-											required>
+										<input type="text" class="form-control @error('subject') is-invalid @enderror" placeholder="Subject *" name="subject"
+											value="{{ old('subject') }}" minlength="2" maxlength="200" required>
 									</div>
 									<div class="col-md-12">
-										<textarea name="message" cols="40" rows="10" class="form-control"
-											placeholder="Comment *" required></textarea>
+										<textarea name="message" cols="40" rows="10" class="form-control @error('message') is-invalid @enderror"
+											placeholder="Comment *" minlength="5" maxlength="3000" required>{{ old('message') }}</textarea>
+									</div>
+									<div class="col-md-12">
+										@include('partials.math-captcha', ['captchaKey' => 'contact'])
 									</div>
 									<div class="col-md-12">
 										<div class="form-check">

@@ -85,12 +85,12 @@
               </div>
             @endif
 
-            <form id="formAuthentication" class="mb-3" action="#" method="POST">
+            <form id="formAuthentication" class="mb-3" action="{{ route('admin.login.post') }}" method="POST">
               @csrf
               <div class="mb-3">
                 <label for="email" class="form-label">Email Address</label>
                 <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email"
-                  value="{{ old('email') }}" autofocus />
+                  value="{{ old('email') }}" required maxlength="255" autofocus />
               </div>
               <div class="mb-3 form-password-toggle">
                 <div class="d-flex justify-content-between">
@@ -102,10 +102,11 @@
                 <div class="input-group input-group-merge">
                   <input type="password" id="password" class="form-control" name="password"
                     placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                    aria-describedby="password" />
+                    aria-describedby="password" required minlength="4" maxlength="255" />
                   <span class="input-group-text cursor-pointer"><i class="ti ti-eye-off"></i></span>
                 </div>
               </div>
+              @include('partials.math-captcha', ['captchaKey' => 'admin_login'])
               <div class="mb-3">
                 <div class="form-check">
                   <input class="form-check-input" type="checkbox" id="remember-me" name="remember" />

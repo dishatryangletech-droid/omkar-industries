@@ -40,7 +40,7 @@ class UserController extends Controller
             'roles' => 'nullable|array',
         ]);
 
-        $data = $request->except(['password', 'password_confirmation', 'profile_image', 'roles']);
+        $data = $request->only(['name', 'email']);
         $data['password'] = Hash::make($request->password);
 
         if ($request->hasFile('profile_image')) {
@@ -90,7 +90,7 @@ class UserController extends Controller
             'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $data = $request->except(['password', 'password_confirmation', 'profile_image']);
+        $data = $request->only(['name', 'email']);
 
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
@@ -118,6 +118,10 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
+        if ((int) $id === (int) auth()->id()) {
+            return redirect()->route('admin.users.index')->with('error', 'You cannot delete your own account.');
+        }
+
         $user = User::findOrFail($id);
 
         if ($user->profile_image) {

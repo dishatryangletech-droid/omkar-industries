@@ -31,13 +31,17 @@ class CareerController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'job_type' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'experience' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'requirements' => 'nullable|array',
             'status' => 'required|in:Active,Inactive',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
         // requirements is an array from the form
         $data['requirements'] = $request->requirements ? array_filter($request->requirements) : [];
 
@@ -59,13 +63,17 @@ class CareerController extends Controller
      */
     public function update(Request $request, Career $career)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'job_type' => 'required|string|max:255',
+            'location' => 'nullable|string|max:255',
+            'experience' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'requirements' => 'nullable|array',
             'status' => 'required|in:Active,Inactive',
         ]);
 
-        $data = $request->all();
+        $data = $validated;
         $data['requirements'] = $request->requirements ? array_filter($request->requirements) : [];
 
         $career->update($data);

@@ -101,24 +101,25 @@
           <input type="hidden" name="career_id" id="career_id_input" value="{{ old('career_id') }}">
           <div class="mb-3">
             <label for="name" class="form-label" style="color: black;">Full Name <span class="text-danger">*</span></label>
-            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="John Doe">
+            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="John Doe" minlength="2" maxlength="120" required>
             @error('name') <span class="text-danger small">{{ $message }}</span> @enderror
           </div>
           <div class="mb-3">
             <label for="email" class="form-label" style="color: black;">Email address <span class="text-danger">*</span></label>
-            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com">
+            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="name@example.com" maxlength="255" required>
             @error('email') <span class="text-danger small">{{ $message }}</span> @enderror
           </div>
           <div class="mb-3">
             <label for="phone" class="form-label" style="color: black;">Phone <span class="text-danger">*</span></label>
-            <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" placeholder="+1234567890">
+            <input type="tel" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" placeholder="+1234567890" pattern="[0-9+\-\s()]{7,20}" maxlength="20" title="Enter a valid phone number (7 to 20 digits)" required>
             @error('phone') <span class="text-danger small">{{ $message }}</span> @enderror
           </div>
           <div class="mb-3">
-            <label for="resume" class="form-label" style="color: black;">Upload Resume (PDF, DOC, DOCX) <span class="text-danger">*</span></label>
-            <input class="form-control @error('resume') is-invalid @enderror" type="file" id="resume" name="resume">
+            <label for="resume" class="form-label" style="color: black;">Upload Resume (PDF, DOC, DOCX, Max 2MB) <span class="text-danger">*</span></label>
+            <input class="form-control @error('resume') is-invalid @enderror" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
             @error('resume') <span class="text-danger small">{{ $message }}</span> @enderror
           </div>
+          @include('partials.math-captcha', ['captchaKey' => 'career'])
           <div class="modal-footer px-0 pb-0">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             <button type="submit" class="btn" style="background-color: #ffb800; border: none; color: black; font-weight: bold;">
