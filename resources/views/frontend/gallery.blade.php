@@ -65,6 +65,35 @@
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
+        @media (max-width: 575px) {
+            .pbmit-sortable-list {
+                margin-bottom: 20px !important;
+            }
+            .pbmit-sortable-list-ul {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 6px !important;
+            }
+            .pbmit-sortable-list-ul li {
+                margin: 0 !important;
+            }
+            .pbmit-sortable-list-ul li a.pbmit-sortable-link {
+                padding: 7px 14px !important;
+                font-size: 13px !important;
+                border-radius: 8px !important;
+            }
+            .pbmit-gallery-img-box {
+                height: 220px !important;
+            }
+            .pbmit-gallery-img-box img.gallery-lazy-img {
+                height: 220px !important;
+                object-fit: cover !important;
+            }
+            .pbmit-portfolio-style-1 {
+                margin-bottom: 16px !important;
+            }
+        }
     </style>
 @endpush
 	<div>

@@ -25,6 +25,30 @@
 	.omkar-img-card:hover img {
 		transform: scale(1.08);
 	}
+	@media (max-width: 767px) {
+		.omkar-india-compact-banner {
+			min-height: auto !important;
+			max-height: none !important;
+			overflow: visible !important;
+			padding: 16px 14px !important;
+		}
+		.omkar-india-compact-banner .omkar-img-card {
+			height: 95px !important;
+			padding: 6px !important;
+		}
+		.omkar-india-compact-banner .omkar-img-card img {
+			max-height: 68px !important;
+		}
+		.omkar-india-compact-banner h3 {
+			font-size: 18px !important;
+			line-height: 1.3 !important;
+		}
+		.omkar-india-compact-banner .badge {
+			font-size: 10px !important;
+			white-space: normal;
+			text-align: left;
+		}
+	}
 </style>
 
 <a href="{{ url('our-product/tct-band-saw-blade-carbide-blade') }}" class="d-block text-decoration-none" style="color: inherit;">

@@ -226,3 +226,287 @@
 		display: none !important;
 	}
 }
+
+/* Global Responsive Typography, Spacing & Overflow Fixes Across All Pages */
+@media (max-width: 991px) {
+	html, body {
+		overflow-x: hidden;
+	}
+	.page-wrapper img,
+	.page-wrapper video,
+	.page-wrapper iframe {
+		max-width: 100%;
+	}
+	.pbmit-heading-subheading {
+		margin-bottom: 22px !important;
+	}
+	.pbmit-heading-subheading .pbmit-title {
+		font-size: 28px !important;
+		line-height: 1.25 !important;
+	}
+	.pbmit-title-bar-content {
+		min-height: 200px !important;
+		padding: 82px 0 28px !important;
+	}
+	.pbmit-title-bar-content .pbmit-tbar-title {
+		font-size: 30px !important;
+		line-height: 1.2 !important;
+	}
+	.section-lg,
+	.section-lgx,
+	.section-xxl,
+	.section-md {
+		padding-top: 34px !important;
+		padding-bottom: 34px !important;
+	}
+	.product-detail-slider .swiper-button-prev,
+	.product-detail-slider .swiper-button-next {
+		display: none !important;
+	}
+}
+
+@media (max-width: 575px) {
+	.pbmit-heading-subheading .pbmit-subtitle {
+		font-size: 11px !important;
+	}
+	.pbmit-heading-subheading .pbmit-title {
+		font-size: 22px !important;
+		line-height: 1.25 !important;
+	}
+	.pbmit-title-bar-content {
+		min-height: 165px !important;
+		padding: 72px 0 22px !important;
+	}
+	.pbmit-title-bar-content .pbmit-tbar-title {
+		font-size: 23px !important;
+		line-height: 1.2 !important;
+	}
+	.pbmit-heading-desc,
+	.pbmit-entry-content p,
+	.pbmit-service-description p {
+		font-size: 13.5px !important;
+		line-height: 1.55 !important;
+		word-wrap: break-word;
+	}
+	.pbmit-service-style-1 .pbmit-service-title,
+	.pbmit-blog-style-1 .pbmit-post-title {
+		font-size: 17px !important;
+		line-height: 1.35 !important;
+	}
+	.pbmit-ihbox-style-1 .pbmit-ihbox-icon-wrapper,
+	.pbmit-ihbox-style-1 .pbmit-ihbox-svg-wrapper {
+		width: 52px !important;
+		height: 52px !important;
+		line-height: 52px !important;
+		font-size: 28px !important;
+		margin-right: 14px !important;
+	}
+	.pbmit-ihbox-style-1 .pbmit-element-title {
+		font-size: 16px !important;
+		line-height: 1.3 !important;
+	}
+	.pbmit-list-style-1 li,
+	.list-group-item {
+		font-size: 13.5px !important;
+		line-height: 1.45 !important;
+	}
+	.pbmit-btn {
+		font-size: 13.5px !important;
+	}
+	.about-section-one .pbminfotech-ele-fid-style-2 {
+		padding: 10px 0 12px !important;
+	}
+	.about-section-one .pbminfotech-ele-fid-style-2 .pbmit-fid-inner,
+	.about-section-one .pbminfotech-ele-fid-style-2 .pbmit-fid-before,
+	.about-section-one .pbminfotech-ele-fid-style-2 .pbmit-fid,
+	.about-section-one .pbminfotech-ele-fid-style-2 .pbmit-fid span {
+		font-size: 28px !important;
+		line-height: 34px !important;
+	}
+	.about-section-one .pbminfotech-ele-fid-style-2 .pbmit-heading-desc {
+		font-size: 13px !important;
+		line-height: 1.45 !important;
+	}
+	.pbmit-footer-widget-area {
+		padding-top: 34px !important;
+		padding-bottom: 20px !important;
+	}
+	.pbmit-footer-text-area {
+		text-align: center !important;
+	}
+	.exhibition-card .exhibition-image-col > div {
+		min-height: 220px !important;
+	}
+	.exhibition-card .col-md-7 {
+		padding: 24px 18px !important;
+	}
+	.exhibition-card .pbmit-title {
+		font-size: 24px !important;
+		margin-bottom: 18px !important;
+	}
+	.exhibition-card .exhibition-icon-box {
+		width: 52px !important;
+		height: 52px !important;
+		margin-right: 14px !important;
+		border-radius: 12px !important;
+	}
+	.exhibition-card .exhibition-icon-box svg {
+		width: 28px !important;
+		height: 28px !important;
+	}
+	.exhibition-card .exhibition-details h4 {
+		font-size: 16px !important;
+		margin-bottom: 2px !important;
+	}
+	.exhibition-card .exhibition-details p {
+		font-size: 13.5px !important;
+		line-height: 1.4 !important;
+	}
+	img.detail-main-image {
+		height: auto !important;
+		max-height: 260px !important;
+		width: 100% !important;
+		object-fit: contain !important;
+	}
+	#welcomePopupModal .card-body {
+		padding: 1.75rem 1.25rem !important;
+	}
+	#welcomePopupModal h2 {
+		font-size: 1.45rem !important;
+		margin-bottom: 0.75rem !important;
+	}
+	.page-wrapper table {
+		display: block;
+		overflow-x: auto;
+		max-width: 100%;
+	}
+	.contact-form input.form-control,
+	.contact-form textarea.form-control {
+		font-size: 14px !important;
+	}
+	.pbmit-spec-card {
+		padding: 14px !important;
+	}
+	.pbmit-spec-title {
+		font-size: 14px !important;
+	}
+	.pbmit-spec-value {
+		font-size: 13px !important;
+	}
+	.pbminfotech-ele-fid-style-3 .pbmit-fid-inner,
+	.pbminfotech-ele-fid-style-3 .pbmit-fid,
+	.pbminfotech-ele-fid-style-3 .pbmit-fid span {
+		font-size: 32px !important;
+		line-height: 1.15 !important;
+	}
+	.pbminfotech-ele-fid-style-3 .pbmit-heading-desc {
+		font-size: 12.5px !important;
+	}
+	.pbminfotech-ele-fid-style-3 .pbmit-fid-icon-wrapper {
+		width: 50px !important;
+		height: 50px !important;
+		font-size: 26px !important;
+	}
+	.pbmit-testimonial-style-1 .pbminfotech-testimonial-text,
+	.pbmit-testimonial-style-1 blockquote {
+		font-size: 14px !important;
+		line-height: 1.55 !important;
+	}
+	.pbmit-testimonial-style-1 .pbminfotech-box-title {
+		font-size: 15px !important;
+	}
+	.pbmit-testimonial-style-1 .pbminfotech-testimonial-detail {
+		font-size: 11px !important;
+	}
+	.about-two-description,
+	.about-two-description p,
+	.about-two-description li {
+		font-size: 13.5px !important;
+		line-height: 1.55 !important;
+	}
+	.about-two-description p {
+		margin-bottom: 8px !important;
+	}
+	.about-two-description p:empty {
+		display: none !important;
+	}
+	.about-two-description h1,
+	.about-two-description h2,
+	.about-two-description h3,
+	.about-two-description h4,
+	.about-two-description h5,
+	.about-two-description h6 {
+		font-size: 16px !important;
+		line-height: 1.3 !important;
+		margin-top: 0 !important;
+		margin-bottom: 8px !important;
+	}
+	.pbmit-ihbox-style-4 {
+		padding: 18px !important;
+	}
+	.pbmit-ihbox-style-4 .pbmit-element-title {
+		font-size: 17px !important;
+		line-height: 1.3 !important;
+		margin-bottom: 8px !important;
+	}
+	.pbmit-ihbox-style-4 .pbmit-heading-desc {
+		font-size: 13.5px !important;
+		line-height: 1.55 !important;
+	}
+	.pbmit-ihbox-style-10 {
+		padding: 20px 16px 28px !important;
+		margin: 0 6px !important;
+	}
+	.pbmit-ihbox-style-10 .pbmit-element-title {
+		font-size: 17px !important;
+		line-height: 1.3 !important;
+	}
+	.pbmit-ihbox-style-10 .pbmit-heading-desc {
+		font-size: 13.5px !important;
+		line-height: 1.5 !important;
+	}
+	.pbmit-ihbox-style-10 .pbmit-ihbox-icon-wrapper {
+		width: 64px !important;
+		height: 64px !important;
+		font-size: 32px !important;
+	}
+	.pbmit-footer-big-area h3,
+	.pbmit-footer-big-area .pbmit-footer-title {
+		font-size: 20px !important;
+		line-height: 1.3 !important;
+		margin-bottom: 16px !important;
+	}
+	.pbmit-footer-contact-area .pbmit-footer-contact-box {
+		padding: 14px 16px !important;
+	}
+	.pbmit-footer-contact-area .pbmit-footer-contact-box span,
+	.pbmit-footer-contact-area .pbmit-footer-contact-box a {
+		font-size: 13.5px !important;
+		line-height: 1.45 !important;
+		word-break: break-word;
+	}
+	.pbmit-footer-widget-area .widget {
+		margin-bottom: 22px !important;
+	}
+	.pbmit-footer-widget-area .widget-title {
+		font-size: 16px !important;
+		margin-bottom: 10px !important;
+	}
+	.pbmit-footer-widget-area ul li a,
+	.pbmit-footer-widget-area p {
+		font-size: 13.5px !important;
+		line-height: 1.5 !important;
+	}
+	.pbmit-footer-text-inner {
+		padding: 14px 0 !important;
+		font-size: 12.5px !important;
+	}
+	.pbmit-footer-logo img,
+	.pbmit-footer-logo .pbmit-main-logo {
+		width: auto !important;
+		max-width: 72px !important;
+		max-height: 72px !important;
+		height: auto !important;
+		margin-top: 8px !important;
+	}
+}

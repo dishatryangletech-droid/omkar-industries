@@ -67,7 +67,7 @@
 	<div class="pbmit-footer-widget-area">
 		<div class="container">
 			<div class="row">
-				<div class="col-md-6 col-lg-3 pbmit-footer-widget">
+				<div class="col-6 col-md-6 col-lg-3 pbmit-footer-widget">
 					<aside class="widget">
 						<h2 class="widget-title">Our Company</h2>
 						<ul class="menu">
@@ -76,7 +76,7 @@
 						</ul>
 					</aside>
 				</div>
-				<div class="col-md-6 col-lg-3 pbmit-footer-widget">
+				<div class="col-6 col-md-6 col-lg-3 pbmit-footer-widget">
 					<aside class="widget">
 						<h2 class="widget-title">Our Products</h2>
 						<ul class="menu">
@@ -99,7 +99,7 @@
 						</ul>
 					</aside>
 				</div>
-				<div class="col-md-6 col-lg-3 pbmit-footer-widget">
+				<div class="col-6 col-md-6 col-lg-3 pbmit-footer-widget">
 					<aside class="widget">
 						<h2 class="widget-title">Other Products</h2>
 						<ul class="menu">
@@ -121,7 +121,7 @@
 						</ul>
 					</aside>
 				</div>
-				<div class="col-md-6 col-lg-3 pbmit-footer-widget">
+				<div class="col-6 col-md-6 col-lg-3 pbmit-footer-widget">
 					<aside class="widget">
 						<h2 class="widget-title">Media</h2>
 						<ul class="menu">
