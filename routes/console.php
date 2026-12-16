@@ -9,5 +9,6 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::exec('node ' . escapeshellarg(base_path('scripts/backup.js')))
-    ->dailyAt('02:00')
+    ->timezone('Asia/Kolkata')
+    ->dailyAt('10:00')
     ->withoutOverlapping();
