@@ -182,6 +182,24 @@ Route::get('/convert-images-webp', function (Request $request, \App\Support\Uplo
 
     return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 })->name('convert-images-webp');
+
+Route::get('/run-backup', function () {
+    @set_time_limit(0);
+    $scriptPath = base_path('scripts/backup.js');
+    $result = \Illuminate\Support\Facades\Process::timeout(600)->run(['node', $scriptPath]);
+
+    $dateStamp = now()->format('Y-m-d');
+    $manifestPath = storage_path("backups/{$dateStamp}/manifest-{$dateStamp}.json");
+    $manifest = is_file($manifestPath) ? json_decode((string) file_get_contents($manifestPath), true) : null;
+
+    return response()->json([
+        'success' => $result->successful(),
+        'exit_code' => $result->exitCode(),
+        'output' => array_values(array_filter(explode("\n", trim($result->output())))),
+        'error_output' => trim($result->errorOutput()),
+        'manifest' => $manifest,
+    ], $result->successful() ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('run-backup');
 });
 
 Route::get('/captcha/refresh/{key}', function (string $key) {
