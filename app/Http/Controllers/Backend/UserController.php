@@ -44,10 +44,7 @@ class UserController extends Controller
         $data['password'] = Hash::make($request->password);
 
         if ($request->hasFile('profile_image')) {
-            $file = $request->file('profile_image');
-            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/profile_images'), $filename);
-            $data['profile_image'] = 'uploads/profile_images/' . $filename;
+            $data['profile_image'] = \App\Support\UploadedImageWebpConverter::moveAsWebp($request->file('profile_image'), 'uploads/profile_images');
         }
 
         $user = User::create($data);
@@ -102,10 +99,7 @@ class UserController extends Controller
             } else if ($user->profile_image && \Storage::disk('public')->exists($user->profile_image)) {
                 \Storage::disk('public')->delete($user->profile_image);
             }
-            $file = $request->file('profile_image');
-            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/profile_images'), $filename);
-            $data['profile_image'] = 'uploads/profile_images/' . $filename;
+            $data['profile_image'] = \App\Support\UploadedImageWebpConverter::moveAsWebp($request->file('profile_image'), 'uploads/profile_images');
         }
 
         $user->update($data);

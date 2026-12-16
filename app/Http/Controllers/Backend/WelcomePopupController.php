@@ -41,7 +41,7 @@ class WelcomePopupController extends Controller
             if ($popup->image && Storage::disk('public')->exists($popup->image)) {
                 Storage::disk('public')->delete($popup->image);
             }
-            $data['image'] = $request->file('image')->store('welcome_popup', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'welcome_popup', 'public');
         }
 
         $popup->fill($data);

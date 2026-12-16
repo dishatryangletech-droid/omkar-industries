@@ -44,7 +44,7 @@ class TestimonialController extends Controller
         $data = $validated;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'testimonials', 'public');
         }
 
         Testimonial::create($data);
@@ -80,7 +80,7 @@ class TestimonialController extends Controller
             if ($testimonial->image) {
                 Storage::disk('public')->delete($testimonial->image);
             }
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'testimonials', 'public');
         }
 
         $testimonial->update($data);

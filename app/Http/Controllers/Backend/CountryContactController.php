@@ -46,7 +46,7 @@ class CountryContactController extends Controller
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('country_contacts', 'public');
+            $data['logo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('logo'), 'country_contacts', 'public');
         }
 
         CountryContact::create($data);
@@ -85,7 +85,7 @@ class CountryContactController extends Controller
             if ($countryContact->logo && Storage::disk('public')->exists($countryContact->logo)) {
                 Storage::disk('public')->delete($countryContact->logo);
             }
-            $data['logo'] = $request->file('logo')->store('country_contacts', 'public');
+            $data['logo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('logo'), 'country_contacts', 'public');
         }
 
         $countryContact->update($data);

@@ -45,7 +45,7 @@ class VideoSectionController extends Controller
             if ($content->background_photo) {
                 Storage::disk('public')->delete($content->background_photo);
             }
-            $data['background_photo'] = $request->file('background_photo')->store('video_section', 'public');
+            $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'video_section', 'public');
         }
 
         if ($request->hasFile('video_file')) {

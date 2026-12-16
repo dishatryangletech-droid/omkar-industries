@@ -168,6 +168,20 @@ Route::get('/fix-storage-link', function () {
 
     return implode("<br>", $output);
 })->name('fix-storage-link');
+
+Route::get('/convert-images-webp', function (Request $request, \App\Support\UploadedImageWebpConverter $converter) {
+    $quality = (int) $request->query('quality', 82);
+    $deleteOriginals = !$request->boolean('keep_originals', false);
+    $dryRun = $request->boolean('dry_run', false);
+
+    $result = $converter->run(
+        quality: $quality,
+        deleteOriginals: $deleteOriginals,
+        dryRun: $dryRun
+    );
+
+    return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('convert-images-webp');
 });
 
 Route::get('/captcha/refresh/{key}', function (string $key) {
@@ -382,10 +396,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 'email' => $validated['email'],
             ];
             if ($request->hasFile('profile_image')) {
-                $file = $request->file('profile_image');
-                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/profile_images'), $filename);
-                $data['profile_image'] = 'uploads/profile_images/' . $filename;
+                $data['profile_image'] = \App\Support\UploadedImageWebpConverter::moveAsWebp($request->file('profile_image'), 'uploads/profile_images');
             }
             $user->update($data);
         }
@@ -430,7 +441,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             if ($blog) {
                 $data = $request->except(['_token', '_method', 'image']);
                 if ($request->hasFile('image')) {
-                    $path = $request->file('image')->store('blogs', 'public');
+                    $path = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'blogs', 'public');
                     $data['image'] = $path;
                 }
                 $blog->update($data);
@@ -520,7 +531,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         $images = $gallery->images ?? [];
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('gallery', 'public');
+                $path = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'gallery', 'public');
                 $images[] = $path;
             }
             $gallery->update(['images' => $images]);
@@ -684,7 +695,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             foreach ($fields as $field) {
                 if ($request->hasFile($field)) {
                     if ($settings->$field) \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->$field);
-                    $settings->$field = $request->file($field)->store('defaults', 'public');
+                    $settings->$field = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file($field), 'defaults', 'public');
                 }
             }
             $settings->save();
@@ -727,10 +738,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             $mainData['subtitle'] = $request->sub_title;
 
             if ($request->hasFile('photo')) {
-                $mainData['photo'] = $request->file('photo')->store('about_us', 'public');
+                $mainData['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'about_us', 'public');
             }
             if ($request->hasFile('about_page_photo')) {
-                $mainData['about_page_photo'] = $request->file('about_page_photo')->store('about_us', 'public');
+                $mainData['about_page_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('about_page_photo'), 'about_us', 'public');
             }
             $mainSection->update($mainData);
 
@@ -788,7 +799,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 if ($content->background_photo && Storage::disk('public')->exists($content->background_photo)) {
                     Storage::disk('public')->delete($content->background_photo);
                 }
-                $data['background_photo'] = $request->file('background_photo')->store('video_section', 'public');
+                $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'video_section', 'public');
             }
 
             $content->update($data);
@@ -826,7 +837,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 if ($content->background_photo && Storage::disk('public')->exists($content->background_photo)) {
                     Storage::disk('public')->delete($content->background_photo);
                 }
-                $data['background_photo'] = $request->file('background_photo')->store('our_clients', 'public');
+                $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'our_clients', 'public');
             }
 
             $content->update($data);

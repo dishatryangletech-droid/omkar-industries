@@ -51,7 +51,7 @@ class WhyChooseUsController extends Controller
             if ($content->photo) {
                 Storage::disk('public')->delete($content->photo);
             }
-            $data['photo'] = $request->file('photo')->store('why_choose_us', 'public');
+            $data['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'why_choose_us', 'public');
         }
 
         if ($content->exists) {

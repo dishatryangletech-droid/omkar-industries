@@ -57,19 +57,19 @@ class SliderController extends Controller
         }
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('sliders', 'public');
+            $data['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'sliders', 'public');
         }
 
         if ($request->hasFile('background_photo')) {
-            $data['background_photo'] = $request->file('background_photo')->store('sliders/bg', 'public');
+            $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'sliders/bg', 'public');
         }
 
         if ($request->hasFile('mobile_photo')) {
-            $data['mobile_photo'] = $request->file('mobile_photo')->store('sliders/mobile', 'public');
+            $data['mobile_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('mobile_photo'), 'sliders/mobile', 'public');
         }
 
         if ($request->hasFile('mobile_background_photo')) {
-            $data['mobile_background_photo'] = $request->file('mobile_background_photo')->store('sliders/mobile_bg', 'public');
+            $data['mobile_background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('mobile_background_photo'), 'sliders/mobile_bg', 'public');
         }
 
         Slider::create($data);
@@ -121,7 +121,7 @@ class SliderController extends Controller
             if ($slider->photo) {
                 Storage::disk('public')->delete($slider->photo);
             }
-            $data['photo'] = $request->file('photo')->store('sliders', 'public');
+            $data['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'sliders', 'public');
         } elseif ($request->boolean('delete_photo')) {
             if ($slider->photo) {
                 Storage::disk('public')->delete($slider->photo);
@@ -133,7 +133,7 @@ class SliderController extends Controller
             if ($slider->background_photo) {
                 Storage::disk('public')->delete($slider->background_photo);
             }
-            $data['background_photo'] = $request->file('background_photo')->store('sliders/bg', 'public');
+            $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'sliders/bg', 'public');
         } elseif ($request->boolean('delete_background_photo')) {
             if ($slider->background_photo) {
                 Storage::disk('public')->delete($slider->background_photo);
@@ -145,7 +145,7 @@ class SliderController extends Controller
             if ($slider->mobile_photo) {
                 Storage::disk('public')->delete($slider->mobile_photo);
             }
-            $data['mobile_photo'] = $request->file('mobile_photo')->store('sliders/mobile', 'public');
+            $data['mobile_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('mobile_photo'), 'sliders/mobile', 'public');
         } elseif ($request->boolean('delete_mobile_photo')) {
             if ($slider->mobile_photo) {
                 Storage::disk('public')->delete($slider->mobile_photo);
@@ -157,7 +157,7 @@ class SliderController extends Controller
             if ($slider->mobile_background_photo) {
                 Storage::disk('public')->delete($slider->mobile_background_photo);
             }
-            $data['mobile_background_photo'] = $request->file('mobile_background_photo')->store('sliders/mobile_bg', 'public');
+            $data['mobile_background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('mobile_background_photo'), 'sliders/mobile_bg', 'public');
         } elseif ($request->boolean('delete_mobile_background_photo')) {
             if ($slider->mobile_background_photo) {
                 Storage::disk('public')->delete($slider->mobile_background_photo);

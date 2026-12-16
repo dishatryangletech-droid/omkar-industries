@@ -50,7 +50,7 @@ class PageBannerController extends Controller
                     if ($banner->image) {
                         \Illuminate\Support\Facades\Storage::disk('public')->delete($banner->image);
                     }
-                    $path = $request->file("banners.{$idx}.image")->store('page_banners', 'public');
+                    $path = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file("banners.{$idx}.image"), 'page_banners', 'public');
                     $banner->image = $path;
                 }
 

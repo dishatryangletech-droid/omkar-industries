@@ -45,7 +45,7 @@ class OurClientsController extends Controller
             if ($content->background_photo) {
                 Storage::disk('public')->delete($content->background_photo);
             }
-            $data['background_photo'] = $request->file('background_photo')->store('our_clients', 'public');
+            $data['background_photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('background_photo'), 'our_clients', 'public');
         }
 
         if ($request->hasFile('video_file')) {

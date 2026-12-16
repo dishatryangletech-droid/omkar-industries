@@ -51,7 +51,7 @@ class TeamPartnerController extends Controller
         $data = $request->except(['_token', '_method']);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('team-partners', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'team-partners', 'public');
         }
 
         TeamPartner::create($data);
@@ -93,7 +93,7 @@ class TeamPartnerController extends Controller
             if ($teamPartner->image) {
                 Storage::disk('public')->delete($teamPartner->image);
             }
-            $data['image'] = $request->file('image')->store('team-partners', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'team-partners', 'public');
         }
 
         $teamPartner->update($data);

@@ -48,7 +48,7 @@ class BlogController extends Controller
         $data = $validated;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('blogs', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'blogs', 'public');
         }
 
         Blog::create($data);
@@ -95,7 +95,7 @@ class BlogController extends Controller
             if ($blog->image) {
                 Storage::disk('public')->delete($blog->image);
             }
-            $data['image'] = $request->file('image')->store('blogs', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'blogs', 'public');
         }
 
         $blog->update($data);

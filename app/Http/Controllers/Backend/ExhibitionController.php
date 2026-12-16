@@ -45,7 +45,7 @@ class ExhibitionController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('exhibitions', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'exhibitions', 'public');
         }
 
         Exhibition::create($data);
@@ -82,7 +82,7 @@ class ExhibitionController extends Controller
             if ($exhibition->image) {
                 Storage::disk('public')->delete($exhibition->image);
             }
-            $data['image'] = $request->file('image')->store('exhibitions', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'exhibitions', 'public');
         }
 
         $exhibition->update($data);

@@ -78,7 +78,7 @@ class ProductController extends Controller
                 }
 
                 if (isset($vid['thumbnail']) && $vid['thumbnail'] instanceof \Illuminate\Http\UploadedFile && $vid['thumbnail']->isValid()) {
-                    $thumbPath = $vid['thumbnail']->store('products/video_thumbnails', 'public');
+                    $thumbPath = \App\Support\UploadedImageWebpConverter::storeAsWebp($vid['thumbnail'], 'products/video_thumbnails', 'public');
                     $kept_thumb_files[] = $thumbPath;
                 } elseif (!empty($vid['existing_thumbnail'])) {
                     $thumbPath = $vid['existing_thumbnail'];
@@ -118,11 +118,11 @@ class ProductController extends Controller
         $data['is_parent'] = $request->boolean('is_parent');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'products', 'public');
         }
         
         if ($request->hasFile('banner_image')) {
-            $data['banner_image'] = $request->file('banner_image')->store('products/banners', 'public');
+            $data['banner_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('banner_image'), 'products/banners', 'public');
         }
 
         if ($request->hasFile('brochure')) {
@@ -133,7 +133,7 @@ class ProductController extends Controller
         if ($request->hasFile('slider_images')) {
             $sliders = [];
             foreach ($request->file('slider_images') as $file) {
-                $sliders[] = $file->store('products/sliders', 'public');
+                $sliders[] = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'products/sliders', 'public');
             }
             $data['slider_images'] = $sliders;
         }
@@ -142,7 +142,7 @@ class ProductController extends Controller
         if ($request->hasFile('client_review_images')) {
             $cr_images = [];
             foreach ($request->file('client_review_images') as $file) {
-                $cr_images[] = $file->store('products/client_reviews', 'public');
+                $cr_images[] = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'products/client_reviews', 'public');
             }
             $data['client_review_images'] = $cr_images;
         }
@@ -172,7 +172,7 @@ class ProductController extends Controller
                     'description' => $step['description'] ?? null,
                 ];
                 if (isset($step['image']) && $step['image']->isValid()) {
-                    $stepData['image'] = $step['image']->store('products/process_steps', 'public');
+                    $stepData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($step['image'], 'products/process_steps', 'public');
                 }
                 $process_steps[] = $stepData;
             }
@@ -185,7 +185,7 @@ class ProductController extends Controller
             foreach ($request->specially_designed_parts as $part) {
                 $partData = ['name' => $part['name'] ?? null];
                 if (isset($part['image']) && $part['image']->isValid()) {
-                    $partData['image'] = $part['image']->store('products/parts', 'public');
+                    $partData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($part['image'], 'products/parts', 'public');
                 }
                 $specially_designed_parts[] = $partData;
             }
@@ -198,7 +198,7 @@ class ProductController extends Controller
             foreach ($request->image_parts as $part) {
                 $partData = ['name' => $part['name'] ?? null];
                 if (isset($part['image']) && $part['image']->isValid()) {
-                    $partData['image'] = $part['image']->store('products/image_parts', 'public');
+                    $partData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($part['image'], 'products/image_parts', 'public');
                 }
                 $image_parts[] = $partData;
             }
@@ -228,7 +228,7 @@ class ProductController extends Controller
                 ];
 
                 if (isset($section['image']) && $section['image']->isValid()) {
-                    $sectionData['image'] = $section['image']->store('products/sections', 'public');
+                    $sectionData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($section['image'], 'products/sections', 'public');
                 }
                 if (isset($section['brochure']) && $section['brochure']->isValid()) {
                     $sectionData['brochure'] = $section['brochure']->store('products/sections/brochures', 'public');
@@ -309,7 +309,7 @@ class ProductController extends Controller
                 }
 
                 if (isset($vid['thumbnail']) && $vid['thumbnail'] instanceof \Illuminate\Http\UploadedFile && $vid['thumbnail']->isValid()) {
-                    $thumbPath = $vid['thumbnail']->store('products/video_thumbnails', 'public');
+                    $thumbPath = \App\Support\UploadedImageWebpConverter::storeAsWebp($vid['thumbnail'], 'products/video_thumbnails', 'public');
                     $kept_thumb_files[] = $thumbPath;
                 } elseif (!empty($vid['existing_thumbnail'])) {
                     $thumbPath = $vid['existing_thumbnail'];
@@ -356,7 +356,7 @@ class ProductController extends Controller
             if ($product->image) {
                 Storage::disk('public')->delete($product->image);
             }
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'products', 'public');
         }
 
         if ($request->has('delete_banner_image') && $product->banner_image) {
@@ -367,7 +367,7 @@ class ProductController extends Controller
             if ($product->banner_image) {
                 Storage::disk('public')->delete($product->banner_image);
             }
-            $data['banner_image'] = $request->file('banner_image')->store('products/banners', 'public');
+            $data['banner_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('banner_image'), 'products/banners', 'public');
         }
 
         if ($request->has('delete_brochure') && $product->brochure) {
@@ -385,7 +385,7 @@ class ProductController extends Controller
         $sliders = $request->existing_slider_images ?? [];
         if ($request->hasFile('slider_images')) {
             foreach ($request->file('slider_images') as $file) {
-                $sliders[] = $file->store('products/sliders', 'public');
+                $sliders[] = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'products/sliders', 'public');
             }
         }
         $data['slider_images'] = $sliders;
@@ -403,7 +403,7 @@ class ProductController extends Controller
         $cr_images = $request->existing_client_review_images ?? [];
         if ($request->hasFile('client_review_images')) {
             foreach ($request->file('client_review_images') as $file) {
-                $cr_images[] = $file->store('products/client_reviews', 'public');
+                $cr_images[] = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'products/client_reviews', 'public');
             }
         }
         $data['client_review_images'] = $cr_images;
@@ -451,7 +451,7 @@ class ProductController extends Controller
                     'description' => $step['description'] ?? null,
                 ];
                 if (isset($step['image']) && $step['image']->isValid()) {
-                    $stepData['image'] = $step['image']->store('products/process_steps', 'public');
+                    $stepData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($step['image'], 'products/process_steps', 'public');
                 } elseif (isset($step['remove_image']) && $step['remove_image'] == '1') {
                     $stepData['image'] = null;
                 } else {
@@ -481,7 +481,7 @@ class ProductController extends Controller
             foreach ($request->specially_designed_parts as $part) {
                 $partData = ['name' => $part['name'] ?? null];
                 if (isset($part['image']) && $part['image']->isValid()) {
-                    $partData['image'] = $part['image']->store('products/parts', 'public');
+                    $partData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($part['image'], 'products/parts', 'public');
                 } elseif (isset($part['remove_image']) && $part['remove_image'] == '1') {
                     $partData['image'] = null;
                 } else {
@@ -511,7 +511,7 @@ class ProductController extends Controller
             foreach ($request->image_parts as $part) {
                 $partData = ['name' => $part['name'] ?? null];
                 if (isset($part['image']) && $part['image']->isValid()) {
-                    $partData['image'] = $part['image']->store('products/image_parts', 'public');
+                    $partData['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($part['image'], 'products/image_parts', 'public');
                 } elseif (isset($part['remove_image']) && $part['remove_image'] == '1') {
                     $partData['image'] = null;
                 } else {
@@ -570,7 +570,7 @@ class ProductController extends Controller
                     if ($section->image) {
                         Storage::disk('public')->delete($section->image);
                     }
-                    $section->image = $sectionData['image']->store('products/sections', 'public');
+                    $section->image = \App\Support\UploadedImageWebpConverter::storeAsWebp($sectionData['image'], 'products/sections', 'public');
                 }
                 if (isset($sectionData['delete_brochure']) && $section->brochure) {
                     Storage::disk('public')->delete($section->brochure);
@@ -598,7 +598,7 @@ class ProductController extends Controller
                     'table_data' => $sectionData['table_data'] ?? null,
                 ];
                 if (isset($sectionData['image']) && $sectionData['image']->isValid()) {
-                    $newSection['image'] = $sectionData['image']->store('products/sections', 'public');
+                    $newSection['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($sectionData['image'], 'products/sections', 'public');
                 }
                 if (isset($sectionData['brochure']) && $sectionData['brochure']->isValid()) {
                     $newSection['brochure'] = $sectionData['brochure']->store('products/sections/brochures', 'public');

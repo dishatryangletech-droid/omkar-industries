@@ -64,7 +64,7 @@ class AboutUsController extends Controller
             if ($mainSection->photo) {
                 Storage::disk('public')->delete($mainSection->photo);
             }
-            $mainData['photo'] = $request->file('photo')->store('about_us', 'public');
+            $mainData['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'about_us', 'public');
         }
 
         if ($mainSection->exists) {

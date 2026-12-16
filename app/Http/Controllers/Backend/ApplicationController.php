@@ -36,7 +36,7 @@ class ApplicationController extends Controller
         $data['status'] = $request->status === 'Active' ? 1 : 0;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('applications', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'applications', 'public');
         }
 
         $application = Application::create($data);
@@ -67,7 +67,7 @@ class ApplicationController extends Controller
             if ($application->image) {
                 Storage::disk('public')->delete($application->image);
             }
-            $data['image'] = $request->file('image')->store('applications', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'applications', 'public');
         }
 
         $application->update($data);

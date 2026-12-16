@@ -47,9 +47,9 @@ class DefaultImageSettingController extends Controller
                 }
                 // Store new image
                 if ($field === 'default_banner_image') {
-                    $path = $request->file($field)->store('page_banners', 'public');
+                    $path = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file($field), 'page_banners', 'public');
                 } else {
-                    $path = $request->file($field)->store('general_settings', 'public');
+                    $path = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file($field), 'general_settings', 'public');
                 }
                 $settings->$field = $path;
             }

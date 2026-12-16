@@ -121,7 +121,7 @@ class FaqController extends Controller
             if ($content->photo) {
                 Storage::disk('public')->delete($content->photo);
             }
-            $data['photo'] = $request->file('photo')->store('faq_section', 'public');
+            $data['photo'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('photo'), 'faq_section', 'public');
         }
 
         if ($content->exists) {

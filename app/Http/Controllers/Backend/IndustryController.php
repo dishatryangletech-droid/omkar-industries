@@ -44,13 +44,13 @@ class IndustryController extends Controller
         $data['is_visible'] = $request->has('is_visible');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('industries', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'industries', 'public');
         }
         if ($request->hasFile('banner_image')) {
-            $data['banner_image'] = $request->file('banner_image')->store('industries/banners', 'public');
+            $data['banner_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('banner_image'), 'industries/banners', 'public');
         }
         if ($request->hasFile('overview_image')) {
-            $data['overview_image'] = $request->file('overview_image')->store('industries/overviews', 'public');
+            $data['overview_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('overview_image'), 'industries/overviews', 'public');
         }
         if ($request->hasFile('brochure')) {
             $data['brochure'] = $request->file('brochure')->store('industries/brochures', 'public');
@@ -99,7 +99,7 @@ class IndustryController extends Controller
             if ($industry->image) {
                 Storage::disk('public')->delete($industry->image);
             }
-            $data['image'] = $request->file('image')->store('industries', 'public');
+            $data['image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('image'), 'industries', 'public');
         }
 
         if ($request->has('delete_banner_image') && $industry->banner_image) {
@@ -110,14 +110,14 @@ class IndustryController extends Controller
             if ($industry->banner_image) {
                 Storage::disk('public')->delete($industry->banner_image);
             }
-            $data['banner_image'] = $request->file('banner_image')->store('industries/banners', 'public');
+            $data['banner_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('banner_image'), 'industries/banners', 'public');
         }
 
         if ($request->hasFile('overview_image')) {
             if ($industry->overview_image) {
                 Storage::disk('public')->delete($industry->overview_image);
             }
-            $data['overview_image'] = $request->file('overview_image')->store('industries/overviews', 'public');
+            $data['overview_image'] = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('overview_image'), 'industries/overviews', 'public');
         }
 
         if ($request->has('delete_brochure') && $industry->brochure) {

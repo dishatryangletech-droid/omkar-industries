@@ -41,7 +41,7 @@ class ClientController extends Controller
 
         $iconPath = null;
         if ($request->hasFile('icon')) {
-            $iconPath = $request->file('icon')->store('clients', 'public');
+            $iconPath = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('icon'), 'clients', 'public');
         }
 
         Client::create([
@@ -79,7 +79,7 @@ class ClientController extends Controller
             if ($client->icon && Storage::disk('public')->exists($client->icon)) {
                 Storage::disk('public')->delete($client->icon);
             }
-            $iconPath = $request->file('icon')->store('clients', 'public');
+            $iconPath = \App\Support\UploadedImageWebpConverter::storeAsWebp($request->file('icon'), 'clients', 'public');
         }
 
         $client->update([

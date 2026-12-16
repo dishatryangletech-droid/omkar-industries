@@ -72,7 +72,7 @@ class GalleryController extends Controller
         $existingImages = $gallery->images ?? [];
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $existingImages[] = $file->store('galleries', 'public');
+                $existingImages[] = \App\Support\UploadedImageWebpConverter::storeAsWebp($file, 'galleries', 'public');
             }
         }
 
