@@ -178,6 +178,12 @@ class UploadedImageWebpConverter
             }
         }
 
+        // Also include mappings for already-existing .webp files so leftover DB
+        // references (.jpg/.jpeg/.png) still get updated even if originals were deleted.
+        foreach ($this->collectExistingWebpMappings($roots) as $oldRel => $newRel) {
+            $pathMap[$oldRel] ??= $newRel;
+        }
+
         $dbResult = $this->updateDatabaseReferences($pathMap, $dryRun);
 
         $deletedCount = 0;
@@ -193,6 +199,8 @@ class UploadedImageWebpConverter
             'dry_run' => $dryRun,
             'quality' => $quality,
             'delete_originals' => $deleteOriginals,
+            'roots_found' => array_map(static fn ($r) => $r['root'], $roots),
+            'path_map_count' => count($pathMap),
             'summary' => [
                 'scanned_images' => count($candidates),
                 'converted' => count($converted),
@@ -288,6 +296,52 @@ class UploadedImageWebpConverter
         return $items;
     }
 
+    /**
+     * Build old-extension => .webp mappings for any .webp files already in upload roots.
+     *
+     * @param array<int, array{root: string, db_prefix: string}> $roots
+     * @return array<string, string>
+     */
+    private function collectExistingWebpMappings(array $roots): array
+    {
+        $mappings = [];
+        $oldExtensions = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG'];
+
+        foreach ($roots as $entry) {
+            $root = $entry['root'];
+            $prefix = $entry['db_prefix'];
+
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::LEAVES_ONLY
+            );
+
+            foreach ($iterator as $fileInfo) {
+                if (!$fileInfo->isFile() || strtolower($fileInfo->getExtension()) !== 'webp') {
+                    continue;
+                }
+
+                $absolutePath = $fileInfo->getRealPath();
+                if (!$absolutePath) {
+                    continue;
+                }
+
+                $relFromRoot = ltrim(
+                    str_replace('\\', '/', substr($absolutePath, strlen($root))),
+                    '/'
+                );
+                $webpRel = $prefix . $relFromRoot;
+                $baseRel = preg_replace('/\.webp$/i', '', $webpRel);
+
+                foreach ($oldExtensions as $ext) {
+                    $mappings[$baseRel . '.' . $ext] = $webpRel;
+                }
+            }
+        }
+
+        return $mappings;
+    }
+
     private function convertFileToWebp(string $sourcePath, string $webpPath, int $quality, string $ext = ''): void
     {
         $ext = strtolower($ext !== '' ? $ext : pathinfo($sourcePath, PATHINFO_EXTENSION));
@@ -376,60 +430,69 @@ class UploadedImageWebpConverter
         $replacements = $this->buildReplacementMap($pathMap);
         $tablesUpdated = [];
         $totalRowsUpdated = 0;
+        $tablesScanned = 0;
+        $errors = [];
 
         foreach ($this->getDatabaseTables() as $table) {
             if (in_array($table, self::SKIP_TABLES, true)) {
                 continue;
             }
 
-            $columns = $this->getTextColumns($table);
-            if (empty($columns)) {
-                continue;
-            }
+            try {
+                $columns = $this->getTextColumns($table);
+                if (empty($columns)) {
+                    continue;
+                }
 
-            $primaryKey = $this->getPrimaryKeyColumn($table);
-            if ($primaryKey === null) {
-                continue;
-            }
+                $primaryKey = $this->getPrimaryKeyColumn($table);
+                if ($primaryKey === null) {
+                    continue;
+                }
 
-            $selectColumns = array_values(array_unique(array_merge([$primaryKey], $columns)));
-            $rows = DB::table($table)->select($selectColumns)->get();
+                $tablesScanned++;
+                $selectColumns = array_values(array_unique(array_merge([$primaryKey], $columns)));
+                $rows = DB::table($table)->select($selectColumns)->get();
 
-            $tableRowsCount = 0;
-            foreach ($rows as $row) {
-                $dirty = [];
+                $tableRowsCount = 0;
+                foreach ($rows as $row) {
+                    $dirty = [];
 
-                foreach ($columns as $col) {
-                    $original = $row->{$col};
-                    if (!is_string($original) || $original === '') {
-                        continue;
+                    foreach ($columns as $col) {
+                        $original = $row->{$col};
+                        if (!is_string($original) || $original === '') {
+                            continue;
+                        }
+
+                        $updated = strtr($original, $replacements);
+                        if ($updated !== $original) {
+                            $dirty[$col] = $updated;
+                        }
                     }
 
-                    $updated = strtr($original, $replacements);
-                    if ($updated !== $original) {
-                        $dirty[$col] = $updated;
+                    if (!empty($dirty)) {
+                        if (!$dryRun) {
+                            DB::table($table)
+                                ->where($primaryKey, $row->{$primaryKey})
+                                ->update($dirty);
+                        }
+                        $tableRowsCount++;
+                        $totalRowsUpdated++;
                     }
                 }
 
-                if (!empty($dirty)) {
-                    if (!$dryRun) {
-                        DB::table($table)
-                            ->where($primaryKey, $row->{$primaryKey})
-                            ->update($dirty);
-                    }
-                    $tableRowsCount++;
-                    $totalRowsUpdated++;
+                if ($tableRowsCount > 0) {
+                    $tablesUpdated[$table] = $tableRowsCount;
                 }
-            }
-
-            if ($tableRowsCount > 0) {
-                $tablesUpdated[$table] = $tableRowsCount;
+            } catch (Throwable $e) {
+                $errors[$table] = $e->getMessage();
             }
         }
 
         return [
+            'tables_scanned' => $tablesScanned,
             'rows_updated' => $totalRowsUpdated,
             'tables' => $tablesUpdated,
+            'errors' => $errors,
         ];
     }
 
@@ -456,12 +519,15 @@ class UploadedImageWebpConverter
             $basenameMap[$oldBase] = $newBase;
         }
 
-        // Also support /images/<filename> short URLs when filename is unique
+        // Also support /images/<filename>, images/<filename>, and bare <filename> when unique
         foreach ($basenameCounts as $oldBase => $count) {
             if ($count === 1) {
                 $newBase = $basenameMap[$oldBase];
                 $replacements['/images/' . $oldBase] = '/images/' . $newBase;
                 $replacements['\/images\/' . $oldBase] = '\/images\/' . $newBase;
+                $replacements['images/' . $oldBase] = 'images/' . $newBase;
+                $replacements['images\/' . $oldBase] = 'images\/' . $newBase;
+                $replacements[$oldBase] = $newBase;
             }
         }
 
@@ -476,12 +542,12 @@ class UploadedImageWebpConverter
      */
     private function getDatabaseTables(): array
     {
-        if (method_exists(Schema::class, 'getTableListing')) {
+        try {
+            $tables = DB::select('SHOW TABLES');
+            return array_map(static fn ($t) => (string) array_values((array) $t)[0], $tables);
+        } catch (Throwable) {
             return Schema::getTableListing(schemaQualified: false);
         }
-
-        $tables = DB::select('SHOW TABLES');
-        return array_map(static fn ($t) => (string) array_values((array) $t)[0], $tables);
     }
 
     /**
@@ -489,35 +555,60 @@ class UploadedImageWebpConverter
      */
     private function getTextColumns(string $table): array
     {
-        $columns = Schema::getColumns($table);
         $textTypes = ['varchar', 'char', 'text', 'mediumtext', 'longtext', 'tinytext', 'json', 'string'];
-
         $result = [];
-        foreach ($columns as $column) {
-            $typeName = strtolower((string) ($column['type_name'] ?? $column['type'] ?? ''));
-            foreach ($textTypes as $allowed) {
-                if (str_contains($typeName, $allowed)) {
-                    $result[] = $column['name'];
-                    break;
+
+        try {
+            $columns = DB::select("SHOW COLUMNS FROM `{$table}`");
+            foreach ($columns as $col) {
+                $typeName = strtolower((string) ($col->Type ?? ''));
+                foreach ($textTypes as $allowed) {
+                    if (str_contains($typeName, $allowed)) {
+                        $result[] = (string) $col->Field;
+                        break;
+                    }
                 }
             }
+            return $result;
+        } catch (Throwable) {
+            foreach (Schema::getColumns($table) as $column) {
+                $typeName = strtolower((string) ($column['type_name'] ?? $column['type'] ?? ''));
+                foreach ($textTypes as $allowed) {
+                    if (str_contains($typeName, $allowed)) {
+                        $result[] = $column['name'];
+                        break;
+                    }
+                }
+            }
+            return $result;
         }
-
-        return $result;
     }
 
     private function getPrimaryKeyColumn(string $table): ?string
     {
-        if (Schema::hasColumn($table, 'id')) {
-            return 'id';
-        }
-
-        foreach (Schema::getIndexes($table) as $index) {
-            if (!empty($index['primary']) && count($index['columns'] ?? []) === 1) {
-                return $index['columns'][0];
+        try {
+            $columns = DB::select("SHOW COLUMNS FROM `{$table}`");
+            foreach ($columns as $col) {
+                if (($col->Field ?? '') === 'id') {
+                    return 'id';
+                }
             }
+            foreach ($columns as $col) {
+                if (strtoupper((string) ($col->Key ?? '')) === 'PRI') {
+                    return (string) $col->Field;
+                }
+            }
+            return null;
+        } catch (Throwable) {
+            if (Schema::hasColumn($table, 'id')) {
+                return 'id';
+            }
+            foreach (Schema::getIndexes($table) as $index) {
+                if (!empty($index['primary']) && count($index['columns'] ?? []) === 1) {
+                    return $index['columns'][0];
+                }
+            }
+            return null;
         }
-
-        return null;
     }
 }

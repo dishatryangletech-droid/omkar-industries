@@ -65,33 +65,72 @@
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
-        @media (max-width: 575px) {
-            .pbmit-sortable-list {
+        @media (max-width: 767px) {
+            section.pbmit-sortable-yes .pbmit-sortable-list {
                 margin-bottom: 20px !important;
             }
-            .pbmit-sortable-list-ul {
-                display: flex !important;
-                flex-wrap: wrap !important;
-                justify-content: center !important;
-                gap: 6px !important;
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                width: 100% !important;
             }
-            .pbmit-sortable-list-ul li {
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li,
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li:first-child,
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li:not(:first-child) {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                display: flex !important;
+            }
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li::before {
+                display: none !important;
+                content: none !important;
                 margin: 0 !important;
             }
-            .pbmit-sortable-list-ul li a.pbmit-sortable-link {
-                padding: 7px 14px !important;
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li a.pbmit-sortable-link,
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li:first-child a.pbmit-sortable-link,
+            section.pbmit-sortable-yes .pbmit-sortable-list .pbmit-sortable-list-ul li:not(:first-child) a.pbmit-sortable-link {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+                padding: 10px 8px !important;
                 font-size: 13px !important;
+                line-height: 1.25 !important;
                 border-radius: 8px !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .pbmit-element-posts-wrapper {
+                --bs-gutter-x: 10px;
+                margin-left: -5px !important;
+                margin-right: -5px !important;
+            }
+            .pbmit-element-posts-wrapper > article.pbmit-portfolio-style-1 {
+                padding-left: 5px !important;
+                padding-right: 5px !important;
+                margin-bottom: 10px !important;
             }
             .pbmit-gallery-img-box {
-                height: 220px !important;
+                height: 140px !important;
+                border-radius: 8px !important;
             }
             .pbmit-gallery-img-box img.gallery-lazy-img {
-                height: 220px !important;
+                height: 140px !important;
                 object-fit: cover !important;
             }
-            .pbmit-portfolio-style-1 {
-                margin-bottom: 16px !important;
+            .pbmit-portfolio-style-1 .pbmit-link {
+                border-radius: 8px !important;
             }
         }
     </style>
@@ -170,7 +209,7 @@
 									@if(is_array($gallery->images) || is_object($gallery->images))
 										@foreach($gallery->images as $image)
 											<article
-												class="pbmit-ele pbmit-portfolio-style-1 col-md-6 col-lg-4 {{ $tabSlug }}"
+												class="pbmit-ele pbmit-portfolio-style-1 col-6 col-md-6 col-lg-4 {{ $tabSlug }}"
 												@if(!$isInitialVisible) style="display: none;" @endif>
 												<div class="pbminfotech-post-content">
 													<div class="pbminfotech-post-warpper">

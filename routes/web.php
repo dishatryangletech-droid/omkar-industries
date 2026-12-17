@@ -183,24 +183,70 @@ Route::get('/convert-images-webp', function (Request $request, \App\Support\Uplo
     return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 })->name('convert-images-webp');
 
-Route::get('/run-backup', function () {
-    @set_time_limit(0);
-    $scriptPath = base_path('scripts/backup.js');
-    $result = \Illuminate\Support\Facades\Process::timeout(600)->run(['node', $scriptPath]);
+Route::get('/run-backup', function (\App\Support\ProjectBackupRunner $runner) {
+    $result = $runner->run();
 
-    $dateStamp = now()->format('Y-m-d');
-    $manifestPath = storage_path("backups/{$dateStamp}/manifest-{$dateStamp}.json");
-    $manifest = is_file($manifestPath) ? json_decode((string) file_get_contents($manifestPath), true) : null;
+    return response()->json($result, !empty($result['success']) ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('run-backup');
+
+Route::get('/run-scheduler', function (Request $request) {
+    @set_time_limit(0);
+    Artisan::call('schedule:run');
+    $scheduleOutput = trim(Artisan::output());
+
+    return response()->json([
+        'success' => true,
+        'ran_at' => now('Asia/Kolkata')->toDateTimeString(),
+        'schedule_output' => $scheduleOutput,
+    ], 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('run-scheduler');
+
+Route::get('/npm-install', function (Request $request) {
+    @set_time_limit(0);
+
+    if (!is_file(base_path('package.json'))) {
+        return response()->json([
+            'success' => false,
+            'message' => 'package.json not found in project root.',
+        ], 404, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    }
+
+    $command = $request->boolean('prod', false)
+        ? ['npm', 'install', '--omit=dev']
+        : ['npm', 'install'];
+
+    $result = \Illuminate\Support\Facades\Process::path(base_path())
+        ->timeout(600)
+        ->run($command);
 
     return response()->json([
         'success' => $result->successful(),
         'exit_code' => $result->exitCode(),
+        'command' => implode(' ', $command),
+        'node_modules_exists' => is_dir(base_path('node_modules')),
         'output' => array_values(array_filter(explode("\n", trim($result->output())))),
         'error_output' => trim($result->errorOutput()),
-        'manifest' => $manifest,
     ], $result->successful() ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-})->name('run-backup');
+})->name('npm-install');
 });
+
+Route::get('/cron/scheduler', function (Request $request) {
+    $expectedToken = (string) env('BACKUP_CRON_TOKEN', '');
+    $providedToken = (string) $request->query('token', '');
+
+    if ($expectedToken === '' || !hash_equals($expectedToken, $providedToken)) {
+        abort(403, 'Invalid or missing cron token.');
+    }
+
+    @set_time_limit(0);
+    Artisan::call('schedule:run');
+
+    return response()->json([
+        'success' => true,
+        'ran_at' => now('Asia/Kolkata')->toDateTimeString(),
+        'schedule_output' => trim(Artisan::output()),
+    ], 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('cron.scheduler');
 
 Route::get('/captcha/refresh/{key}', function (string $key) {
     $allowed = ['contact', 'career', 'admin_login', 'default'];

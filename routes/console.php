@@ -8,7 +8,10 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::exec('node ' . escapeshellarg(base_path('scripts/backup.js')))
+Schedule::call(function () {
+    app(\App\Support\ProjectBackupRunner::class)->run();
+})
+    ->name('daily-project-backup')
     ->timezone('Asia/Kolkata')
     ->dailyAt('10:00')
     ->withoutOverlapping();

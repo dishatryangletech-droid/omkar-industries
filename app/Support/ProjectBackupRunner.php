@@ -1,0 +1,355 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Process;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use RuntimeException;
+use Throwable;
+use ZipArchive;
+
+class ProjectBackupRunner
+{
+    /**
+     * Run backup using Node.js (scripts/backup.js) when available,
+     * falling back to pure PHP ZipArchive on shared/cPanel servers without Node.
+     *
+     * @return array<string, mixed>
+     */
+    public function run(): array
+    {
+        @set_time_limit(0);
+
+        $scriptPath = base_path('scripts/backup.js');
+        $hasNodeModules = is_dir(base_path('node_modules/archiver'));
+
+        if ($hasNodeModules && is_file($scriptPath)) {
+            $nodeBin = $this->findNodeBinary();
+            if ($nodeBin !== null) {
+                $result = Process::path(base_path())
+                    ->timeout(600)
+                    ->run([$nodeBin, $scriptPath]);
+
+                if ($result->successful()) {
+                    $dateStamp = now('Asia/Kolkata')->format('Y-m-d');
+                    $manifestPath = storage_path("backups/{$dateStamp}/manifest-{$dateStamp}.json");
+                    $manifest = is_file($manifestPath)
+                        ? json_decode((string) file_get_contents($manifestPath), true)
+                        : null;
+
+                    return [
+                        'success' => true,
+                        'engine' => 'node',
+                        'output' => array_values(array_filter(explode("\n", trim($result->output())))),
+                        'manifest' => $manifest,
+                    ];
+                }
+            }
+        }
+
+        return $this->runPhpBackup();
+    }
+
+    private function findNodeBinary(): ?string
+    {
+        $candidates = PHP_OS_FAMILY === 'Windows'
+            ? ['node', 'C:\\Program Files\\nodejs\\node.exe']
+            : ['node', '/usr/local/bin/node', '/usr/bin/node'];
+
+        foreach ($candidates as $bin) {
+            try {
+                $check = Process::timeout(5)->run([$bin, '-v']);
+                if ($check->successful()) {
+                    return $bin;
+                }
+            } catch (Throwable) {
+                // try next candidate
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function runPhpBackup(): array
+    {
+        if (!class_exists(ZipArchive::class)) {
+            throw new RuntimeException('PHP ZipArchive extension is not enabled on this server.');
+        }
+
+        $dateStamp = now('Asia/Kolkata')->format('Y-m-d');
+        $backupRoot = storage_path('backups');
+        $dateDir = $backupRoot . DIRECTORY_SEPARATOR . $dateStamp;
+
+        if (!is_dir($dateDir)) {
+            @mkdir($dateDir, 0755, true);
+        }
+
+        $codeZipPath = $dateDir . DIRECTORY_SEPARATOR . "code-{$dateStamp}.zip";
+        $storageZipPath = $dateDir . DIRECTORY_SEPARATOR . "storage-{$dateStamp}.zip";
+        $dbSqlPath = $dateDir . DIRECTORY_SEPARATOR . "db-{$dateStamp}.sql";
+
+        $codeResult = $this->createCodeZip($codeZipPath);
+        $storageResult = $this->createStorageZip($storageZipPath);
+        $dbResult = $this->createDatabaseDump($dbSqlPath);
+
+        $retentionDays = (int) env('BACKUP_RETENTION_DAYS', 7);
+        $removed = $this->cleanupOldBackups($backupRoot, $retentionDays);
+
+        $manifest = [
+            'date' => $dateStamp,
+            'created_at' => now('Asia/Kolkata')->toIso8601String(),
+            'engine' => 'php',
+            'code' => $codeResult,
+            'storage' => $storageResult,
+            'database' => $dbResult,
+            'removed_old_backups' => $removed,
+        ];
+
+        $manifestPath = $dateDir . DIRECTORY_SEPARATOR . "manifest-{$dateStamp}.json";
+        file_put_contents($manifestPath, json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+        return [
+            'success' => true,
+            'engine' => 'php',
+            'backup_dir' => "storage/backups/{$dateStamp}",
+            'manifest' => $manifest,
+        ];
+    }
+
+    /**
+     * @return array{path: string, bytes: int, files: int}
+     */
+    private function createCodeZip(string $zipPath): array
+    {
+        $root = realpath(base_path());
+        if (!$root) {
+            throw new RuntimeException('Unable to resolve project root path.');
+        }
+
+        $excludePrefixes = [
+            'node_modules/',
+            'vendor/',
+            '.git/',
+            'storage/backups/',
+            'storage/app/public/',
+            'storage/logs/',
+            'storage/framework/cache/',
+            'storage/framework/sessions/',
+            'storage/framework/views/',
+            'public/uploads/',
+            'public/storage/',
+        ];
+
+        $zip = new ZipArchive();
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw new RuntimeException("Failed to create zip: {$zipPath}");
+        }
+
+        $count = 0;
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::LEAVES_ONLY
+        );
+
+        foreach ($iterator as $fileInfo) {
+            if (!$fileInfo->isFile() || $fileInfo->isLink()) {
+                continue;
+            }
+
+            $realPath = $fileInfo->getRealPath();
+            if (!$realPath) {
+                continue;
+            }
+
+            $relPath = ltrim(str_replace('\\', '/', substr($realPath, strlen($root))), '/');
+
+            $skip = false;
+            foreach ($excludePrefixes as $prefix) {
+                if (str_starts_with($relPath, $prefix) || $relPath === rtrim($prefix, '/')) {
+                    $skip = true;
+                    break;
+                }
+            }
+            if ($skip) {
+                continue;
+            }
+
+            $zip->addFile($realPath, $relPath);
+            $count++;
+        }
+
+        $zip->close();
+
+        return [
+            'path' => $zipPath,
+            'bytes' => is_file($zipPath) ? filesize($zipPath) : 0,
+            'files' => $count,
+        ];
+    }
+
+    /**
+     * @return array{path: string, bytes: int, files: int}
+     */
+    private function createStorageZip(string $zipPath): array
+    {
+        $zip = new ZipArchive();
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw new RuntimeException("Failed to create zip: {$zipPath}");
+        }
+
+        $count = 0;
+        $dirs = [
+            ['path' => storage_path('app/public'), 'prefix' => 'storage/app/public/'],
+            ['path' => public_path('uploads'), 'prefix' => 'public/uploads/'],
+        ];
+
+        foreach ($dirs as $entry) {
+            $dirReal = realpath($entry['path']);
+            if (!$dirReal || !is_dir($dirReal)) {
+                continue;
+            }
+
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($dirReal, RecursiveDirectoryIterator::SKIP_DOTS),
+                RecursiveIteratorIterator::LEAVES_ONLY
+            );
+
+            foreach ($iterator as $fileInfo) {
+                if (!$fileInfo->isFile()) {
+                    continue;
+                }
+                $realPath = $fileInfo->getRealPath();
+                if (!$realPath) {
+                    continue;
+                }
+
+                $rel = ltrim(str_replace('\\', '/', substr($realPath, strlen($dirReal))), '/');
+                $zip->addFile($realPath, $entry['prefix'] . $rel);
+                $count++;
+            }
+        }
+
+        $zip->close();
+
+        return [
+            'path' => $zipPath,
+            'bytes' => is_file($zipPath) ? filesize($zipPath) : 0,
+            'files' => $count,
+        ];
+    }
+
+    /**
+     * @return array{skipped: bool, path?: string, bytes?: int, reason?: string}
+     */
+    private function createDatabaseDump(string $sqlPath): array
+    {
+        try {
+            $pdo = DB::connection()->getPdo();
+            $tables = DB::select('SHOW TABLES');
+            if (empty($tables)) {
+                return ['skipped' => true, 'reason' => 'No database tables found'];
+            }
+
+            $handle = fopen($sqlPath, 'wb');
+            if (!$handle) {
+                return ['skipped' => true, 'reason' => 'Unable to open SQL dump file for writing'];
+            }
+
+            fwrite($handle, "-- Omkar Industries PHP Backup\n-- Generated: " . now('Asia/Kolkata')->toDateTimeString() . "\n\nSET FOREIGN_KEY_CHECKS=0;\n\n");
+
+            foreach ($tables as $t) {
+                $table = (string) array_values((array) $t)[0];
+                $createRow = DB::select("SHOW CREATE TABLE `{$table}`");
+                if (!empty($createRow)) {
+                    $createArr = (array) $createRow[0];
+                    $createSql = $createArr['Create Table'] ?? array_values($createArr)[1] ?? null;
+                    if ($createSql) {
+                        fwrite($handle, "DROP TABLE IF EXISTS `{$table}`;\n{$createSql};\n\n");
+                    }
+                }
+
+                $rows = DB::table($table)->get();
+                foreach ($rows as $row) {
+                    $values = [];
+                    foreach ((array) $row as $val) {
+                        if ($val === null) {
+                            $values[] = 'NULL';
+                        } else {
+                            $values[] = $pdo->quote((string) $val);
+                        }
+                    }
+                    $cols = implode('`, `', array_keys((array) $row));
+                    fwrite($handle, "INSERT INTO `{$table}` (`{$cols}`) VALUES (" . implode(', ', $values) . ");\n");
+                }
+                fwrite($handle, "\n");
+            }
+
+            fwrite($handle, "SET FOREIGN_KEY_CHECKS=1;\n");
+            fclose($handle);
+
+            return [
+                'skipped' => false,
+                'path' => $sqlPath,
+                'bytes' => is_file($sqlPath) ? filesize($sqlPath) : 0,
+            ];
+        } catch (Throwable $e) {
+            return [
+                'skipped' => true,
+                'reason' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function cleanupOldBackups(string $backupRoot, int $retentionDays): array
+    {
+        if ($retentionDays <= 0 || !is_dir($backupRoot)) {
+            return [];
+        }
+
+        $cutoff = now('Asia/Kolkata')->subDays($retentionDays)->startOfDay()->timestamp;
+        $removed = [];
+
+        foreach (scandir($backupRoot) ?: [] as $entry) {
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $entry)) {
+                continue;
+            }
+
+            $folderTs = strtotime($entry . ' 00:00:00');
+            if ($folderTs !== false && $folderTs < $cutoff) {
+                $fullPath = $backupRoot . DIRECTORY_SEPARATOR . $entry;
+                if (is_dir($fullPath)) {
+                    $this->deleteDirectory($fullPath);
+                    $removed[] = $entry;
+                }
+            }
+        }
+
+        return $removed;
+    }
+
+    private function deleteDirectory(string $dir): void
+    {
+        $items = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ($items as $item) {
+            if ($item->isDir()) {
+                @rmdir($item->getRealPath());
+            } else {
+                @unlink($item->getRealPath());
+            }
+        }
+
+        @rmdir($dir);
+    }
+}

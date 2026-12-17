@@ -1,4 +1,84 @@
 <x-layouts.app title="Contact Us - Omkar">
+@push('page-css')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<style>
+	section.contact-iframe-section {
+		width: 100% !important;
+		display: block !important;
+		clear: both !important;
+	}
+	section.contact-iframe-section .contact-map-wrapper {
+		width: 100% !important;
+		max-width: 100% !important;
+		display: block !important;
+		overflow: hidden !important;
+		position: relative !important;
+		border-radius: 0 !important;
+	}
+	section.contact-iframe-section #omkar-contact-map,
+	section.contact-iframe-section .mapouter,
+	section.contact-iframe-section .gmap_canvas,
+	section.contact-iframe-section .gmap_iframe,
+	section.contact-iframe-section iframe {
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 100% !important;
+		height: 450px !important;
+		display: block !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+	}
+	#omkar-contact-map img {
+		max-width: none !important;
+	}
+	.omkar-map-card {
+		position: absolute;
+		top: 14px;
+		left: 14px;
+		z-index: 1000;
+		background: #ffffff;
+		border-radius: 8px;
+		padding: 10px 14px;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+		max-width: 280px;
+	}
+	.omkar-map-card h6 {
+		margin: 0 0 4px;
+		font-size: 14px;
+		font-weight: 700;
+		color: #1e293b;
+	}
+	.omkar-map-card p {
+		margin: 0 0 8px;
+		font-size: 12px;
+		line-height: 1.4;
+		color: #475569;
+	}
+	.omkar-map-card a {
+		display: inline-block;
+		font-size: 12px;
+		font-weight: 600;
+		color: #1a73e8;
+		text-decoration: none;
+	}
+	.omkar-map-card a:hover {
+		text-decoration: underline;
+	}
+	@media (max-width: 767px) {
+		section.contact-iframe-section #omkar-contact-map,
+		section.contact-iframe-section .mapouter,
+		section.contact-iframe-section .gmap_canvas,
+		section.contact-iframe-section .gmap_iframe,
+		section.contact-iframe-section iframe {
+			height: 340px !important;
+		}
+		.omkar-map-card {
+			max-width: 210px;
+			padding: 8px 10px;
+		}
+	}
+</style>
+@endpush
 <div>
 	<!-- Page Wrapper -->
 	<div class="page-wrapper">
@@ -559,23 +639,29 @@
 			@endif
 
 			<!-- Iframe -->
-			<section class="contact-iframe-section section-lgb" data-aos="fade-up" data-aos-duration="800">
-				<div class="container">
-					@if($generalSetting && $generalSetting->map_iframe)
-						{!! $generalSetting->map_iframe !!}
-					@else
-						@php
-							$rawAddress = strip_tags($generalSetting->contact_address ?? '');
-							// Clean up newlines for the map query
-							$cleanAddress = trim(preg_replace('/\s+/', ' ', $rawAddress));
-							$mapQuery = urlencode('Omkar Industries, ' . $cleanAddress);
-						@endphp
-						<iframe
-							src="https://maps.google.com/maps?q={{ $mapQuery }}&amp;t=m&amp;z=16&amp;output=embed&amp;iwloc=near"
-							title="Location Map"
-							aria-label="Location Map"
-							width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-					@endif
+			<section class="contact-iframe-section section-lgb">
+				<div class="container-fluid px-0">
+					<div class="contact-map-wrapper">
+						@if($generalSetting && $generalSetting->map_iframe)
+							{!! $generalSetting->map_iframe !!}
+						@else
+							@php
+								$rawAddress = strip_tags($generalSetting->contact_address ?? '');
+								$cleanAddress = trim(preg_replace('/\s+/', ' ', $rawAddress));
+								$mapQuery = urlencode('Omkar Industries, ' . $cleanAddress);
+							@endphp
+							<div id="omkar-contact-map" style="width: 100%; height: 450px;"></div>
+							<div class="omkar-map-card">
+								<h6>Omkar Industries</h6>
+								@if($cleanAddress !== '')
+									<p>{{ $cleanAddress }}</p>
+								@endif
+								<a href="https://www.google.com/maps/search/?api=1&query={{ $mapQuery }}" target="_blank" rel="noopener noreferrer">
+									Open in Google Maps &rarr;
+								</a>
+							</div>
+						@endif
+					</div>
 				</div>
 			</section>
 			<!-- Iframe End-->
@@ -623,5 +709,58 @@
 
 		<!-- Scripts JS -->
 	</div>
+@push('page-js')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		var mapEl = document.getElementById('omkar-contact-map');
+		if (!mapEl || typeof L === 'undefined') return;
+
+		var defaultLat = 23.0685;
+		var defaultLng = 72.6480;
+
+		var map = L.map(mapEl, {
+			center: [defaultLat, defaultLng],
+			zoom: 16,
+			scrollWheelZoom: false,
+			zoomControl: false
+		});
+
+		L.control.zoom({ position: 'topright' }).addTo(map);
+
+		L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+			maxZoom: 20,
+			attribution: '&copy; Google Maps'
+		}).addTo(map);
+
+		var marker = L.marker([defaultLat, defaultLng]).addTo(map);
+		marker.bindPopup('<strong>Omkar Industries</strong>');
+
+		var addressQuery = @json($cleanAddress ?? '');
+		if (addressQuery) {
+			fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(addressQuery))
+				.then(function (r) { return r.json(); })
+				.then(function (results) {
+					if (Array.isArray(results) && results.length > 0) {
+						var lat = parseFloat(results[0].lat);
+						var lon = parseFloat(results[0].lon);
+						if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+							map.setView([lat, lon], 16);
+							marker.setLatLng([lat, lon]);
+						}
+					}
+				})
+				.catch(function () {});
+		}
+
+		window.addEventListener('resize', function () {
+			map.invalidateSize();
+		});
+		setTimeout(function () {
+			map.invalidateSize();
+		}, 250);
+	});
+</script>
+@endpush
 </x-layouts.app>
 
