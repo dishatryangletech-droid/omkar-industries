@@ -100,3 +100,39 @@ Choose **one** of the following methods on your server:
    - **Arguments**: `scripts\backup.js`
    - **Start in**: `E:\Disha Suthar\GitProject\omkar-industries`
    - **Trigger**: Daily at `2:00 AM`
+
+---
+
+## 6. Google Drive Upload + Email Notification Setup
+
+After creating the daily backup, `App\Support\ProjectBackupRunner` automatically uploads `code-YYYY-MM-DD.zip`, `storage-YYYY-MM-DD.zip`, and `db-YYYY-MM-DD.sql` to Google Drive and emails the Drive folder & file links.
+
+### Step 1: Add Keys to `.env`
+
+```env
+GOOGLE_DRIVE_CLIENT_ID=your_google_client_id
+GOOGLE_DRIVE_CLIENT_SECRET=your_google_client_secret
+GOOGLE_DRIVE_REFRESH_TOKEN=your_google_refresh_token
+GOOGLE_DRIVE_FOLDER_ID=199ICtPmze0aTOt1Q37GKYji9O0Xhggsp
+BACKUP_NOTIFY_EMAIL=disha.tryangletech@gmail.com
+```
+
+*(Also ensure your `.env` `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` are configured for sending emails.)*
+
+### Step 2: Get Google Drive Client ID, Secret & Refresh Token
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/), select or create a project, and enable **Google Drive API**.
+2. Go to **APIs & Services -> OAuth consent screen**, add your email (`disha.tryangletech@gmail.com`) as a **Test User** (External).
+3. Go to **APIs & Services -> Credentials -> Create Credentials -> OAuth client ID** (Application type: **Web application**).
+   - Add `https://developers.google.com/oauthplayground` to **Authorized redirect URIs**.
+   - Copy the **Client ID** and **Client Secret** into `.env`.
+4. Open [OAuth 2.0 Playground](https://developers.google.com/oauthplayground/):
+   - Click the gear icon (top right) -> check **Use your own OAuth credentials** -> paste your **Client ID** and **Client Secret**.
+   - In Step 1, enter scope: `https://www.googleapis.com/auth/drive.file` (or `https://www.googleapis.com/auth/drive`) and click **Authorize APIs**.
+   - Sign in with `disha.tryangletech@gmail.com` and allow access.
+   - In Step 2, click **Exchange authorization code for tokens** and copy the **Refresh token** into `GOOGLE_DRIVE_REFRESH_TOKEN` in `.env`.
+
+### Step 3: Test
+
+Visit `/run-backup` (while logged into Admin) — the JSON response will show `google_drive.folder_link` and `email.sent: true`.
+

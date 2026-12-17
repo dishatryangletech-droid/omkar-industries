@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -39,11 +40,15 @@ class ProjectBackupRunner
                         ? json_decode((string) file_get_contents($manifestPath), true)
                         : null;
 
+                    $postProcess = $this->uploadAndNotify($dateStamp, 'node');
+
                     return [
                         'success' => true,
                         'engine' => 'node',
                         'output' => array_values(array_filter(explode("\n", trim($result->output())))),
                         'manifest' => $manifest,
+                        'google_drive' => $postProcess['google_drive'],
+                        'email' => $postProcess['email'],
                     ];
                 }
             }
@@ -113,11 +118,89 @@ class ProjectBackupRunner
         $manifestPath = $dateDir . DIRECTORY_SEPARATOR . "manifest-{$dateStamp}.json";
         file_put_contents($manifestPath, json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
+        $postProcess = $this->uploadAndNotify($dateStamp, 'php');
+
         return [
             'success' => true,
             'engine' => 'php',
             'backup_dir' => "storage/backups/{$dateStamp}",
             'manifest' => $manifest,
+            'google_drive' => $postProcess['google_drive'],
+            'email' => $postProcess['email'],
+        ];
+    }
+
+    /**
+     * Upload generated backup files to Google Drive and email the links.
+     *
+     * @return array{google_drive: array<string, mixed>, email: array<string, mixed>}
+     */
+    private function uploadAndNotify(string $dateStamp, string $engine): array
+    {
+        $dateDir = storage_path("backups/{$dateStamp}");
+        $retentionDays = (int) env('BACKUP_RETENTION_DAYS', 7);
+
+        $files = [
+            [
+                'label' => 'Project Code',
+                'path' => $dateDir . DIRECTORY_SEPARATOR . "code-{$dateStamp}.zip",
+                'mime' => 'application/zip',
+            ],
+            [
+                'label' => 'Uploaded Storage',
+                'path' => $dateDir . DIRECTORY_SEPARATOR . "storage-{$dateStamp}.zip",
+                'mime' => 'application/zip',
+            ],
+            [
+                'label' => 'Database SQL',
+                'path' => $dateDir . DIRECTORY_SEPARATOR . "db-{$dateStamp}.sql",
+                'mime' => 'application/sql',
+            ],
+        ];
+
+        try {
+            $driveResult = app(GoogleDriveBackupUploader::class)->uploadBackup($dateStamp, $files, $retentionDays);
+        } catch (Throwable $e) {
+            $driveResult = [
+                'skipped' => false,
+                'error' => $e->getMessage(),
+            ];
+        }
+
+        $notifyEmail = trim((string) env('BACKUP_NOTIFY_EMAIL', ''));
+        if ($notifyEmail === '') {
+            $emailResult = [
+                'sent' => false,
+                'reason' => 'BACKUP_NOTIFY_EMAIL is not configured in .env',
+            ];
+        } else {
+            try {
+                Mail::send('emails.daily-backup', [
+                    'dateStamp' => $dateStamp,
+                    'engine' => $engine,
+                    'drive' => $driveResult,
+                    'retentionDays' => $retentionDays,
+                ], static function ($message) use ($notifyEmail, $dateStamp) {
+                    $message->to($notifyEmail)
+                        ->subject("Omkar Industries — Daily Backup ({$dateStamp})");
+                });
+
+                $emailResult = [
+                    'sent' => true,
+                    'to' => $notifyEmail,
+                ];
+            } catch (Throwable $e) {
+                $emailResult = [
+                    'sent' => false,
+                    'to' => $notifyEmail,
+                    'error' => $e->getMessage(),
+                ];
+            }
+        }
+
+        return [
+            'google_drive' => $driveResult,
+            'email' => $emailResult,
         ];
     }
 
