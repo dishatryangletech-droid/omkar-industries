@@ -1,4 +1,10 @@
-<x-layouts.app title="Contact Us - Omkar">
+<x-layouts.app title="Contact Omkar Industries | Ahmedabad" description="Contact Omkar Industries at Plot No.2, Durga Estate, Saijpur Bogha, Naroda Road, Ahmedabad for machinery inquiries.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Contact Us', 'url' => url()->current()],
+	]])
+@endpush
 @push('page-css')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <style>

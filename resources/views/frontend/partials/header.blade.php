@@ -5,7 +5,7 @@
 			<div class="container-fluid">
 				<div class="pbmit-logo-area-inner d-flex align-items-center justify-content-between">
 					<div class="site-branding">
-						<h1 class="site-title">
+						<div class="site-title">
 							<a href="/index-2" style="display: flex; align-items: center;">
 								<img class="pbmit-main-logo" src="/images/full-logo2.png"
 									alt="Induyst" style="width: auto; height: auto; max-height: 100%; max-width: 430px;
@@ -179,7 +179,7 @@
 									src="/images/omkar-logo-bc-2.png" alt="Omkar"
 									style="width: auto !important; height: auto !important; max-width: 90px !important; max-height: 80px !important; margin-top: 0 !important; padding: 2px 6px !important; vertical-align: middle;">
 							</a>
-						</h1>
+						</div>
 					</div>
 					<div class="pbmit-header-text-box">
 

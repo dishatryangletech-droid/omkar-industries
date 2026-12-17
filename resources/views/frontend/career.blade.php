@@ -1,4 +1,10 @@
-<x-layouts.app title="Career - Omkar">
+<x-layouts.app title="Careers at Omkar Industries | Ahmedabad" description="Explore current job openings and engineering careers at Omkar Industries in Naroda, Ahmedabad, Gujarat.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Career', 'url' => url()->current()],
+	]])
+@endpush
 <style>
     .career-tabs .nav-pills .nav-link.active, 
     .career-tabs .nav-pills .show > .nav-link {

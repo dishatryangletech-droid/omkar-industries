@@ -1,4 +1,10 @@
-<x-layouts.app title="Blogs - Omkar">
+<x-layouts.app title="Machinery Guides & News | Omkar Industries" description="Read guides, updates, and technical articles on band saws, sawmill machinery, and woodworking equipment by Omkar Industries.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Blogs', 'url' => url()->current()],
+	]])
+@endpush
 	<div>
 		<!-- Page Wrapper -->
 		<div class="page-wrapper">

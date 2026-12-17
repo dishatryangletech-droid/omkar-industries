@@ -1,4 +1,58 @@
-<x-layouts.app title="{{ $product->title ?? 'Product Detail' }} - Omkar">
+@php
+	$productTitle = $product->meta_title ?: (($product->title ?? 'Product Detail') . ' | Omkar Industries');
+	$productDesc = $product->meta_description ?: \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($product->description ?? ($product->title ?? '')))), 155, '');
+	$productImg = !empty($product->image) ? url(\App\Support\MediaResolver::shortUrl($product->image)) : null;
+@endphp
+<x-layouts.app :title="$productTitle" :description="$productDesc" :ogImage="$productImg">
+@push('schema')
+	@php
+		$productSchema = array_filter([
+			'@context' => 'https://schema.org',
+			'@type' => 'ItemPage',
+			'name' => $product->title ?? 'Industrial Machine',
+			'description' => $productDesc,
+			'primaryImageOfPage' => $productImg ? [
+				'@type' => 'ImageObject',
+				'url' => $productImg,
+			] : null,
+			'publisher' => [
+				'@type' => 'Organization',
+				'name' => 'Omkar Industries',
+				'@id' => url('/') . '#organization',
+			],
+			'url' => url()->current(),
+		]);
+		$faqItems = [];
+		if (!empty($product->client_review_faqs) && is_array($product->client_review_faqs)) {
+			foreach ($product->client_review_faqs as $faq) {
+				if (!empty($faq['question']) && !empty($faq['answer'])) {
+					$faqItems[] = [
+						'@type' => 'Question',
+						'name' => trim(strip_tags($faq['question'])),
+						'acceptedAnswer' => [
+							'@type' => 'Answer',
+							'text' => trim(strip_tags($faq['answer'])),
+						],
+					];
+				}
+			}
+		}
+		$faqSchema = !empty($faqItems) ? [
+			'@context' => 'https://schema.org',
+			'@type' => 'FAQPage',
+			'mainEntity' => $faqItems,
+		] : null;
+	@endphp
+	<script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Products', 'url' => url('/products')],
+		['name' => $product->title ?? 'Product', 'url' => url()->current()],
+	]])
+	@if($faqSchema)
+	<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+	@endif
+@endpush
 	<div>
 		<style>
 			.pbmit-btn-sm {

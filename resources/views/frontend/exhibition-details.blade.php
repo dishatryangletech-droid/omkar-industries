@@ -1,4 +1,16 @@
-<x-layouts.app title="Exhibition Details - Omkar">
+@php
+	$exhTitle = ($exhibition->title ?? 'Exhibition Details') . ' | Omkar Industries';
+	$exhDesc = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($exhibition->description ?? ($exhibition->title ?? '')))), 155, '');
+	$exhImg = !empty($exhibition->image) ? url(\App\Support\MediaResolver::shortUrl($exhibition->image)) : null;
+@endphp
+<x-layouts.app :title="$exhTitle" :description="$exhDesc" :ogImage="$exhImg">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Exhibitions', 'url' => route('frontend.exhibition')],
+		['name' => $exhibition->title ?? 'Exhibition', 'url' => url()->current()],
+	]])
+@endpush
 <div>
 <!-- Page Wrapper -->
     <div class="page-wrapper detail-page exhibition-detail-page">

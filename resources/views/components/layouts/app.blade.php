@@ -1,6 +1,9 @@
 @props([
-    'title' => 'Omkar – Industry & Factory HTML Template',
-    'description' => 'Omkar Industries — Leading manufacturer and exporter of woodworking machinery, vertical & horizontal band saws, and sawmill equipment since 1977 in Ahmedabad, India.'
+    'title' => 'Omkar Industries | Band Saw & Sawmill Machinery',
+    'description' => 'Omkar Industries manufactures vertical & horizontal band saws, portable sawmills, and woodworking machinery in Ahmedabad, India since 1977.',
+    'canonical' => null,
+    'ogType' => 'website',
+    'ogImage' => null,
 ])
 <!doctype html>
 <html class="no-js" lang="en">
@@ -11,12 +14,72 @@
 
             return asset($path) . '?v=' . $version;
         };
+
+        $pageTitle = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($title ?: 'Omkar Industries | Band Saw & Sawmill Machinery'))), 60, '');
+        $metaDescription = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $description))), 155, '');
+        $canonicalUrl = $canonical ?: url()->current();
+        $ogImageUrl = $ogImage ?: url('/images/omkar-logo2.png');
+        if (!str_starts_with($ogImageUrl, 'http')) {
+            $ogImageUrl = url($ogImageUrl);
+        }
+
+        $seoGeneral = \App\Models\GeneralSetting::first();
+        $seoFooter = \Illuminate\Support\Facades\DB::table('footer_settings')->first();
+        $socialSameAs = array_values(array_filter([
+            $seoFooter->facebook_link ?? null,
+            $seoFooter->twitter_link ?? null,
+            $seoFooter->linkedin_link ?? null,
+            $seoFooter->instagram_link ?? null,
+            $seoFooter->youtube_link ?? null,
+        ]));
+
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                array_filter([
+                    '@type' => ['Organization', 'LocalBusiness'],
+                    '@id' => url('/') . '#organization',
+                    'name' => 'Omkar Industries',
+                    'url' => url('/'),
+                    'logo' => url('/images/omkar-logo2.png'),
+                    'image' => url('/images/omkar-logo2.png'),
+                    'foundingDate' => '1977',
+                    'telephone' => $seoGeneral->contact_phone ?? null,
+                    'email' => $seoGeneral->contact_email ?? null,
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Plot No.2, Durga Estate, Saijpur Bogha, Naroda Road',
+                        'addressLocality' => 'Ahmedabad',
+                        'addressRegion' => 'Gujarat',
+                        'addressCountry' => 'IN',
+                    ],
+                    'sameAs' => !empty($socialSameAs) ? $socialSameAs : null,
+                ]),
+            ],
+        ];
     @endphp
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>{{ $title ?? 'Omkar - Industry & Factory HTML Template' }}</title>
-    <meta name="description" content="{{ $description }}">
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+
+    <!-- Open Graph & Twitter Meta -->
+    <meta property="og:site_name" content="Omkar Industries">
+    <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $ogImageUrl }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $ogImageUrl }}">
+
+    <!-- Site-wide Organization + LocalBusiness JSON-LD -->
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @stack('schema')
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="/images/omkar-logo.png">
 

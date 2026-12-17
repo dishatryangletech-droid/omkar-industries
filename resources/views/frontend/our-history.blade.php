@@ -1,4 +1,10 @@
-<x-layouts.app title="Our History - Omkar">
+<x-layouts.app title="Our History Since 1977 | Omkar Industries" description="Explore the journey of Omkar Industries from 1977 in Ahmedabad, India, manufacturing band saws and sawmill machinery.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Our History', 'url' => url()->current()],
+	]])
+@endpush
 <div>
 	<!-- Page Wrapper -->
 	<div class="page-wrapper">

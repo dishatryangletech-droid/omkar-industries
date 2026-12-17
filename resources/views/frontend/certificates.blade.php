@@ -1,4 +1,10 @@
-<x-layouts.app title="Certificates - Omkar">
+<x-layouts.app title="Certifications & Quality | Omkar Industries" description="View quality certifications and industry recognitions held by Omkar Industries in Ahmedabad, India.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Certificates', 'url' => url()->current()],
+	]])
+@endpush
 @push('page-css')
     <link rel="stylesheet" href="{{ asset('frontend/css/fancybox.css') }}" />
     <style>

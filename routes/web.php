@@ -287,6 +287,68 @@ Route::get('/our-history', [\App\Http\Controllers\Frontend\PageController::class
 
 Route::get('/', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('frontend.index');
 
+Route::get('/sitemap.xml', function () {
+    $urls = [];
+    $addUrl = static function (string $loc, ?string $lastmod = null, string $changefreq = 'weekly', string $priority = '0.8') use (&$urls) {
+        $urls[] = [
+            'loc' => $loc,
+            'lastmod' => $lastmod,
+            'changefreq' => $changefreq,
+            'priority' => $priority,
+        ];
+    };
+
+    $addUrl(url('/'), now()->toAtomString(), 'daily', '1.0');
+    foreach ([
+        '/about-us' => '0.8',
+        '/our-history' => '0.7',
+        '/products' => '0.9',
+        '/gallery' => '0.8',
+        '/exhibition' => '0.7',
+        '/certificates' => '0.7',
+        '/blogs' => '0.8',
+        '/career' => '0.6',
+        '/contact-us' => '0.8',
+    ] as $path => $priority) {
+        $addUrl(url($path), null, 'weekly', $priority);
+    }
+
+    foreach (Product::where('status', 'Active')->get(['slug', 'is_parent', 'updated_at']) as $product) {
+        if (!empty($product->slug)) {
+            $routePath = $product->is_parent
+                ? '/our-product/' . $product->slug . '/category'
+                : '/our-product/' . $product->slug;
+            $addUrl(url($routePath), optional($product->updated_at)->toAtomString(), 'weekly', '0.9');
+        }
+    }
+
+    foreach (Blog::where('status', 'Active')->get(['slug', 'updated_at']) as $blog) {
+        if (!empty($blog->slug)) {
+            $addUrl(url('/blog/' . $blog->slug), optional($blog->updated_at)->toAtomString(), 'monthly', '0.7');
+        }
+    }
+
+    foreach (\App\Models\Exhibition::where('status', 'Active')->get(['id', 'updated_at']) as $exhibition) {
+        $addUrl(url('/exhibition-details/' . $exhibition->id), optional($exhibition->updated_at)->toAtomString(), 'monthly', '0.6');
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $item) {
+        $xml .= "  <url>\n";
+        $xml .= '    <loc>' . e($item['loc']) . "</loc>\n";
+        if (!empty($item['lastmod'])) {
+            $xml .= '    <lastmod>' . e($item['lastmod']) . "</lastmod>\n";
+        }
+        $xml .= '    <changefreq>' . e($item['changefreq']) . "</changefreq>\n";
+        $xml .= '    <priority>' . e($item['priority']) . "</priority>\n";
+        $xml .= "  </url>\n";
+    }
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
 // about-us is now handled by frontend.about-us route above (PageController)
 
 Route::get('/company-profile', function () {

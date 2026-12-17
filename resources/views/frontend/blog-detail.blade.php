@@ -1,4 +1,45 @@
-<x-layouts.app title="{{ $blog->title ?? 'Blog Detail' }} - Omkar">
+@php
+	$blogTitle = $blog->meta_title ?: (($blog->title ?? 'Blog Detail') . ' | Omkar Industries');
+	$blogDesc = $blog->meta_description ?: \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($blog->description ?? ($blog->title ?? '')))), 155, '');
+	$blogImg = !empty($blog->image) ? url(\App\Support\MediaResolver::shortUrl($blog->image)) : null;
+@endphp
+<x-layouts.app :title="$blogTitle" :description="$blogDesc" ogType="article" :ogImage="$blogImg">
+@push('schema')
+	@php
+		$blogSchema = array_filter([
+			'@context' => 'https://schema.org',
+			'@type' => 'BlogPosting',
+			'headline' => $blog->title ?? 'Blog Article',
+			'description' => $blogDesc,
+			'image' => $blogImg ? [$blogImg] : null,
+			'datePublished' => optional($blog->date ?? $blog->created_at)->toIso8601String(),
+			'dateModified' => optional($blog->updated_at)->toIso8601String(),
+			'author' => [
+				'@type' => 'Organization',
+				'name' => 'Omkar Industries',
+			],
+			'publisher' => [
+				'@type' => 'Organization',
+				'name' => 'Omkar Industries',
+				'@id' => url('/') . '#organization',
+				'logo' => [
+					'@type' => 'ImageObject',
+					'url' => url('/images/omkar-logo2.png'),
+				],
+			],
+			'mainEntityOfPage' => [
+				'@type' => 'WebPage',
+				'@id' => url()->current(),
+			],
+		]);
+	@endphp
+	<script type="application/ld+json">{!! json_encode($blogSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Blogs', 'url' => route('frontend.blog-grid-col-3')],
+		['name' => $blog->title ?? 'Blog', 'url' => url()->current()],
+	]])
+@endpush
 <div>
 	<style>
 		.text-center .pbmit-firstletter::first-letter {

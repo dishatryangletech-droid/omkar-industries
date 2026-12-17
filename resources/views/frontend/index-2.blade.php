@@ -1,4 +1,4 @@
-<x-layouts.app title="Home - Omkar">
+<x-layouts.app title="Omkar Industries | Band Saw & Sawmill Machinery" description="Omkar Industries manufactures vertical & horizontal band saws, portable sawmills, and woodworking machinery in Ahmedabad, India since 1977.">
 	@php
 		ob_start(function ($buffer) {
 			$badApostrophe = "\xC3\xA2\xE2\x82\xAC\xE2\x84\xA2";
@@ -13,6 +13,7 @@
 	<div>
 		<!-- page wrapper -->
 		<div class="page-wrapper" id="page">
+		<h1 class="visually-hidden">Omkar Industries — Band Saw &amp; Sawmill Machinery Manufacturer in Ahmedabad</h1>
 
 			<!-- Header Main Area -->
 			<header class="site-header pbmit-header-style-1" id="masthead">

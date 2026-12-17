@@ -1,4 +1,10 @@
-<x-layouts.app title="Gallery - Omkar">
+<x-layouts.app title="Machine & Factory Gallery | Omkar Industries" description="View photos of Omkar Industries manufacturing facilities, band saw machines, and exhibition showcases in Ahmedabad.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Gallery', 'url' => url()->current()],
+	]])
+@endpush
 @push('page-css')
     <link rel="stylesheet" href="{{ asset('frontend/css/fancybox.css') }}" />
     <style>

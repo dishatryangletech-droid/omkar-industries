@@ -1,4 +1,10 @@
-<x-layouts.app title="Exhibitions - Omkar">
+<x-layouts.app title="Trade Exhibitions & Events | Omkar Industries" description="Explore Omkar Industries exhibitions, machinery expos, and trade show appearances across India and global markets.">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => 'Exhibitions', 'url' => url()->current()],
+	]])
+@endpush
 <div>
 <!-- Page Wrapper -->
 	<div class="page-wrapper">

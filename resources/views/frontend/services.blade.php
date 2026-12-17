@@ -1,4 +1,16 @@
-<x-layouts.app title="{{ isset($parent) ? $parent->title : 'Products' }} - Omkar">
+@php
+	$catTitle = (isset($parent) ? $parent->title : 'Our Products') . ' | Omkar Industries';
+	$catDesc = isset($parent) && !empty($parent->description)
+		? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($parent->description))), 155, '')
+		: 'Browse vertical band saws, horizontal band saws, portable sawmills, and woodworking machinery by Omkar Industries.';
+@endphp
+<x-layouts.app :title="$catTitle" :description="$catDesc">
+@push('schema')
+	@include('frontend.partials.breadcrumb-schema', ['items' => [
+		['name' => 'Home', 'url' => route('frontend.home')],
+		['name' => isset($parent) ? $parent->title : 'Products', 'url' => url()->current()],
+	]])
+@endpush
 	<div>
 		<div class="page-wrapper">
 			<header class="site-header pbmit-header-style-1" id="masthead">
