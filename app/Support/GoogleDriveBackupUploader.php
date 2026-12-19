@@ -21,12 +21,13 @@ class GoogleDriveBackupUploader
 
     /**
      * Upload backup files into a date-wise subfolder on Google Drive
+     * (optionally nested under a category folder like "15 Days Backup" or "Monthly Backup")
      * and remove Drive date folders older than retentionDays.
      *
      * @param array<int, array{label: string, path: string, mime: string}> $files
      * @return array<string, mixed>
      */
-    public function uploadBackup(string $dateStamp, array $files, int $retentionDays = 7): array
+    public function uploadBackup(string $dateStamp, array $files, int $retentionDays = 7, ?string $categoryFolder = null): array
     {
         if (!$this->isConfigured()) {
             return [
@@ -39,14 +40,24 @@ class GoogleDriveBackupUploader
         $accessToken = $this->fetchAccessToken();
 
         try {
-            $dateFolder = $this->findOrCreateFolder($accessToken, $dateStamp, $rootFolderId);
+            $targetParentId = $rootFolderId;
+            if ($categoryFolder !== null && $categoryFolder !== '') {
+                $catFolder = $this->findOrCreateFolder($accessToken, $categoryFolder, $rootFolderId);
+                $targetParentId = $catFolder['id'];
+            }
+            $dateFolder = $this->findOrCreateFolder($accessToken, $dateStamp, $targetParentId);
         } catch (Throwable $e) {
             if (!str_contains($e->getMessage(), '404') && !str_contains($e->getMessage(), 'notFound')) {
                 throw $e;
             }
             $fallbackRoot = $this->findOrCreateFolder($accessToken, 'Code backup Omkar', 'root');
             $rootFolderId = $fallbackRoot['id'];
-            $dateFolder = $this->findOrCreateFolder($accessToken, $dateStamp, $rootFolderId);
+            $targetParentId = $rootFolderId;
+            if ($categoryFolder !== null && $categoryFolder !== '') {
+                $catFolder = $this->findOrCreateFolder($accessToken, $categoryFolder, $rootFolderId);
+                $targetParentId = $catFolder['id'];
+            }
+            $dateFolder = $this->findOrCreateFolder($accessToken, $dateStamp, $targetParentId);
         }
         $uploaded = [];
 
@@ -73,10 +84,11 @@ class GoogleDriveBackupUploader
             ];
         }
 
-        $removedFolders = $this->cleanupOldDriveFolders($accessToken, $rootFolderId, $retentionDays);
+        $removedFolders = $this->cleanupOldDriveFolders($accessToken, $targetParentId, $retentionDays);
 
         return [
             'skipped' => false,
+            'category_folder' => $categoryFolder,
             'folder_id' => $dateFolder['id'],
             'folder_link' => $dateFolder['webViewLink'] ?? ('https://drive.google.com/drive/folders/' . $dateFolder['id']),
             'files' => $uploaded,

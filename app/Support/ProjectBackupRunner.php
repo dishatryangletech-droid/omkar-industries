@@ -14,47 +14,54 @@ use ZipArchive;
 class ProjectBackupRunner
 {
     /**
-     * Run backup using Node.js (scripts/backup.js) when available,
+     * Run backup using Node.js (scripts/backup.js) when available for daily backups,
      * falling back to pure PHP ZipArchive on shared/cPanel servers without Node.
      *
+     * @param  string  $type  daily | 15days | monthly
      * @return array<string, mixed>
      */
-    public function run(): array
+    public function run(string $type = 'daily'): array
     {
         @set_time_limit(0);
 
-        $scriptPath = base_path('scripts/backup.js');
-        $hasNodeModules = is_dir(base_path('node_modules/archiver'));
+        $type = in_array($type, ['daily', '15days', 'monthly'], true) ? $type : 'daily';
 
-        if ($hasNodeModules && is_file($scriptPath)) {
-            $nodeBin = $this->findNodeBinary();
-            if ($nodeBin !== null) {
-                $result = Process::path(base_path())
-                    ->timeout(600)
-                    ->run([$nodeBin, $scriptPath]);
+        if ($type === 'daily') {
+            $scriptPath = base_path('scripts/backup.js');
+            $hasNodeModules = is_dir(base_path('node_modules/archiver'));
 
-                if ($result->successful()) {
-                    $dateStamp = now('Asia/Kolkata')->format('Y-m-d');
-                    $manifestPath = storage_path("backups/{$dateStamp}/manifest-{$dateStamp}.json");
-                    $manifest = is_file($manifestPath)
-                        ? json_decode((string) file_get_contents($manifestPath), true)
-                        : null;
+            if ($hasNodeModules && is_file($scriptPath)) {
+                $nodeBin = $this->findNodeBinary();
+                if ($nodeBin !== null) {
+                    $result = Process::path(base_path())
+                        ->timeout(600)
+                        ->run([$nodeBin, $scriptPath]);
 
-                    $postProcess = $this->uploadAndNotify($dateStamp, 'node');
+                    if ($result->successful()) {
+                        $dateStamp = now('Asia/Kolkata')->format('Y-m-d');
+                        $manifestPath = storage_path("backups/{$dateStamp}/manifest-{$dateStamp}.json");
+                        $manifest = is_file($manifestPath)
+                            ? json_decode((string) file_get_contents($manifestPath), true)
+                            : null;
 
-                    return [
-                        'success' => true,
-                        'engine' => 'node',
-                        'output' => array_values(array_filter(explode("\n", trim($result->output())))),
-                        'manifest' => $manifest,
-                        'google_drive' => $postProcess['google_drive'],
-                        'email' => $postProcess['email'],
-                    ];
+                        $postProcess = $this->uploadAndNotify($dateStamp, 'node', 'daily');
+
+                        return [
+                            'success' => true,
+                            'type' => 'daily',
+                            'engine' => 'node',
+                            'backup_dir' => "storage/backups/{$dateStamp}",
+                            'output' => array_values(array_filter(explode("\n", trim($result->output())))),
+                            'manifest' => $manifest,
+                            'google_drive' => $postProcess['google_drive'],
+                            'email' => $postProcess['email'],
+                        ];
+                    }
                 }
             }
         }
 
-        return $this->runPhpBackup();
+        return $this->runPhpBackup($type);
     }
 
     private function findNodeBinary(): ?string
@@ -78,16 +85,47 @@ class ProjectBackupRunner
     }
 
     /**
+     * @return array{local_root: string, drive_folder: ?string, label: string, retention_days: int}
+     */
+    private function resolveBackupConfig(string $type): array
+    {
+        return match ($type) {
+            '15days' => [
+                'local_root' => storage_path('backups' . DIRECTORY_SEPARATOR . '15-days-backup'),
+                'relative_root' => 'storage/backups/15-days-backup',
+                'drive_folder' => '15 Days Backup',
+                'label' => '15 Days Backup',
+                'retention_days' => (int) env('BACKUP_15DAYS_RETENTION_DAYS', 90),
+            ],
+            'monthly' => [
+                'local_root' => storage_path('backups' . DIRECTORY_SEPARATOR . 'monthly-backup'),
+                'relative_root' => 'storage/backups/monthly-backup',
+                'drive_folder' => 'Monthly Backup',
+                'label' => 'Monthly Backup',
+                'retention_days' => (int) env('BACKUP_MONTHLY_RETENTION_DAYS', 365),
+            ],
+            default => [
+                'local_root' => storage_path('backups'),
+                'relative_root' => 'storage/backups',
+                'drive_folder' => null,
+                'label' => 'Daily Backup',
+                'retention_days' => (int) env('BACKUP_RETENTION_DAYS', 7),
+            ],
+        };
+    }
+
+    /**
      * @return array<string, mixed>
      */
-    private function runPhpBackup(): array
+    private function runPhpBackup(string $type = 'daily'): array
     {
         if (!class_exists(ZipArchive::class)) {
             throw new RuntimeException('PHP ZipArchive extension is not enabled on this server.');
         }
 
+        $cfg = $this->resolveBackupConfig($type);
         $dateStamp = now('Asia/Kolkata')->format('Y-m-d');
-        $backupRoot = storage_path('backups');
+        $backupRoot = $cfg['local_root'];
         $dateDir = $backupRoot . DIRECTORY_SEPARATOR . $dateStamp;
 
         if (!is_dir($dateDir)) {
@@ -102,10 +140,10 @@ class ProjectBackupRunner
         $storageResult = $this->createStorageZip($storageZipPath);
         $dbResult = $this->createDatabaseDump($dbSqlPath);
 
-        $retentionDays = (int) env('BACKUP_RETENTION_DAYS', 7);
-        $removed = $this->cleanupOldBackups($backupRoot, $retentionDays);
+        $removed = $this->cleanupOldBackups($backupRoot, $cfg['retention_days']);
 
         $manifest = [
+            'type' => $type,
             'date' => $dateStamp,
             'created_at' => now('Asia/Kolkata')->toIso8601String(),
             'engine' => 'php',
@@ -118,12 +156,13 @@ class ProjectBackupRunner
         $manifestPath = $dateDir . DIRECTORY_SEPARATOR . "manifest-{$dateStamp}.json";
         file_put_contents($manifestPath, json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-        $postProcess = $this->uploadAndNotify($dateStamp, 'php');
+        $postProcess = $this->uploadAndNotify($dateStamp, 'php', $type);
 
         return [
             'success' => true,
+            'type' => $type,
             'engine' => 'php',
-            'backup_dir' => "storage/backups/{$dateStamp}",
+            'backup_dir' => "{$cfg['relative_root']}/{$dateStamp}",
             'manifest' => $manifest,
             'google_drive' => $postProcess['google_drive'],
             'email' => $postProcess['email'],
@@ -135,10 +174,11 @@ class ProjectBackupRunner
      *
      * @return array{google_drive: array<string, mixed>, email: array<string, mixed>}
      */
-    private function uploadAndNotify(string $dateStamp, string $engine): array
+    private function uploadAndNotify(string $dateStamp, string $engine, string $type = 'daily'): array
     {
-        $dateDir = storage_path("backups/{$dateStamp}");
-        $retentionDays = (int) env('BACKUP_RETENTION_DAYS', 7);
+        $cfg = $this->resolveBackupConfig($type);
+        $dateDir = $cfg['local_root'] . DIRECTORY_SEPARATOR . $dateStamp;
+        $retentionDays = $cfg['retention_days'];
 
         $files = [
             [
@@ -159,7 +199,12 @@ class ProjectBackupRunner
         ];
 
         try {
-            $driveResult = app(GoogleDriveBackupUploader::class)->uploadBackup($dateStamp, $files, $retentionDays);
+            $driveResult = app(GoogleDriveBackupUploader::class)->uploadBackup(
+                $dateStamp,
+                $files,
+                $retentionDays,
+                $cfg['drive_folder']
+            );
         } catch (Throwable $e) {
             $driveResult = [
                 'skipped' => false,
@@ -168,6 +213,9 @@ class ProjectBackupRunner
         }
 
         $notifyEmail = trim((string) env('BACKUP_NOTIFY_EMAIL', ''));
+        $backupLabel = $cfg['label'];
+        $localBackupPath = "{$cfg['relative_root']}/{$dateStamp}/";
+
         if ($notifyEmail === '') {
             $emailResult = [
                 'sent' => false,
@@ -180,9 +228,11 @@ class ProjectBackupRunner
                     'engine' => $engine,
                     'drive' => $driveResult,
                     'retentionDays' => $retentionDays,
-                ], static function ($message) use ($notifyEmail, $dateStamp) {
+                    'backupLabel' => $backupLabel,
+                    'localBackupPath' => $localBackupPath,
+                ], static function ($message) use ($notifyEmail, $dateStamp, $backupLabel) {
                     $message->to($notifyEmail)
-                        ->subject("Omkar Industries — Daily Backup ({$dateStamp})");
+                        ->subject("Omkar Industries — {$backupLabel} ({$dateStamp})");
                 });
 
                 $emailResult = [

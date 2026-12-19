@@ -183,11 +183,24 @@ Route::get('/convert-images-webp', function (Request $request, \App\Support\Uplo
     return response()->json($result, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 })->name('convert-images-webp');
 
-Route::get('/run-backup', function (\App\Support\ProjectBackupRunner $runner) {
-    $result = $runner->run();
+Route::get('/run-backup', function (Request $request, \App\Support\ProjectBackupRunner $runner) {
+    $type = (string) $request->query('type', 'daily');
+    $result = $runner->run($type);
 
     return response()->json($result, !empty($result['success']) ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 })->name('run-backup');
+
+Route::get('/run-backup-15days', function (\App\Support\ProjectBackupRunner $runner) {
+    $result = $runner->run('15days');
+
+    return response()->json($result, !empty($result['success']) ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('run-backup.15days');
+
+Route::get('/run-backup-monthly', function (\App\Support\ProjectBackupRunner $runner) {
+    $result = $runner->run('monthly');
+
+    return response()->json($result, !empty($result['success']) ? 200 : 500, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+})->name('run-backup.monthly');
 
 Route::get('/run-scheduler', function (Request $request) {
     @set_time_limit(0);

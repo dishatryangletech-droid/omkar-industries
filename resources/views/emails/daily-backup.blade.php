@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Omkar Industries — Daily Backup ({{ $dateStamp }})</title>
+    <title>Omkar Industries — {{ $backupLabel ?? 'Daily Backup' }} ({{ $dateStamp }})</title>
 </head>
 <body style="font-family: Arial, Helvetica, sans-serif; background-color: #f4f6f9; margin: 0; padding: 24px; color: #1e293b;">
     <div style="max-width: 640px; margin: 0 auto; background: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0;">
         <div style="background: #16222d; color: #ffffff; padding: 20px 24px;">
-            <h2 style="margin: 0; font-size: 20px;">Omkar Industries — Daily Backup Report</h2>
+            <h2 style="margin: 0; font-size: 20px;">Omkar Industries — {{ $backupLabel ?? 'Daily Backup' }} Report</h2>
             <p style="margin: 6px 0 0; font-size: 13px; color: #cbd5e1;">Date: {{ $dateStamp }} | Engine: {{ strtoupper($engine) }}</p>
         </div>
 
@@ -62,7 +62,7 @@
             @endif
 
             <p style="margin: 0; font-size: 12px; color: #64748b;">
-                Local backup path: <code>storage/backups/{{ $dateStamp }}/</code><br>
+                Local backup path: <code>{{ $localBackupPath ?? "storage/backups/{$dateStamp}/" }}</code><br>
                 Backups older than {{ $retentionDays }} days are automatically removed.
             </p>
         </div>
